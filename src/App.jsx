@@ -5,6 +5,7 @@ import { uptake } from "./data/uptake";
 import { secretomes } from "./data/secretomes";
 import { organoidEdges, channelTypes, routeStages, causalChecks } from "./data/organoid-communication";
 import OrganoidCommunication from "./OrganoidCommunication";
+import {evidenceGates,gates,gateStates,numericPanels,gliomaConditions} from "./data/organoid-evidence";
 import sources from "./data/sources.json";
 import Atlas from "./Atlas";
 import Sizes from "./Sizes";
@@ -55,7 +56,7 @@ function initial() {
 }
 
 function download() {
-  const blob = new Blob([JSON.stringify({ version: 3, organoidCommunication: { edges: organoidEdges, channels: channelTypes, stages: routeStages, causalChecks }, vesicles, classification: Object.fromEntries(vesicles.map(v=>[v.id,classificationFor(v)])), uptake, secretomes, sources: Object.fromEntries(Object.keys(citations()).map((id) => [id, sources[id]])) }, null, 2)], { type: "application/json" });
+  const blob = new Blob([JSON.stringify({ version: 3, organoidCommunication: { edges: organoidEdges, channels: channelTypes, stages: routeStages, causalChecks, evidenceGates, gates, gateStates, numericPanels, gliomaConditions }, vesicles, classification: Object.fromEntries(vesicles.map(v=>[v.id,classificationFor(v)])), uptake, secretomes, sources: Object.fromEntries(Object.keys(citations()).map((id) => [id, sources[id]])) }, null, 2)], { type: "application/json" });
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
   a.download = "ev-atlas-data.json";

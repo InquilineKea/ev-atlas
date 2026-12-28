@@ -18,7 +18,7 @@ function build() {
     for (const c of v.claims) out.push({ kind: "Claim", title: c.text, sub: `${v.short} · ${c.status}`, text: c.text, ev: v.id, w: 1 });
   }
   for (const u of uptake) out.push({ kind: "Uptake route", title: `${u.ligand} → ${u.receptor}`, sub: `${u.cell} · ${u.route}`, text: `${u.ligand} ${u.receptor} ${u.cell} ${u.route} ${u.outcome}`, uptake: u.id, w: 2 });
-  for (const e of organoidEdges) out.push({kind:"Organoid communication", title:e.title, sub:scopes[e.scope], text:Object.values(e).flat().join(" "), tab:"organoids", w:3});
+  for (const e of organoidEdges) out.push({kind:"Organoid communication", title:e.title, sub:scopes[e.scope], text:Object.values(e).flat().join(" "), tab:"organoids", study:e.id, w:3});
   for (const c of channelTypes) out.push({kind:"Secretome", title:c.label, sub:"Organoid secretome & signaling", text:`organoid secretome ${c.label} ${c.explanation}`, tab:"secretome", w:3});
   const cited = citations();
   for (const s of Object.values(sources)) if (cited[s.id]) out.push({ kind: "Source", title: `${s.first} ${s.year}. ${s.title}`, sub: s.journal || "", text: `${s.first} ${s.year} ${s.title} ${s.journal || ""}`, href: s.doi ? `https://doi.org/${s.doi}` : s.url, w: 0 });
@@ -70,6 +70,7 @@ export default function GlobalSearch({ onSelect, onUptake, onTab }) {
     if (!e) return;
     if (e.ev) onSelect(e.ev);
     else if (e.uptake) onUptake(e.uptake);
+    else if(e.study) window.location.assign("?tab=organoids&study="+encodeURIComponent(e.study));
     else if (e.tab) onTab?.(e.tab);
     else if (e.href) window.open(e.href, "_blank", "noopener");
     setOpen(false);
