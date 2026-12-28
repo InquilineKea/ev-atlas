@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, lazy, Suspense } from "react";
 import { CircleDot, Ruler, Waypoints, Baby, Skull, BookOpen, Download, Grid3x3, Workflow } from "lucide-react";
 import { vesicles, byId } from "./data/vesicles";
 import { uptake } from "./data/uptake";
@@ -18,12 +18,14 @@ import Relationships from "./Relationships";
 import Pathway from "./Pathway";
 import Machinery from "./Machinery";
 import EvidenceStudio from "./EvidenceStudio";
+const Proteome = lazy(() => import("./Proteome"));
 
 export const tabs = [
   ["atlas", "Vesicle atlas", CircleDot],
   ["pathway", "Specific EV pathway", Workflow],
   ["machinery", "Molecular traffic control", Waypoints],
   ["experiments", "Primary experimental data", BookOpen],
+  ["proteome", "Quantitative EV proteome", Grid3x3],
   ["lifecycle", "Life cycle lab", Workflow],
   ["endosome", "Endosome & ESCRT", Waypoints],
   ["relationships", "EV comparisons & evolution", Waypoints],
@@ -74,6 +76,7 @@ export default function App() {
     if (tab !== "endosome") url.searchParams.delete("stage");
     if (tab !== "machinery") { url.searchParams.delete("module"); url.searchParams.delete("path"); }
     if (tab !== "experiments") url.searchParams.delete("panel");
+    if (tab !== "proteome") { url.searchParams.delete("protein"); url.searchParams.delete("gene"); }
     if (tab !== "endosome" && tab !== "lifecycle") url.searchParams.delete("route");
     if (tab !== "pathway" && tab !== "lifecycle") url.searchParams.delete("step");
     if (tab !== "relationships") { url.searchParams.delete("a"); url.searchParams.delete("b"); }
@@ -116,6 +119,7 @@ export default function App() {
         {tab === "pathway" && <Pathway key={ev} selected={ev} onPick={(id)=>{const u=new URL(window.location.href);u.searchParams.delete("step");window.history.replaceState({}, "", u);go({tab:"pathway",ev:id})}}/> }
         {tab === "machinery" && <Machinery selected={ev}/> }
         {tab === "experiments" && <EvidenceStudio selected={ev}/> }
+        {tab === "proteome" && <Suspense fallback={<div className="page">Loading the measured proteomic matrix…</div>}><Proteome selected={ev}/></Suspense> }
         {tab === "lifecycle" && <Lifecycle selected={ev} onPick={(id)=>set(s=>({...s,ev:id}))} onSelect={onSelect} onUptake={onUptake}/> }
         {tab === "endosome" && <Endosome selected={ev} onLifecycle={(id)=>go({tab:"lifecycle",ev:id})}/> }
         {tab === "relationships" && <Relationships selected={ev} onSelect={onSelect} onEndosome={()=>go({tab:"endosome"})}/> }
