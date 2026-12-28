@@ -1,4 +1,6 @@
-import React, { useEffect, useRef } from "react";
+import React, { useEffect, useRef, useState } from "react";
+import { Play } from "lucide-react";
+import Docking from "./Docking";
 import { uptake, uptakeGroups, journey } from "./data/uptake";
 import { vesicles } from "./data/vesicles";
 import { Sources, Status, Thumb } from "./common";
@@ -30,7 +32,10 @@ function Journey() {
 }
 
 export default function Uptake({ focus, onSelect }) {
-  const ref = useRef(null);
+  const ref = useRef(null), dock = useRef(null);
+  const [routeId, setRouteId] = useState(focus || "ps-tim4");
+  useEffect(() => { if (focus) setRouteId(focus); }, [focus]);
+  const watch = (id) => { setRouteId(id); dock.current?.scrollIntoView?.({ behavior: "smooth", block: "start" }); };
   useEffect(() => { if (focus) ref.current?.scrollIntoView?.({ block: "center" }); }, [focus]);
   return (
     <div className="page">
@@ -38,6 +43,7 @@ export default function Uptake({ focus, onSelect }) {
         <h1>Uptake & fusion</h1>
         <p>How EV surface proteins meet recipient-cell proteins. Most EVs are endocytosed and degraded; direct membrane fusion and cytosolic cargo release are the minority outcome.</p>
       </header>
+      <section className="card" ref={dock}><h2>Watch a vesicle meet a cell</h2><Docking routeId={routeId} setRouteId={setRouteId} /></section>
       <section className="card"><h2>What happens after an EV meets a cell</h2><Journey /></section>
       {uptakeGroups.map((g) => (
         <section key={g} className="card">
@@ -46,7 +52,7 @@ export default function Uptake({ focus, onSelect }) {
             <div className="pt-head"><span>EV surface</span><span /><span>Recipient protein</span><span>Cell · route</span><span>Outcome</span><span>Vesicles</span></div>
             {uptake.filter((u) => u.group === g).map((u) => (
               <div key={u.id} id={`uptake-${u.id}`} ref={u.id === focus ? ref : null} className={`pt-row ${u.id === focus ? "focus" : ""}`}>
-                <span className="lig">{u.ligand}</span>
+                <span className="lig"><button className="watch" onClick={() => watch(u.id)} title="Watch this route in 3-D" aria-label={`Watch ${u.ligand} route in 3-D`}><Play size={11} /></button>{u.ligand}</span>
                 <span className="arrow" aria-hidden="true">→</span>
                 <span className="rec">{u.receptor}</span>
                 <span>{u.cell}<small>{u.route}</small></span>
