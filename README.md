@@ -1,6 +1,6 @@
 # EV atlas
 
-Interactive explorer for extracellular vesicles and the particles that co-purify with them: 68 vesicle types, 45 uptake routes, 20 cell secretomes and about 170 cited sources.
+Interactive explorer for extracellular vesicles and the particles that co-purify with them: 68 vesicle types, 45 uptake routes, 20 cell secretomes and 164 cited sources.
 
 ## What it covers
 

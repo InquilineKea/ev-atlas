@@ -25,7 +25,7 @@ const routes = [
 
 function CellMap({ onSelect }) {
   return (
-    <svg className="cellmap" viewBox="0 0 520 290" role="img" aria-label="Where each EV type comes from in a cell">
+    <svg className="cellmap" viewBox="-50 0 620 290" role="img" aria-label="Where each EV type comes from in a cell">
       <ellipse cx="260" cy="172" rx="84" ry="76" className="cell" />
       <circle cx="236" cy="184" r="24" className="nucleus" />
       <text x="236" y="187" className="tiny" textAnchor="middle">nucleus</text>

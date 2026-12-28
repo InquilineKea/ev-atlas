@@ -10,7 +10,7 @@ import Sizes from "./Sizes";
 import Uptake from "./Uptake";
 import Ages from "./Ages";
 import Toxic from "./Toxic";
-import Sources from "./Sources";
+import Sources, { citations } from "./Sources";
 
 export const tabs = [
   ["atlas", "Vesicle atlas", CircleDot],
@@ -29,7 +29,7 @@ function initial() {
 }
 
 function download() {
-  const blob = new Blob([JSON.stringify({ version: 1, vesicles, uptake, secretomes, sources }, null, 2)], { type: "application/json" });
+  const blob = new Blob([JSON.stringify({ version: 1, vesicles, uptake, secretomes, sources: Object.fromEntries(Object.keys(citations()).map((id) => [id, sources[id]])) }, null, 2)], { type: "application/json" });
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
   a.download = "ev-atlas-data.json";
@@ -46,12 +46,17 @@ export default function App() {
   const onSelect = (id) => go({ tab: "atlas", ev: id });
   const onUptake = (id) => set((s) => ({ ...s, tab: "uptake", uptake: id }));
   useEffect(() => {
+    const back = () => set(initial());
+    window.addEventListener("popstate", back);
+    return () => window.removeEventListener("popstate", back);
+  }, []);
+  useEffect(() => {
     const url = new URL(window.location.href);
     url.searchParams.set("tab", tab);
     url.searchParams.set("ev", ev);
     if (tab === "uptake" && focus) url.searchParams.set("uptake", focus);
     else url.searchParams.delete("uptake");
-    window.history.replaceState({}, "", url);
+    if (url.search !== window.location.search) window.history.pushState({}, "", url);
     document.title = `${tab === "atlas" ? byId[ev].short : tabs.find(([id]) => id === tab)[1]} · EV atlas`;
   }, [tab, ev, focus]);
   return (
@@ -67,7 +72,7 @@ export default function App() {
         <div className="header-meta">
           <span>{vesicles.length} vesicle types</span>
           <span>{uptake.length} uptake routes</span>
-          <span>{Object.keys(sources).length} sources</span>
+          <span>{Object.keys(citations()).length} sources</span>
         </div>
         <Button variant="secondary" size="sm" onClick={download}>
           <Download size={15} />

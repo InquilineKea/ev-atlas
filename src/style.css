@@ -335,7 +335,7 @@ html.dark {
 .viewer-canvas canvas { display: block; }
 .viewer-fallback { position: absolute; inset: 0; display: grid; place-items: center; color: var(--viewer-muted); }
 .viewer-labels { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
-.viewer-labels span { position: absolute; left: 0; top: 0; display: flex; align-items: center; gap: 5px; font-size: 10.5px; color: #e8eef5; background: rgba(11, 17, 24, 0.72); border: 1px solid rgba(200, 216, 232, 0.25); border-radius: 4px; padding: 1px 6px; white-space: nowrap; margin: -10px 0 0 8px; }
+.viewer-labels span { max-width: calc(100% - 24px); overflow: hidden; text-overflow: ellipsis; position: absolute; left: 0; top: 0; display: flex; align-items: center; gap: 5px; font-size: 10.5px; color: #e8eef5; background: rgba(11, 17, 24, 0.72); border: 1px solid rgba(200, 216, 232, 0.25); border-radius: 4px; padding: 1px 6px; white-space: nowrap; margin: -10px 0 0 8px; }
 .viewer-labels span.dim { opacity: 0.25; }
 .viewer-labels i { width: 7px; height: 7px; border-radius: 50%; }
 .viewer-tip { position: absolute; pointer-events: none; background: #f5f7fa; color: #121820; padding: 5px 8px; border-radius: 5px; font-size: 12px; max-width: 260px; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35); }
@@ -394,7 +394,7 @@ html.dark {
 .page-head p { max-width: 820px; }
 .card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 18px 20px; min-width: 0; }
 .card h2 { margin-bottom: 10px; }
-.card-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 8px; }
+.card-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 8px; }
 .card-head h2 { margin: 0; }
 .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
 .table { width: 100%; border-collapse: collapse; font-size: 12px; }
@@ -512,5 +512,20 @@ html.dark {
   .ruler-row { grid-template-columns: 120px 1fr; }
   .ruler-track { margin-right: 0; }
   .ruler-track em { display: none; }
+}
+@media (max-width: 520px) {
+  .app-header { height: 60px; }
+  .brand strong { font-size: 16px; }
+  .brand span:not(.brand-icon) { display: none; }
+  .brand-icon { height: 34px; width: 34px; }
+  .card-head select { max-width: 100%; min-width: 0; }
+  .ruler-refs { display: none; }
+  .ruler { padding-top: 22px; }
+  .ruler-axis span:nth-child(even) { display: none; }
+  .ruler-axis, .ruler-refs { left: 104px; right: 12px; }
+  .ruler-row { grid-template-columns: 104px 1fr; font-size: 10.5px; }
+  .ruler-track { margin-right: 12px; }
+  .ruler-label svg { display: none; }
+  .viewer-labels span { font-size: 9.5px; }
 }
 @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }

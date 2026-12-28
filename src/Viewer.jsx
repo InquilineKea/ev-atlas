@@ -318,6 +318,7 @@ export default function Viewer({ vesicle, highlight, onHighlight }) {
       const w = el.clientWidth, h = el.clientHeight;
       renderer.setSize(w, h);
       camera.aspect = w / h;
+      camera.fov = w < h * 1.1 ? Math.min(75, 38 * (h * 1.1) / w) : 38;
       camera.updateProjectionMatrix();
     };
     const ro = new ResizeObserver(resize);
@@ -352,7 +353,8 @@ export default function Viewer({ vesicle, highlight, onHighlight }) {
           tmp.project(camera);
           const hidden = tmp.z > 1 || toward > camera.position.length() + 3;
           node.style.display = hidden ? "none" : "";
-          node.style.transform = `translate(${((tmp.x + 1) / 2) * w}px, ${((1 - tmp.y) / 2) * h}px)`;
+          const x = Math.max(0, Math.min(((tmp.x + 1) / 2) * w, w - node.offsetWidth - 12));
+          node.style.transform = `translate(${x}px, ${Math.max(14, Math.min(((1 - tmp.y) / 2) * h, h - 14))}px)`;
         });
       }
     };
@@ -391,7 +393,9 @@ export default function Viewer({ vesicle, highlight, onHighlight }) {
         if (!c.material) return;
         if (c.material.userData.op === undefined) { c.material.userData.op = c.material.opacity; c.material.userData.wasT = c.material.transparent; }
         c.material.transparent = dim || c.material.userData.wasT;
-        c.material.opacity = dim ? 0.12 : c.material.userData.op;
+        c.material.opacity = dim ? 0.07 : c.material.userData.op;
+        c.material.depthWrite = !dim;
+        c.material.needsUpdate = true;
       }));
     });
   }, [highlight, vesicle, cut]);
