@@ -1521,20 +1521,20 @@
   "journal": "Journal of Extracellular Vesicles"
  },
  "wood2013": {
-   "id": "wood2013",
-   "doi": "10.1016/j.cub.2013.04.019",
-   "title": "The cilium secretes bioactive ectosomes",
-   "first": "Wood",
-   "year": 2013,
-   "journal": "Current Biology"
+  "id": "wood2013",
+  "doi": "10.1016/j.cub.2013.04.019",
+  "title": "The cilium secretes bioactive ectosomes",
+  "first": "Wood",
+  "year": 2013,
+  "journal": "Current Biology"
  },
  "roier2016": {
-   "id": "roier2016",
-   "doi": "10.1038/ncomms10515",
-   "title": "A novel mechanism for the biogenesis of outer membrane vesicles in Gram-negative bacteria",
-   "first": "Roier",
-   "year": 2016,
-   "journal": "Nature Communications"
+  "id": "roier2016",
+  "doi": "10.1038/ncomms10515",
+  "title": "A novel mechanism for the biogenesis of outer membrane vesicles in Gram-negative bacteria",
+  "first": "Roier",
+  "year": 2016,
+  "journal": "Nature Communications"
  },
  "snare2023": {
   "id": "snare2023",
@@ -1591,5 +1591,37 @@
   "title": "Engineering Extracellular Vesicles Secreted by Human Brain Organoids with Different Regional Identity",
   "journal": "ACS Applied Materials & Interfaces",
   "doi": "10.1021/acsami.4c22692"
+ },
+ "andrijes2021tspan6": {
+  "id": "andrijes2021tspan6",
+  "doi": "10.1073/pnas.2011411118",
+  "title": "Tetraspanin 6 is a regulator of carcinogenesis in colorectal cancer",
+  "first": "Andrijes",
+  "year": 2021,
+  "journal": "Proceedings of the National Academy of Sciences"
+ },
+ "zhou2021retina": {
+  "id": "zhou2021retina",
+  "doi": "10.1038/s41598-021-00542-w",
+  "title": "Human retinal organoids release extracellular vesicles that regulate gene expression in target human retinal progenitor cells",
+  "first": "Zhou",
+  "year": 2021,
+  "journal": "Scientific Reports"
+ },
+ "mangena2025gbm": {
+  "id": "mangena2025gbm",
+  "doi": "10.1158/2159-8290.CD-23-1336",
+  "title": "Glioblastoma Cortical Organoids Recapitulate Cell-State Heterogeneity and Intercellular Transfer",
+  "first": "Mangena",
+  "year": 2025,
+  "journal": "Cancer Discovery"
+ },
+ "chen2026spinal": {
+  "id": "chen2026spinal",
+  "doi": "10.1002/adhm.71472",
+  "title": "Encapsulation and Controlled Release of Human Spinal Cord Organoid-Derived Extracellular Vesicles for Tissue Patterning in Viscoelastic Hyaluronic Acid Hydrogels",
+  "first": "Chen",
+  "year": 2026,
+  "journal": "Advanced Healthcare Materials"
  }
 }

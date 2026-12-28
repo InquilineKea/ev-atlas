@@ -82,6 +82,7 @@ export default function App() {
     url.searchParams.set("ev", ev);
     if (tab === "uptake" && focus) url.searchParams.set("uptake", focus);
     else url.searchParams.delete("uptake");
+    if(tab !== "organoids" && tab !== "secretome") url.searchParams.delete("study");
     if (tab !== "endosome") url.searchParams.delete("stage");
     if (tab !== "machinery") { url.searchParams.delete("module"); url.searchParams.delete("path"); }
     if (tab !== "experiments") url.searchParams.delete("panel");

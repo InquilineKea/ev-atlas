@@ -1,9 +1,10 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { organoidEdges, scopes, channelTypes, routeStages, causalChecks } from "./data/organoid-communication";
 import { secretomes } from "./data/secretomes";
 import { Status, Sources } from "./common";
 import { byId } from "./data/vesicles";
 import "./organoid-communication.css";
+import { evidenceGates, gates, gateStates, numericPanels, gliomaConditions } from "./data/organoid-evidence";
 
 function Schematic({ edge, channel }) {
   const external = edge.scope === "external";
@@ -45,10 +46,32 @@ function Fields({edge}) {
     ].map(([label,value])=><div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
   </dl>;
 }
+function EvidenceMatrix({visible,edge,index,setIndex,choose}){
+ const chosen=edge&&gates[edge.id]?.[index];
+ return <div className="oc-evidence-matrix"><div className="oc-matrix-scroll"><table><thead><tr><th>Study context</th>{evidenceGates.map(([id,title])=><th key={id}>{title}</th>)}</tr></thead><tbody>{visible.map(e=><tr key={e.id}><th scope="row">{e.title}</th>{gates[e.id].map((g,i)=><td key={i}><button className={e.id===edge?.id&&i===index?"oc-gate selected":"oc-gate"} style={{"--gate":gateStates[g.state].color}} aria-label={e.title+": "+evidenceGates[i][1]+": "+gateStates[g.state].name} title={g.detail} onClick={()=>{choose(e.id);setIndex(i)}}>{gateStates[g.state].symbol}</button></td>)}</tr>)}</tbody></table></div>
+ <div className="oc-matrix-legend">{Object.entries(gateStates).map(([id,g])=><span key={id} style={{"--gate":g.color}}><b>{g.symbol}</b> {g.name}</span>)}</div>
+ {chosen&&<div className="oc-gate-detail"><strong>{edge.title} / {evidenceGates[index][1]}</strong><p>{chosen.detail}</p><small>{evidenceGates[index][2]} · {gateStates[chosen.state].name}</small><Sources ids={edge.src}/></div>}
+ </div>
+}
+function EvidencePassport({edge}){
+ return <div className="oc-passport"><h3>Mechanistic inference passport</h3><p>Green indicates direct support for the named claim in its stated context, not proof of all subsequent steps.</p><div>{gates[edge.id].map((g,i)=><article key={i} style={{"--gate":gateStates[g.state].color}}><strong>{gateStates[g.state].symbol} {evidenceGates[i][1]}</strong><small>{gateStates[g.state].name}</small><p>{g.detail}</p></article>)}</div></div>
+}
+function QuantitativeEvidence({edge}){
+ const panels=numericPanels[edge.id];
+ if(!panels&&edge.id!=="glioma-cortex")return null;
+ return <div className="oc-measured"><h3>Read the actual experimental contrast</h3>
+ {panels?.map(panel=>{const max=Math.max(...panel.rows.map(r=>r.mean!=null?r.mean+(r.sem||0):r.upper))*1.07;return <article key={panel.title}><strong>{panel.title}</strong><small>{panel.unit} · {panel.source}</small>
+ {panel.rows.map(r=><div key={r.label} className="oc-measure-row"><span>{r.label}</span><div className="oc-bar-track" aria-hidden="true">{r.mean!=null?<><i className="oc-bar" style={{width:(100*r.mean/max)+"%"}}/>{r.sem!=null&&<b className="oc-error" style={{left:100*Math.max(0,r.mean-r.sem)/max+"%",width:100*2*r.sem/max+"%"}}/>}</>:<i className="oc-limit" style={{left:100*r.upper/max+"%"}}/>}</div><strong>{r.upper!=null?"<"+r.upper:r.mean+(r.sem!=null?" ± "+r.sem:"")}</strong></div>)}
+ <p>{panel.note}</p></article>})}
+ {edge.id==="glioma-cortex"&&<article><strong>One-week GFP transfer experiment</strong><small>Mangena et al. 2025, Supplementary Fig. S5B</small>{gliomaConditions.map(([condition,state,detail])=><div key={condition} className="oc-condition"><b>{condition}</b><span className={state==="detected"?"detected":"not-detected"}>{state==="detected"?"Detected":"Not detected"}</span><small>{detail}</small></div>)}<p>Purified particles added per exposure: 8×10⁹ (concentration × volume), not internalized particle count. No detection of GFP in simplified conditions is a real negative readout, not a missing value.</p></article>}
+ <Sources ids={edge.src}/></div>
+}
 export default function OrganoidCommunication({ mode="ev", onSelect, onMode }) {
   const [scope,setScope] = useState("all");
   const [query,setQuery] = useState("");
-  const [chosen,setChosen] = useState(organoidEdges[0].id);
+  const [chosen,setChosen] = useState(()=>{const id=new URLSearchParams(typeof window==="undefined"?"":window.location.search).get("study");return organoidEdges.some(e=>e.id===id)?id:organoidEdges[0].id;});
+  const [gateIndex,setGateIndex]=useState(0);
+  useEffect(()=>{if(typeof window==="undefined")return;const u=new URL(window.location.href);u.searchParams.set("study",chosen);window.history.replaceState({},"",u);},[chosen]);
   const [channel,setChannel] = useState("ev");
   const visible = organoidEdges.filter(e=>(scope==="all"||e.scope===scope)&&Object.values(e).flat().join(" ").toLowerCase().includes(query.trim().toLowerCase()));
   const edge = visible.find(e=>e.id===chosen)||visible[0];
@@ -58,13 +81,16 @@ export default function OrganoidCommunication({ mode="ev", onSelect, onMode }) {
     <header className="page-head">
       <h1>{secretomeMode?"Organoid secretome & signaling":"Inter-organoid EV communication"}</h1>
       <p>{secretomeMode?"Distinguish the EV-associated, soluble, matrix-retained and nonvesicular arms of source organoid secretomes.":"Trace EV candidate carriers across organoid models, recipient tissues and developmental constructs, with study-specific evidence and limitations."}</p>
-      <button className="linklike" onClick={()=>onMode(secretomeMode?"organoids":"secretome")}>{secretomeMode?"Open inter-organoid EV explorer":"Open companion secretome explorer"} →</button>
+      <a href="library/organoid-communication.html">Read the source-linked experiment guide</a> · <button className="linklike" onClick={()=>onMode(secretomeMode?"organoids":"secretome")}>{secretomeMode?"Open inter-organoid EV explorer":"Open companion secretome explorer"} →</button>
     </header>
     <section className="card oc-overview">
       <div><h2>What the literature actually supports</h2><p>Organoid-derived EVs are defined by producer, not a unique biogenesis class. Distinguish direct paired cultures from adjacent evidence and delivered EV exposure.</p><Sources ids={["misev2023"]}/></div>
       <div className="oc-stats"><div><strong>{organoidEdges.filter(e=>e.scope==="paired").length}</strong><small>Paired organoid studies</small></div><div><strong>{organoidEdges.length}</strong><small>Curated study contexts</small></div><div><strong>{channelTypes.length}</strong><small>Secretome channels</small></div></div>
     </section>
     <section className="card">
+      <h2>Study-by-mechanism matrix</h2>
+      <p>Click a cell to inspect the underlying result and open its study. These six independent claims are not summed into a confidence score.</p>
+      <EvidenceMatrix visible={visible} edge={edge} index={gateIndex} setIndex={setGateIndex} choose={setChosen}/>
       <h2>Signaling study explorer</h2>
       <div className="oc-controls"><label>Study type<select value={scope} onChange={e=>setScope(e.target.value)}><option value="all">All contexts</option>{Object.entries(scopes).map(([id,label])=><option key={id} value={id}>{label}</option>)}</select></label>
       <label>Search evidence<input className="plain-input" value={query} onChange={e=>setQuery(e.target.value)} placeholder="Cargo, tissue, method…"/></label></div>
@@ -76,8 +102,10 @@ export default function OrganoidCommunication({ mode="ev", onSelect, onMode }) {
           <Schematic edge={edge} channel={activeChannel}/>
           <p className="oc-note">{activeChannel.explanation}</p>
           <Fields edge={edge}/>
+          <EvidencePassport edge={edge}/>
+          <QuantitativeEvidence edge={edge}/>
           <div className="oc-references"><Sources ids={edge.src}/>{edge.dataset&&<a href={edge.dataset} target="_blank" rel="noreferrer">Public proteomics dataset (PRIDE)</a>}</div>
-          <div className="oc-related"><small>Related atlas concepts (not subtype assignments)</small>{edge.related.map(id=><button className="linklike" key={id} onClick={()=>onSelect(id)}>{byId[id].short} →</button>)}</div>
+          <div className="oc-related"><small>Explore related vesicle families (not subtype assignments)</small>{edge.related.map(id=><div className="oc-path-links" key={id}><button className="linklike" onClick={()=>onSelect(id)}>{byId[id].short}</button><a href={"?tab=pathway&ev="+id}>Route passport →</a><a href={"?tab=machinery&ev="+id}>Machinery →</a><a href={"?tab=lifecycle&ev="+id}>Recipient fate →</a></div>)}</div>
         </article>}
       </div>
     </section>
