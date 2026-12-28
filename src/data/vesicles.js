@@ -980,7 +980,7 @@ export const vesicles = [
     claims: [
       C("Human breast milk contains exosomes with immune-modulatory features.", "Established", "admyre2007"),
       C("Breast-milk exosomes block HIV-1 infection of DCs via DC-SIGN.", "Reported", "naslund2014"),
-      C("Breast-milk exosomes promote intestinal epithelial growth.", "Reported", "hock2017"),
+      C("Rat milk exosomes raised viability and proliferation markers in cultured intestinal epithelial cells (IEC-18).", "Reported", "hock2017"),
       C("Milk miRNAs (incl. miR-148a) are conserved across species, absent from several infant formulas, and enter cells in vitro.", "Reported", "golan2017"),
       C("In knockout pups fed by wild-type mothers, milk miRNAs were not taken up and degraded rapidly in intestinal fluid.", "Contested", "title2015"),
     ],
