@@ -1,0 +1,32 @@
+# EV atlas
+
+Interactive explorer for extracellular vesicles and the particles that co-purify with them: 68 vesicle types, 45 uptake routes, 20 cell secretomes and about 170 cited sources.
+
+## What it covers
+
+- **Vesicle atlas**: every particle with a 3-D cutaway showing surface markers and packaged cargo, size, membrane, biogenesis machinery, lipids, source cells and uptake routes. Filter by family, life stage, cargo type, or flags (toxic cargo, immune signalling, cleared by phagocytes, dietary, therapeutic/commercial).
+- **Size & biogenesis**: where each class buds from, and every particle on one log-scale ruler (supermeres at 15 nm to blebbisomes at 20 µm).
+- **Uptake & fusion**: EV surface ligand → recipient-cell protein → route → outcome, plus the fate of an EV after it meets a cell.
+- **Young, aged & milk**: embryonic, young, adult, aged and senescent sources; soluble secretome versus EV-packaged cargo; milk and dietary EVs; an evidence ladder for "young EV" rejuvenation claims and injected products.
+- **Toxic cargo & immune uptake**: tau, amyloid-β, α-synuclein, prions, mtDNA, oncogenic and viral cargo, and the eat-me / don't-eat-me signals that decide macrophage clearance.
+- **Evidence & sources**: searchable bibliography with DOI links and back-links to the vesicles that cite each paper.
+
+## Reading the evidence labels
+
+Every claim carries a status: Established, Reported, Animal, Human trial, Approximate, Contested, Hypothesis, Unproven or Regulatory. Names follow MISEV2023: "exosome" and "ectosome" describe biogenesis, which most preparations do not prove, so size ranges overlap.
+
+The 3-D view is a schematic. It shows which cargo types a particle carries and their relative emphasis in the literature, not copy numbers or molecular scale.
+
+Educational only, not medical advice. No exosome product is FDA-approved.
+
+## Run
+
+```sh
+npm install
+npm run dev     # http://localhost:5177
+npm test
+npm run build
+npm start       # serves dist on http://localhost:4177
+```
+
+Data lives in `src/data/`. `scripts/resolve_sources.py` rebuilds `sources.json` from `scripts/sources.txt` using Crossref.

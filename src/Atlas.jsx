@@ -1,0 +1,173 @@
+import React, { useMemo, useState } from "react";
+import { Search, X } from "lucide-react";
+import { vesicles, families } from "./data/vesicles";
+import { glyphs, lifeStages, statuses } from "./data/glyphs";
+import { uptakeById } from "./data/uptake";
+import Viewer from "./Viewer";
+import { Sources, Status, LifeDots, Thumb, SizeBar, sizeText, flagLabels, familyColor, lifeById } from "./common";
+
+export function filterVesicles(list, { q = "", family = "", life = [], flags = [], glyph = "" }) {
+  const t = q.trim().toLowerCase();
+  return list.filter((v) => {
+    if (family && v.family !== family) return false;
+    if (life.length && !life.some((l) => v.life.includes(l))) return false;
+    if (flags.length && !flags.every((f) => v.flags.includes(f))) return false;
+    if (glyph && ![...v.surface, ...v.lumen].some((s) => s.glyph === glyph) && !(glyph === "ps" && v.viz?.ps)) return false;
+    if (!t) return true;
+    const hay = [v.name, v.short, v.family, v.summary, v.origin, ...v.machinery, ...v.secretedBy, ...v.surface.map((s) => s.label), ...v.lumen.map((s) => s.label), ...v.claims.map((c) => c.text)].join(" ").toLowerCase();
+    return t.split(/\s+/).every((w) => hay.includes(w));
+  });
+}
+
+function Legend({ v, highlight, setHighlight }) {
+  const rows = (arr, where) => arr.map((s) => (
+    <button key={where + s.label} className={`legend-row ${highlight === s.label ? "on" : ""}`} onClick={() => setHighlight(highlight === s.label ? null : s.label)} aria-pressed={highlight === s.label}>
+      <i style={{ background: glyphs[s.glyph].color }} />
+      <span>{s.label}<small>{glyphs[s.glyph].label}</small></span>
+      <em>{"●".repeat(Math.min(5, Math.ceil(s.n / 2)))}</em>
+    </button>
+  ));
+  return (
+    <div className="legend">
+      <h3>On the surface</h3>
+      {rows(v.surface, "s")}
+      {!v.surface.length && !v.viz?.ps && <p className="muted small">No membrane: nothing is displayed on a bilayer.</p>}
+      {v.viz?.ps && !v.surface.some((x) => x.glyph === "ps") ? <div className="legend-row static"><i style={{ background: glyphs.ps.color }} /><span>Phosphatidylserine exposed<small>Eat-me signal; drawn as pink patches</small></span></div> : null}
+      <h3>Packaged inside</h3>
+      {rows(v.lumen, "l")}
+      <p className="muted small">Dots show relative emphasis in the literature, not copy number. Click a row to isolate it in 3-D.</p>
+    </div>
+  );
+}
+
+function Detail({ v, onUptake }) {
+  return (
+    <div className="detail">
+      <div className="detail-head">
+        <div>
+          <p className="eyebrow" style={{ color: familyColor[v.family] }}>{v.family}</p>
+          <h2>{v.name}</h2>
+        </div>
+        <div className="chips">
+          {v.life.map((l) => <span key={l} className="chip" style={{ borderColor: lifeById[l].color }}><i style={{ background: lifeById[l].color }} />{lifeById[l].label}</span>)}
+          {v.flags.map((f) => <span key={f} className={`chip flag-${f}`}>{flagLabels[f]}</span>)}
+        </div>
+      </div>
+      <p className="summary">{v.summary}</p>
+      <section className="facts">
+        <div className="fact wide">
+          <h3>Diameter <span className="numeric">{sizeText(v.size)}</span> <Status s={v.size.status} /> <Sources ids={v.size.src} /></h3>
+          <SizeBar size={v.size} color={familyColor[v.family]} />
+          {v.size.note && <p className="small">{v.size.note}</p>}
+        </div>
+        <div className="fact"><h3>Membrane</h3><p>{v.membrane}</p></div>
+        <div className="fact"><h3>Origin</h3><p>{v.origin}</p></div>
+        <div className="fact"><h3>Biogenesis machinery</h3><ul>{v.machinery.map((m) => <li key={m}>{m}</li>)}</ul></div>
+        <div className="fact"><h3>Lipids</h3><ul>{v.lipids.map((m) => <li key={m}>{m}</li>)}</ul></div>
+        <div className="fact"><h3>Secreted by</h3><ul>{v.secretedBy.map((m) => <li key={m}>{m}</li>)}</ul></div>
+      </section>
+      <section>
+        <h3>How it docks, fuses or is taken up</h3>
+        {!v.uptake.length && <p className="muted">No recipient-cell uptake route is described; this particle acts where it is released.</p>}
+        <div className="pairs">
+          {v.uptake.map((id) => {
+            const u = uptakeById[id];
+            return (
+              <button key={id} className="pair" onClick={() => onUptake(id)}>
+                <span className="lig">{u.ligand}</span>
+                <span className="arrow">→</span>
+                <span className="rec">{u.receptor}</span>
+                <small>{u.cell} · {u.route}</small>
+              </button>
+            );
+          })}
+        </div>
+      </section>
+      <section>
+        <h3>Evidence</h3>
+        <ul className="claims">
+          {v.claims.map((c) => (
+            <li key={c.text}><Status s={c.status} /> <span>{c.text}</span> <Sources ids={c.src} /></li>
+          ))}
+        </ul>
+      </section>
+    </div>
+  );
+}
+
+export default function Atlas({ selected, onSelect, onUptake }) {
+  const [q, setQ] = useState("");
+  const [family, setFamily] = useState("");
+  const [life, setLife] = useState([]);
+  const [flags, setFlags] = useState([]);
+  const [glyph, setGlyph] = useState("");
+  const [highlight, setHighlight] = useState(null);
+  const list = useMemo(() => filterVesicles(vesicles, { q, family, life, flags, glyph }), [q, family, life, flags, glyph]);
+  const v = vesicles.find((x) => x.id === selected) || vesicles[0];
+  const toggle = (arr, set, x) => set(arr.includes(x) ? arr.filter((y) => y !== x) : [...arr, x]);
+  const select = (id) => { setHighlight(null); onSelect(id); };
+  const filtered = q || family || life.length || flags.length || glyph;
+  return (
+    <div className="atlas">
+      <aside className="library">
+        <label className="search">
+          <Search size={15} />
+          <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search cargo, marker, cell…" aria-label="Search vesicles" />
+          {q && <button onClick={() => setQ("")} aria-label="Clear search"><X size={14} /></button>}
+        </label>
+        <div className="filters">
+          <select value={family} onChange={(e) => setFamily(e.target.value)} aria-label="Family">
+            <option value="">All families</option>
+            {families.map((f) => <option key={f}>{f}</option>)}
+          </select>
+          <select value={glyph} onChange={(e) => setGlyph(e.target.value)} aria-label="Contains cargo or marker">
+            <option value="">Any cargo or marker</option>
+            {Object.entries(glyphs).map(([k, g]) => <option key={k} value={k}>{g.label}</option>)}
+          </select>
+          <div className="toggles" role="group" aria-label="Life stage">
+            {lifeStages.map((l) => (
+              <button key={l.id} className={life.includes(l.id) ? "on" : ""} onClick={() => toggle(life, setLife, l.id)} aria-pressed={life.includes(l.id)}>
+                <i style={{ background: l.color }} />{l.label}
+              </button>
+            ))}
+          </div>
+          <div className="toggles" role="group" aria-label="Properties">
+            {Object.entries(flagLabels).map(([k, l]) => (
+              <button key={k} className={flags.includes(k) ? "on" : ""} onClick={() => toggle(flags, setFlags, k)} aria-pressed={flags.includes(k)}>{l}</button>
+            ))}
+          </div>
+          <div className="count">
+            {list.length} of {vesicles.length} vesicle types
+            {filtered && <button className="linklike" onClick={() => { setQ(""); setFamily(""); setLife([]); setFlags([]); setGlyph(""); }}>Clear filters</button>}
+          </div>
+        </div>
+        <div className="list">
+          {families.map((f) => {
+            const items = list.filter((x) => x.family === f);
+            return items.length ? (
+              <div key={f}>
+                <p className="eyebrow list-group" style={{ color: familyColor[f] }}>{f}</p>
+                {items.map((x) => (
+                  <button key={x.id} className={`list-item ${x.id === v.id ? "active" : ""}`} onClick={() => select(x.id)}>
+                    <Thumb v={x} size={36} />
+                    <span><strong>{x.short}</strong><small className="numeric">{sizeText(x.size)}</small></span>
+                    <LifeDots life={x.life} />
+                  </button>
+                ))}
+              </div>
+            ) : null;
+          })}
+          {!list.length && <p className="muted pad">No vesicle types match these filters.</p>}
+        </div>
+      </aside>
+      <main className="atlas-main">
+        <div className="viewer-row">
+          <Viewer vesicle={v} highlight={highlight} />
+          <Legend v={v} highlight={highlight} setHighlight={setHighlight} />
+        </div>
+        <Detail v={v} onUptake={onUptake} />
+        <p className="muted small statuses-key">{Object.entries(statuses).map(([k, s]) => <span key={k}><Status s={k} /> {s.text}</span>)}</p>
+      </main>
+    </div>
+  );
+}

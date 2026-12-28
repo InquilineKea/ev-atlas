@@ -1,0 +1,1379 @@
+{
+ "vanniel2018": {
+  "id": "vanniel2018",
+  "doi": "10.1038/nrm.2017.125",
+  "title": "Shedding light on the cell biology of extracellular vesicles",
+  "first": "van Niel",
+  "year": 2018,
+  "journal": "Nature Reviews Molecular Cell Biology"
+ },
+ "kowal2016": {
+  "id": "kowal2016",
+  "doi": "10.1073/pnas.1521230113",
+  "title": "Proteomic comparison defines novel markers to characterize heterogeneous populations of extracellular vesicle subtypes",
+  "first": "Kowal",
+  "year": 2016,
+  "journal": "Proceedings of the National Academy of Sciences"
+ },
+ "kugeratski2021": {
+  "id": "kugeratski2021",
+  "doi": "10.1038/s41556-021-00693-y",
+  "title": "Quantitative proteomics identifies the core proteome of exosomes with syntenin-1 as the highest abundant protein and a putative universal biomarker",
+  "first": "Kugeratski",
+  "year": 2021,
+  "journal": "Nature Cell Biology"
+ },
+ "baietti2012": {
+  "id": "baietti2012",
+  "doi": "10.1038/ncb2502",
+  "title": "Syndecan–syntenin–ALIX regulates the biogenesis of exosomes",
+  "first": "Baietti",
+  "year": 2012,
+  "journal": "Nature Cell Biology"
+ },
+ "trajkovic2008": {
+  "id": "trajkovic2008",
+  "doi": "10.1126/science.1153124",
+  "title": "Ceramide Triggers Budding of Exosome Vesicles into Multivesicular Endosomes",
+  "first": "Trajkovic",
+  "year": 2008,
+  "journal": "Science"
+ },
+ "ostrowski2010": {
+  "id": "ostrowski2010",
+  "doi": "10.1038/ncb2000",
+  "title": "Rab27a and Rab27b control different steps of the exosome secretion pathway",
+  "first": "Ostrowski",
+  "year": 2009,
+  "journal": "Nature Cell Biology"
+ },
+ "fan2020": {
+  "id": "fan2020",
+  "doi": "10.15252/embj.2019103009",
+  "title": "Glutamine deprivation alters the origin and function of cancer cell exosomes",
+  "first": "Fan",
+  "year": 2020,
+  "journal": "The EMBO Journal"
+ },
+ "nabhan2012": {
+  "id": "nabhan2012",
+  "doi": "10.1073/pnas.1200448109",
+  "title": "Formation and release of arrestin domain-containing protein 1-mediated microvesicles (ARMMs) at plasma membrane by recruitment of TSG101 protein",
+  "first": "Nabhan",
+  "year": 2012,
+  "journal": "Proceedings of the National Academy of Sciences"
+ },
+ "wang2018armm": {
+  "id": "wang2018armm",
+  "doi": "10.1038/s41467-018-03390-x",
+  "title": "ARMMs as a versatile platform for intracellular delivery of macromolecules",
+  "first": "Wang",
+  "year": 2018,
+  "journal": "Nature Communications"
+ },
+ "muralidharan2009": {
+  "id": "muralidharan2009",
+  "doi": "10.1016/j.cub.2009.09.059",
+  "title": "ARF6-Regulated Shedding of Tumor Cell-Derived Plasma Membrane Microvesicles",
+  "first": "Muralidharan-Chari",
+  "year": 2009,
+  "journal": "Current Biology"
+ },
+ "minciacchi2015": {
+  "id": "minciacchi2015",
+  "doi": "10.18632/oncotarget.3598",
+  "title": "Large oncosomes contain distinct protein cargo and represent a separate functional class of tumor-derived extracellular vesicles",
+  "first": "Minciacchi",
+  "year": 2015,
+  "journal": "Oncotarget"
+ },
+ "alnedawi2008": {
+  "id": "alnedawi2008",
+  "doi": "10.1038/ncb1725",
+  "title": "Intercellular transfer of the oncogenic receptor EGFRvIII by microvesicles derived from tumour cells",
+  "first": "Al-Nedawi",
+  "year": 2008,
+  "journal": "Nature Cell Biology"
+ },
+ "atkinsmith2015": {
+  "id": "atkinsmith2015",
+  "doi": "10.1038/ncomms8439",
+  "title": "A novel mechanism of generating extracellular vesicles during apoptosis via a beads-on-a-string membrane structure",
+  "first": "Atkin-Smith",
+  "year": 2015,
+  "journal": "Nature Communications"
+ },
+ "ma2015": {
+  "id": "ma2015",
+  "doi": "10.1038/cr.2014.135",
+  "title": "Discovery of the migrasome, an organelle mediating release of cytoplasmic contents during cell migration",
+  "first": "Ma",
+  "year": 2014,
+  "journal": "Cell Research"
+ },
+ "zhao2019": {
+  "id": "zhao2019",
+  "doi": "10.1038/s41421-019-0093-y",
+  "title": "Identification of markers for migrasome detection",
+  "first": "Zhao",
+  "year": 2019,
+  "journal": "Cell Discovery"
+ },
+ "jiao2021": {
+  "id": "jiao2021",
+  "doi": "10.1016/j.cell.2021.04.027",
+  "title": "Mitocytosis, a migrasome-mediated mitochondrial quality-control process",
+  "first": "Jiao",
+  "year": 2021,
+  "journal": "Cell"
+ },
+ "jeppesen2025": {
+  "id": "jeppesen2025",
+  "doi": "10.1038/s41556-025-01621-0",
+  "title": "Blebbisomes are large, organelle-rich extracellular vesicles with cell-like properties",
+  "first": "Jeppesen",
+  "year": 2025,
+  "journal": "Nature Cell Biology"
+ },
+ "leidal2020": {
+  "id": "leidal2020",
+  "doi": "10.1038/s41556-019-0450-y",
+  "title": "The LC3-conjugation machinery specifies the loading of RNA-binding proteins into extracellular vesicles",
+  "first": "Leidal",
+  "year": 2020,
+  "journal": "Nature Cell Biology"
+ },
+ "rai2021": {
+  "id": "rai2021",
+  "doi": "10.1038/s42003-021-01882-z",
+  "title": "Secreted midbody remnants are a class of extracellular vesicles molecularly distinct from exosomes and microparticles",
+  "first": "Rai",
+  "year": 2021,
+  "journal": "Communications Biology"
+ },
+ "wood2015": {
+  "id": "wood2015",
+  "doi": "10.1016/j.tcb.2014.12.008",
+  "title": "Ciliary ectosomes: transmissions from the cell's antenna",
+  "first": "Wood",
+  "year": 2015,
+  "journal": "Trends in Cell Biology"
+ },
+ "hoshino2015": {
+  "id": "hoshino2015",
+  "doi": "10.1038/nature15756",
+  "title": "Tumour exosome integrins determine organotropic metastasis",
+  "first": "Hoshino",
+  "year": 2015,
+  "journal": "Nature"
+ },
+ "poggio2019": {
+  "id": "poggio2019",
+  "doi": "10.1016/j.cell.2019.02.016",
+  "title": "Suppression of Exosomal PD-L1 Induces Systemic Anti-tumor Immunity and Memory",
+  "first": "Poggio",
+  "year": 2019,
+  "journal": "Cell"
+ },
+ "kamerkar2017": {
+  "id": "kamerkar2017",
+  "doi": "10.1038/nature22341",
+  "title": "Exosomes facilitate therapeutic targeting of oncogenic KRAS in pancreatic cancer",
+  "first": "Kamerkar",
+  "year": 2017,
+  "journal": "Nature"
+ },
+ "miyanishi2007": {
+  "id": "miyanishi2007",
+  "doi": "10.1038/nature06307",
+  "title": "Identification of Tim4 as a phosphatidylserine receptor",
+  "first": "Miyanishi",
+  "year": 2007,
+  "journal": "Nature"
+ },
+ "saunderson2014": {
+  "id": "saunderson2014",
+  "doi": "10.1182/blood-2013-03-489732",
+  "title": "CD169 mediates the capture of exosomes in spleen and lymph node",
+  "first": "Saunderson",
+  "year": 2014,
+  "journal": "Blood"
+ },
+ "christianson2013": {
+  "id": "christianson2013",
+  "doi": "10.1073/pnas.1304266110",
+  "title": "Cancer cell exosomes depend on cell-surface heparan sulfate proteoglycans for their internalization and functional activity",
+  "first": "Christianson",
+  "year": 2013,
+  "journal": "Proceedings of the National Academy of Sciences"
+ },
+ "purushothaman2016": {
+  "id": "purushothaman2016",
+  "doi": "10.1074/jbc.m115.686295",
+  "title": "Fibronectin on the Surface of Myeloma Cell-derived Exosomes Mediates Exosome-Cell Interactions",
+  "first": "Purushothaman",
+  "year": 2016,
+  "journal": "Journal of Biological Chemistry"
+ },
+ "segura2005": {
+  "id": "segura2005",
+  "doi": "10.1182/blood-2005-01-0220",
+  "title": "ICAM-1 on exosomes from mature dendritic cells is critical for efficient naive T-cell priming",
+  "first": "Segura",
+  "year": 2005,
+  "journal": "Blood"
+ },
+ "mulcahy2014": {
+  "id": "mulcahy2014",
+  "doi": "10.3402/jev.v3.24641",
+  "title": "Routes and mechanisms of extracellular vesicle uptake",
+  "first": "Mulcahy",
+  "year": 2014,
+  "journal": "Journal of Extracellular Vesicles"
+ },
+ "parolini2009": {
+  "id": "parolini2009",
+  "doi": "10.1074/jbc.m109.041152",
+  "title": "Microenvironmental pH Is a Key Factor for Exosome Traffic in Tumor Cells",
+  "first": "Parolini",
+  "year": 2009,
+  "journal": "Journal of Biological Chemistry"
+ },
+ "joshi2020": {
+  "id": "joshi2020",
+  "doi": "10.1021/acsnano.9b10033",
+  "title": "Endocytosis of Extracellular Vesicles and Release of Their Cargo from Endosomes",
+  "first": "Joshi",
+  "year": 2020,
+  "journal": "ACS Nano"
+ },
+ "bonsergent2021": {
+  "id": "bonsergent2021",
+  "doi": "10.1038/s41467-021-22126-y",
+  "title": "Quantitative characterization of extracellular vesicle uptake and content delivery within mammalian cells",
+  "first": "Bonsergent",
+  "year": 2021,
+  "journal": "Nature Communications"
+ },
+ "vargas2014": {
+  "id": "vargas2014",
+  "doi": "10.1096/fj.13-239053",
+  "title": "Syncytin proteins incorporated in placenta exosomes are important for cell uptake and show variation in abundance in serum exosomes from patients with preeclampsia",
+  "first": "Vargas",
+  "year": 2014,
+  "journal": "The FASEB Journal"
+ },
+ "gross2012": {
+  "id": "gross2012",
+  "doi": "10.1038/ncb2574",
+  "title": "Active Wnt proteins are secreted on exosomes",
+  "first": "Gross",
+  "year": 2012,
+  "journal": "Nature Cell Biology"
+ },
+ "webber2010": {
+  "id": "webber2010",
+  "doi": "10.1158/0008-5472.can-10-1722",
+  "title": "Cancer Exosomes Trigger Fibroblast to Myofibroblast Differentiation",
+  "first": "Webber",
+  "year": 2010,
+  "journal": "Cancer Research"
+ },
+ "chalmin2010": {
+  "id": "chalmin2010",
+  "doi": "10.1172/jci40483",
+  "title": "Membrane-associated Hsp72 from tumor-derived exosomes mediates STAT3-dependent immunosuppressive function of mouse and human myeloid-derived suppressor cells",
+  "first": "Chalmin",
+  "year": 2010,
+  "journal": "Journal of Clinical Investigation"
+ },
+ "soares2015": {
+  "id": "soares2015",
+  "doi": "10.1038/srep13243",
+  "title": "Gap junctional protein Cx43 is involved in the communication between extracellular vesicles and mammalian cells",
+  "first": "Soares",
+  "year": 2015,
+  "journal": "Scientific Reports"
+ },
+ "naslund2014": {
+  "id": "naslund2014",
+  "doi": "10.1097/qad.0000000000000159",
+  "title": "Exosomes from breast milk inhibit HIV-1 infection of dendritic cells and subsequent viral transfer to CD4+ T cells",
+  "first": "Näslund",
+  "year": 2014,
+  "journal": "AIDS"
+ },
+ "valadi2007": {
+  "id": "valadi2007",
+  "doi": "10.1038/ncb1596",
+  "title": "Exosome-mediated transfer of mRNAs and microRNAs is a novel mechanism of genetic exchange between cells",
+  "first": "Valadi",
+  "year": 2007,
+  "journal": "Nature Cell Biology"
+ },
+ "admyre2007": {
+  "id": "admyre2007",
+  "doi": "10.4049/jimmunol.179.3.1969",
+  "title": "Exosomes with Immune Modulatory Features Are Present in Human Breast Milk",
+  "first": "Admyre",
+  "year": 2007,
+  "journal": "The Journal of Immunology"
+ },
+ "izumi2012": {
+  "id": "izumi2012",
+  "doi": "10.3168/jds.2012-5489",
+  "title": "Bovine milk contains microRNA and messenger RNA that are stable under degradative conditions",
+  "first": "Izumi",
+  "year": 2012,
+  "journal": "Journal of Dairy Science"
+ },
+ "baier2014": {
+  "id": "baier2014",
+  "doi": "10.3945/jn.114.196436",
+  "title": "MicroRNAs Are Absorbed in Biologically Meaningful Amounts from Nutritionally Relevant Doses of Cow Milk and Affect Gene Expression in Peripheral Blood Mononuclear Cells, HEK-293 Kidney Cell Cultures, and Mouse Livers",
+  "first": "Baier",
+  "year": 2014,
+  "journal": "The Journal of Nutrition"
+ },
+ "title2015": {
+  "id": "title2015",
+  "doi": "10.1074/jbc.m115.676734",
+  "title": "Uptake and Function Studies of Maternal Milk-derived MicroRNAs",
+  "first": "Title",
+  "year": 2015,
+  "journal": "Journal of Biological Chemistry"
+ },
+ "manca2018": {
+  "id": "manca2018",
+  "doi": "10.1038/s41598-018-29780-1",
+  "title": "Milk exosomes are bioavailable and distinct microRNA cargos have unique tissue distribution patterns",
+  "first": "Manca",
+  "year": 2018,
+  "journal": "Scientific Reports"
+ },
+ "hock2017": {
+  "id": "hock2017",
+  "doi": "10.1016/j.jpedsurg.2017.01.032",
+  "title": "Breast milk-derived exosomes promote intestinal epithelial cell growth",
+  "first": "Hock",
+  "year": 2017,
+  "journal": "Journal of Pediatric Surgery"
+ },
+ "chen2016milk": {
+  "id": "chen2016milk",
+  "doi": "10.1038/srep33862",
+  "title": "Porcine milk-derived exosomes promote proliferation of intestinal epithelial cells",
+  "first": "Chen",
+  "year": 2016,
+  "journal": "Scientific Reports"
+ },
+ "agrawal2017": {
+  "id": "agrawal2017",
+  "doi": "10.1016/j.nano.2017.03.001",
+  "title": "Milk-derived exosomes for oral delivery of paclitaxel",
+  "first": "Agrawal",
+  "year": 2017,
+  "journal": "Nanomedicine: Nanotechnology, Biology and Medicine"
+ },
+ "melnik2019": {
+  "id": "melnik2019",
+  "doi": "10.1186/s12967-018-1760-8",
+  "title": "Exosomes of pasteurized milk: potential pathogens of Western diseases",
+  "first": "Melnik",
+  "year": 2019,
+  "journal": "Journal of Translational Medicine"
+ },
+ "khan2015": {
+  "id": "khan2015",
+  "doi": "10.1161/circresaha.117.305990",
+  "title": "Embryonic Stem Cell–Derived Exosomes Promote Endogenous Repair Mechanisms and Enhance Cardiac Function Following Myocardial Infarction",
+  "first": "Khan",
+  "year": 2015,
+  "journal": "Circulation Research"
+ },
+ "yu2023": {
+  "id": "yu2023",
+  "doi": "10.1016/j.bioactmat.2023.06.011",
+  "title": "Embryonic stem cell-derived extracellular vesicles rejuvenate senescent cells and antagonize aging in mice",
+  "first": "Yu",
+  "year": 2023,
+  "journal": "Bioactive Materials"
+ },
+ "lai2010": {
+  "id": "lai2010",
+  "doi": "10.1016/j.scr.2009.12.003",
+  "title": "Exosome secreted by MSC reduces myocardial ischemia/reperfusion injury",
+  "first": "Lai",
+  "year": 2010,
+  "journal": "Stem Cell Research"
+ },
+ "yoshida2019": {
+  "id": "yoshida2019",
+  "doi": "10.1016/j.cmet.2019.05.015",
+  "title": "Extracellular Vesicle-Contained eNAMPT Delays Aging and Extends Lifespan in Mice",
+  "first": "Yoshida",
+  "year": 2019,
+  "journal": "Cell Metabolism"
+ },
+ "sahu2021": {
+  "id": "sahu2021",
+  "doi": "10.1038/s43587-021-00143-2",
+  "title": "Regulation of aged skeletal muscle regeneration by circulating extracellular vesicles",
+  "first": "Sahu",
+  "year": 2021,
+  "journal": "Nature Aging"
+ },
+ "chen2024": {
+  "id": "chen2024",
+  "doi": "10.1038/s43587-024-00612-4",
+  "title": "Small extracellular vesicles from young plasma reverse age-related functional declines by improving mitochondrial energy metabolism",
+  "first": "Chen",
+  "year": 2024,
+  "journal": "Nature Aging"
+ },
+ "fafian2020": {
+  "id": "fafian2020",
+  "doi": "10.1016/j.cmet.2020.06.004",
+  "title": "Small Extracellular Vesicles Have GST Activity and Ameliorate Senescence-Related Tissue Damage",
+  "first": "Fafián-Labora",
+  "year": 2020,
+  "journal": "Cell Metabolism"
+ },
+ "zhang2017hypo": {
+  "id": "zhang2017hypo",
+  "doi": "10.1038/nature23282",
+  "title": "Hypothalamic stem cells control ageing speed partly through exosomal miRNAs",
+  "first": "Zhang",
+  "year": 2017,
+  "journal": "Nature"
+ },
+ "takasugi2017": {
+  "id": "takasugi2017",
+  "doi": "10.1038/ncomms15728",
+  "title": "Small extracellular vesicles secreted from senescent cells promote cancer cell proliferation through EphA2",
+  "first": "Takasugi",
+  "year": 2017,
+  "journal": "Nature Communications"
+ },
+ "borghesan2019": {
+  "id": "borghesan2019",
+  "doi": "10.1016/j.celrep.2019.05.095",
+  "title": "Small Extracellular Vesicles Are Key Regulators of Non-cell Autonomous Intercellular Communication in Senescence via the Interferon Protein IFITM3",
+  "first": "Borghesan",
+  "year": 2019,
+  "journal": "Cell Reports"
+ },
+ "takahashi2017": {
+  "id": "takahashi2017",
+  "doi": "10.1038/ncomms15287",
+  "title": "Exosomes maintain cellular homeostasis by excreting harmful DNA from cells",
+  "first": "Takahashi",
+  "year": 2017,
+  "journal": "Nature Communications"
+ },
+ "alibhai2020": {
+  "id": "alibhai2020",
+  "doi": "10.1111/acel.13103",
+  "title": "Cellular senescence contributes to age‐dependent changes in circulating extracellular vesicle cargo and function",
+  "first": "Alibhai",
+  "year": 2020,
+  "journal": "Aging Cell"
+ },
+ "eitan2017": {
+  "id": "eitan2017",
+  "doi": "10.1038/s41598-017-01386-z",
+  "title": "Age-Related Changes in Plasma Extracellular Vesicle Characteristics and Internalization by Leukocytes",
+  "first": "Eitan",
+  "year": 2017,
+  "journal": "Scientific Reports"
+ },
+ "lazo2021": {
+  "id": "lazo2021",
+  "doi": "10.1111/acel.13283",
+  "title": "Mitochondrial DNA in extracellular vesicles declines with age",
+  "first": "Lazo",
+  "year": 2020,
+  "journal": "Aging Cell"
+ },
+ "fulzele2019": {
+  "id": "fulzele2019",
+  "doi": "10.18632/aging.101874",
+  "title": "Muscle-derived miR-34a increases with age in circulating extracellular vesicles and induces senescence of bone marrow stem cells",
+  "first": "Fulzele",
+  "year": 2019,
+  "journal": "Aging"
+ },
+ "davis2017": {
+  "id": "davis2017",
+  "doi": "10.1089/ten.tea.2016.0525",
+  "title": "MicroRNA-183-5p Increases with Age in Bone-Derived Extracellular Vesicles, Suppresses Bone Marrow Stromal (Stem) Cell Proliferation, and Induces Stem Cell Senescence",
+  "first": "Davis",
+  "year": 2017,
+  "journal": "Tissue Engineering Part A"
+ },
+ "asai2015": {
+  "id": "asai2015",
+  "doi": "10.1038/nn.4132",
+  "title": "Depletion of microglia and inhibition of exosome synthesis halt tau propagation",
+  "first": "Asai",
+  "year": 2015,
+  "journal": "Nature Neuroscience"
+ },
+ "rajendran2006": {
+  "id": "rajendran2006",
+  "doi": "10.1073/pnas.0603838103",
+  "title": "Alzheimer's disease β-amyloid peptides are released in association with exosomes",
+  "first": "Rajendran",
+  "year": 2006,
+  "journal": "Proceedings of the National Academy of Sciences"
+ },
+ "emmanouilidou2010": {
+  "id": "emmanouilidou2010",
+  "doi": "10.1523/jneurosci.5699-09.2010",
+  "title": "Cell-Produced α-Synuclein Is Secreted in a Calcium-Dependent Manner by Exosomes and Impacts Neuronal Survival",
+  "first": "Emmanouilidou",
+  "year": 2010,
+  "journal": "The Journal of Neuroscience"
+ },
+ "fevrier2004": {
+  "id": "fevrier2004",
+  "doi": "10.1073/pnas.0308413101",
+  "title": "Cells release prions in association with exosomes",
+  "first": "Fevrier",
+  "year": 2004,
+  "journal": "Proceedings of the National Academy of Sciences"
+ },
+ "iguchi2016": {
+  "id": "iguchi2016",
+  "doi": "10.1093/brain/aww237",
+  "title": "Exosome secretion is a key pathway for clearance of pathological TDP-43",
+  "first": "Iguchi",
+  "year": 2016,
+  "journal": "Brain"
+ },
+ "torralba2018": {
+  "id": "torralba2018",
+  "doi": "10.1038/s41467-018-05077-9",
+  "title": "Priming of dendritic cells by DNA-containing extracellular vesicles from activated T cells through antigen-driven contacts",
+  "first": "Torralba",
+  "year": 2018,
+  "journal": "Nature Communications"
+ },
+ "hayakawa2016": {
+  "id": "hayakawa2016",
+  "doi": "10.1038/nature18928",
+  "title": "Transfer of mitochondria from astrocytes to neurons after stroke",
+  "first": "Hayakawa",
+  "year": 2016,
+  "journal": "Nature"
+ },
+ "imai2015": {
+  "id": "imai2015",
+  "doi": "10.3402/jev.v4.26238",
+  "title": "Macrophage‐dependent clearance of systemically administered B16BL6‐derived exosomes from the blood circulation in mice",
+  "first": "Imai",
+  "year": 2015,
+  "journal": "Journal of Extracellular Vesicles"
+ },
+ "matsumoto2017": {
+  "id": "matsumoto2017",
+  "doi": "10.1016/j.xphs.2016.07.022",
+  "title": "Role of Phosphatidylserine-Derived Negative Surface Charges in the Recognition and Uptake of Intravenously Injected B16BL6-Derived Exosomes by Macrophages",
+  "first": "Matsumoto",
+  "year": 2017,
+  "journal": "Journal of Pharmaceutical Sciences"
+ },
+ "thery2002": {
+  "id": "thery2002",
+  "doi": "10.1038/ni854",
+  "title": "Indirect activation of naïve CD4+ T cells by dendritic cell–derived exosomes",
+  "first": "Théry",
+  "year": 2002,
+  "journal": "Nature Immunology"
+ },
+ "raposo1996": {
+  "id": "raposo1996",
+  "doi": "10.1084/jem.183.3.1161",
+  "title": "B lymphocytes secrete antigen-presenting vesicles.",
+  "first": "Raposo",
+  "year": 1996,
+  "journal": "The Journal of experimental medicine"
+ },
+ "thomou2017": {
+  "id": "thomou2017",
+  "doi": "10.1038/nature21365",
+  "title": "Adipose-derived circulating miRNAs regulate gene expression in other tissues",
+  "first": "Thomou",
+  "year": 2017,
+  "journal": "Nature"
+ },
+ "ying2017": {
+  "id": "ying2017",
+  "doi": "10.1016/j.cell.2017.08.035",
+  "title": "Adipose Tissue Macrophage-Derived Exosomal miRNAs Can Modulate In Vivo and In Vitro Insulin Sensitivity",
+  "first": "Ying",
+  "year": 2017,
+  "journal": "Cell"
+ },
+ "anderson2003": {
+  "id": "anderson2003",
+  "doi": "10.1007/s11926-003-0071-z",
+  "title": "Matrix vesicles and calcification",
+  "first": "Anderson",
+  "year": 2003,
+  "journal": "Current Rheumatology Reports"
+ },
+ "ronquist2012": {
+  "id": "ronquist2012",
+  "doi": "10.1111/j.1365-2796.2011.02487.x",
+  "title": "Prostasomes are mediators of intercellular communication: from basic research to clinical implications",
+  "first": "Ronquist",
+  "year": 2011,
+  "journal": "Journal of Internal Medicine"
+ },
+ "mcbroom2006": {
+  "id": "mcbroom2006",
+  "doi": "10.1111/j.1365-2958.2006.05522.x",
+  "title": "Release of outer membrane vesicles by Gram‐negative bacteria is a novel envelope stress response",
+  "first": "McBroom",
+  "year": 2006,
+  "journal": "Molecular Microbiology"
+ },
+ "mu2014": {
+  "id": "mu2014",
+  "doi": "10.1002/mnfr.201300729",
+  "title": "Interspecies communication between plant and mouse gut host cells through edible plant derived exosome‐like nanoparticles",
+  "first": "Mu",
+  "year": 2014,
+  "journal": "Molecular Nutrition & Food Research"
+ },
+ "salomon2014": {
+  "id": "salomon2014",
+  "doi": "10.1371/journal.pone.0098667",
+  "title": "A Gestational Profile of Placental Exosomes in Maternal Plasma and Their Effects on Endothelial Cell Migration",
+  "first": "Salomon",
+  "year": 2014,
+  "journal": "PLoS ONE"
+ },
+ "donker2012": {
+  "id": "donker2012",
+  "doi": "10.1093/molehr/gas013",
+  "title": "The expression profile of C19MC microRNAs in primary human trophoblast cells and exosomes",
+  "first": "Donker",
+  "year": 2012,
+  "journal": "Molecular Human Reproduction"
+ },
+ "giacomini2017": {
+  "id": "giacomini2017",
+  "doi": "10.1038/s41598-017-05549-w",
+  "title": "Secretome of in vitro cultured human embryos contains extracellular vesicles that are uptaken by the maternal side",
+  "first": "Giacomini",
+  "year": 2017,
+  "journal": "Scientific Reports"
+ },
+ "balbi2017": {
+  "id": "balbi2017",
+  "doi": "10.1002/sctm.16-0297",
+  "title": "First Characterization of Human Amniotic Fluid Stem Cell Extracellular Vesicles as a Powerful Paracrine Tool Endowed with Regenerative Potential",
+  "first": "Balbi",
+  "year": 2017,
+  "journal": "Stem Cells Translational Medicine"
+ },
+ "kordelas2014": {
+  "id": "kordelas2014",
+  "doi": "10.1038/leu.2014.41",
+  "title": "MSC-derived exosomes: a novel tool to treat therapy-refractory graft-versus-host disease",
+  "first": "Kordelas",
+  "year": 2014,
+  "journal": "Leukemia"
+ },
+ "lightner2023": {
+  "id": "lightner2023",
+  "doi": "10.1016/j.chest.2023.06.024",
+  "title": "Bone Marrow Mesenchymal Stem Cell-Derived Extracellular Vesicle Infusion for the Treatment of Respiratory Failure From COVID-19",
+  "first": "Lightner",
+  "year": 2023,
+  "journal": "CHEST"
+ },
+ "kwon2020": {
+  "id": "kwon2020",
+  "doi": "10.2340/00015555-3666",
+  "title": "Combination Treatment with Human Adipose Tissue Stem Cell-derived Exosomes and Fractional CO2 Laser for Acne Scars: A 12-week Prospective, Double-blind, Randomized, Split-face Study",
+  "first": "Kwon",
+  "year": 2020,
+  "journal": "Acta Dermato Venereologica"
+ },
+ "park2023": {
+  "id": "park2023",
+  "doi": "10.1111/jocd.15872",
+  "title": "Efficacy of combined treatment with human adipose tissue stem cell‐derived exosome‐containing solution and microneedling for facial skin aging: A 12‐week prospective, randomized, split‐face study",
+  "first": "Park",
+  "year": 2023,
+  "journal": "Journal of Cosmetic Dermatology"
+ },
+ "proffer2022": {
+  "id": "proffer2022",
+  "doi": "10.1093/asj/sjac149",
+  "title": "Efficacy and Tolerability of Topical Platelet Exosomes for Skin Rejuvenation: Six-Week Results",
+  "first": "Proffer",
+  "year": 2022,
+  "journal": "Aesthetic Surgery Journal"
+ },
+ "lener2015": {
+  "id": "lener2015",
+  "doi": "10.3402/jev.v4.30087",
+  "title": "Applying extracellular vesicles based therapeutics in clinical trials – an ISEV position paper",
+  "first": "Lener",
+  "year": 2015,
+  "journal": "Journal of Extracellular Vesicles"
+ },
+ "mathieu2021": {
+  "id": "mathieu2021",
+  "doi": "10.1038/s41467-021-24384-2",
+  "title": "Specificities of exosome versus small ectosome secretion revealed by live intracellular tracking of CD63 and CD9",
+  "first": "Mathieu",
+  "year": 2021,
+  "journal": "Nature Communications"
+ },
+ "sodar2016": {
+  "id": "sodar2016",
+  "doi": "10.1038/srep24316",
+  "title": "Low-density lipoprotein mimics blood plasma-derived exosomes and microvesicles during isolation and detection",
+  "first": "Sódar",
+  "year": 2016,
+  "journal": "Scientific Reports"
+ },
+ "arraud2014": {
+  "id": "arraud2014",
+  "doi": "10.1111/jth.12554",
+  "title": "Extracellular vesicles from blood plasma: determination of their morphology, size, phenotype and concentration",
+  "first": "Arraud",
+  "year": 2014,
+  "journal": "Journal of Thrombosis and Haemostasis"
+ },
+ "murillo2019": {
+  "id": "murillo2019",
+  "doi": "10.1016/j.cell.2019.02.018",
+  "title": "exRNA Atlas Analysis Reveals Distinct Extracellular RNA Cargo Types and Their Carriers Present across Human Biofluids",
+  "first": "Murillo",
+  "year": 2019,
+  "journal": "Cell"
+ },
+ "villarroya2013": {
+  "id": "villarroya2013",
+  "doi": "10.1038/ncomms3980",
+  "title": "Sumoylated hnRNPA2B1 controls the sorting of miRNAs into exosomes through binding to specific motifs",
+  "first": "Villarroya-Beltri",
+  "year": 2013,
+  "journal": "Nature Communications"
+ },
+ "chevillet2014": {
+  "id": "chevillet2014",
+  "doi": "10.1073/pnas.1408301111",
+  "title": "Quantitative and stoichiometric analysis of the microRNA content of exosomes",
+  "first": "Chevillet",
+  "year": 2014,
+  "journal": "Proceedings of the National Academy of Sciences"
+ },
+ "thakur2014": {
+  "id": "thakur2014",
+  "doi": "10.1038/cr.2014.44",
+  "title": "Double-stranded DNA in exosomes: a novel biomarker in cancer detection",
+  "first": "Thakur",
+  "year": 2014,
+  "journal": "Cell Research"
+ },
+ "wiklander2015": {
+  "id": "wiklander2015",
+  "doi": "10.3402/jev.v4.26316",
+  "title": "Extracellular vesicle in vivo biodistribution is determined by cell source, route of administration and targeting",
+  "first": "Wiklander",
+  "year": 2015,
+  "journal": "Journal of Extracellular Vesicles"
+ },
+ "toth2021": {
+  "id": "toth2021",
+  "doi": "10.1002/jev2.12140",
+  "title": "Formation of a protein corona on the surface of extracellular vesicles in blood plasma",
+  "first": "Tóth",
+  "year": 2021,
+  "journal": "Journal of Extracellular Vesicles"
+ },
+ "buzas2022": {
+  "id": "buzas2022",
+  "doi": "10.1038/s41577-022-00763-8",
+  "title": "The roles of extracellular vesicles in the immune system",
+  "first": "Buzas",
+  "year": 2022,
+  "journal": "Nature Reviews Immunology"
+ },
+ "hergenreider2012": {
+  "id": "hergenreider2012",
+  "doi": "10.1038/ncb2441",
+  "title": "Atheroprotective communication between endothelial cells and smooth muscle cells through miRNAs",
+  "first": "Hergenreider",
+  "year": 2012,
+  "journal": "Nature Cell Biology"
+ },
+ "cossetti2014": {
+  "id": "cossetti2014",
+  "doi": "10.1016/j.molcel.2014.11.009",
+  "title": "Extracellular Vesicles from Neural Stem Cells Transfer IFN-γ via Ifngr1 to Activate Stat1 Signaling in Target Cells",
+  "first": "Cossetti",
+  "year": 2014,
+  "journal": "Molecular Cell"
+ },
+ "sardar2018": {
+  "id": "sardar2018",
+  "doi": "10.1007/s00401-018-1868-1",
+  "title": "Alzheimer’s disease pathology propagation by exosomes containing toxic amyloid-beta oligomers",
+  "first": "Sardar Sinha",
+  "year": 2018,
+  "journal": "Acta Neuropathologica"
+ },
+ "phinney2015": {
+  "id": "phinney2015",
+  "doi": "10.1038/ncomms9472",
+  "title": "Mesenchymal stem cells use extracellular vesicles to outsource mitophagy and shuttle microRNAs",
+  "first": "Phinney",
+  "year": 2015,
+  "journal": "Nature Communications"
+ },
+ "sansone2017": {
+  "id": "sansone2017",
+  "doi": "10.1073/pnas.1704862114",
+  "title": "Packaging and transfer of mitochondrial DNA via exosomes regulate escape from dormancy in hormonal therapy-resistant breast cancer",
+  "first": "Sansone",
+  "year": 2017,
+  "journal": "Proceedings of the National Academy of Sciences"
+ },
+ "melentijevic2017": {
+  "id": "melentijevic2017",
+  "doi": "10.1038/nature21362",
+  "title": "C. elegans neurons jettison protein aggregates and mitochondria under neurotoxic stress",
+  "first": "Melentijevic",
+  "year": 2017,
+  "journal": "Nature"
+ },
+ "nicolasavila2020": {
+  "id": "nicolasavila2020",
+  "doi": "10.1016/j.cell.2020.08.031",
+  "title": "A Network of Macrophages Supports Mitochondrial Homeostasis in the Heart",
+  "first": "Nicolás-Ávila",
+  "year": 2020,
+  "journal": "Cell"
+ },
+ "dacunzo2021": {
+  "id": "dacunzo2021",
+  "doi": "10.1126/sciadv.abe5085",
+  "title": "Mitovesicles are a novel population of extracellular vesicles of mitochondrial origin altered in Down syndrome",
+  "first": "D’Acunzo",
+  "year": 2021,
+  "journal": "Science Advances"
+ },
+ "pastuzyn2018": {
+  "id": "pastuzyn2018",
+  "doi": "10.1016/j.cell.2018.03.024",
+  "title": "The Neuronal Gene Arc Encodes a Repurposed Retrotransposon Gag Protein that Mediates Intercellular RNA Transfer",
+  "first": "Pastuzyn",
+  "year": 2018,
+  "journal": "Cell"
+ },
+ "chen2018pdl1": {
+  "id": "chen2018pdl1",
+  "doi": "10.1038/s41586-018-0392-8",
+  "title": "Exosomal PD-L1 contributes to immunosuppression and is associated with anti-PD-1 response",
+  "first": "Chen",
+  "year": 2018,
+  "journal": "Nature"
+ },
+ "nazarenko2010": {
+  "id": "nazarenko2010",
+  "doi": "10.1158/0008-5472.can-09-2470",
+  "title": "Cell Surface Tetraspanin Tspan8 Contributes to Molecular Pathways of Exosome-Induced Endothelial Cell Activation",
+  "first": "Nazarenko",
+  "year": 2010,
+  "journal": "Cancer Research"
+ },
+ "costasilva2015": {
+  "id": "costasilva2015",
+  "doi": "10.1038/ncb3169",
+  "title": "Pancreatic cancer exosomes initiate pre-metastatic niche formation in the liver",
+  "first": "Costa-Silva",
+  "year": 2015,
+  "journal": "Nature Cell Biology"
+ },
+ "peinado2012": {
+  "id": "peinado2012",
+  "doi": "10.1038/nm.2753",
+  "title": "Melanoma exosomes educate bone marrow progenitor cells toward a pro-metastatic phenotype through MET",
+  "first": "Peinado",
+  "year": 2012,
+  "journal": "Nature Medicine"
+ },
+ "boilard2010": {
+  "id": "boilard2010",
+  "doi": "10.1126/science.1181928",
+  "title": "Platelets Amplify Inflammation in Arthritis via Collagen-Dependent Microparticle Production",
+  "first": "Boilard",
+  "year": 2010,
+  "journal": "Science"
+ },
+ "skotland2019": {
+  "id": "skotland2019",
+  "doi": "10.1016/j.plipres.2017.03.001",
+  "title": "Lipids in exosomes: Current knowledge and the way forward",
+  "first": "Skotland",
+  "year": 2017,
+  "journal": "Progress in Lipid Research"
+ },
+ "misev2023": {
+  "id": "misev2023",
+  "doi": "10.1002/jev2.12404",
+  "title": "Minimal information for studies of extracellular vesicles (MISEV2023): From basic to advanced approaches",
+  "first": "Welsh",
+  "year": 2024,
+  "journal": "Journal of Extracellular Vesicles"
+ },
+ "misev2018": {
+  "id": "misev2018",
+  "doi": "10.1080/20013078.2018.1535750",
+  "title": "Minimal information for studies of extracellular vesicles 2018 (MISEV2018): a position statement of the International Society for Extracellular Vesicles and update of the MISEV2014 guidelines",
+  "first": "Théry",
+  "year": 2018,
+  "journal": "Journal of Extracellular Vesicles"
+ },
+ "zhang2018": {
+  "id": "zhang2018",
+  "doi": "10.1038/s41556-018-0040-4",
+  "title": "Identification of distinct nanoparticles and subsets of extracellular vesicles by asymmetric flow field-flow fractionation",
+  "first": "Zhang",
+  "year": 2018,
+  "journal": "Nature Cell Biology"
+ },
+ "hoshino2020": {
+  "id": "hoshino2020",
+  "doi": "10.1016/j.cell.2020.07.009",
+  "title": "Extracellular Vesicle and Particle Biomarkers Define Multiple Human Cancers",
+  "first": "Hoshino",
+  "year": 2020,
+  "journal": "Cell"
+ },
+ "kalluri2020": {
+  "id": "kalluri2020",
+  "doi": "10.1126/science.aau6977",
+  "title": "The biology, function, and biomedical applications of exosomes",
+  "first": "Kalluri",
+  "year": 2020,
+  "journal": "Science"
+ },
+ "fitzner2011": {
+  "id": "fitzner2011",
+  "doi": "10.1242/jcs.074088",
+  "title": "Selective transfer of exosomes from oligodendrocytes to microglia by macropinocytosis",
+  "first": "Fitzner",
+  "year": 2011,
+  "journal": "Journal of Cell Science"
+ },
+ "rosina2022": {
+  "id": "rosina2022",
+  "doi": "10.1016/j.cmet.2022.02.016",
+  "title": "Ejection of damaged mitochondria and their removal by macrophages ensure efficient thermogenesis in brown adipose tissue",
+  "first": "Rosina",
+  "year": 2022,
+  "journal": "Cell Metabolism"
+ },
+ "westergard2016": {
+  "id": "westergard2016",
+  "doi": "10.1016/j.celrep.2016.09.032",
+  "title": "Cell-to-Cell Transmission of Dipeptide Repeat Proteins Linked to C9orf72-ALS/FTD",
+  "first": "Westergard",
+  "year": 2016,
+  "journal": "Cell Reports"
+ },
+ "danzer2012": {
+  "id": "danzer2012",
+  "doi": "10.1186/1750-1326-7-42",
+  "title": "Exosomal cell-to-cell transmission of alpha synuclein oligomers",
+  "first": "Danzer",
+  "year": 2012,
+  "journal": "Molecular Neurodegeneration"
+ },
+ "wang2017tau": {
+  "id": "wang2017tau",
+  "doi": "10.1186/s13024-016-0143-y",
+  "title": "The release and trans-synaptic transmission of Tau via exosomes",
+  "first": "Wang",
+  "year": 2017,
+  "journal": "Molecular Neurodegeneration"
+ },
+ "safaei2005": {
+  "id": "safaei2005",
+  "doi": "10.1158/1535-7163.mct-05-0102",
+  "title": "Abnormal lysosomal trafficking and enhanced exosomal export of cisplatin in drug-resistant human ovarian carcinoma cells",
+  "first": "Safaei",
+  "year": 2005,
+  "journal": "Molecular Cancer Therapeutics"
+ },
+ "abrami2013": {
+  "id": "abrami2013",
+  "doi": "10.1016/j.celrep.2013.10.019",
+  "title": "Hijacking Multivesicular Bodies Enables Long-Term and Exosome-Mediated Long-Distance Action of Anthrax Toxin",
+  "first": "Abrami",
+  "year": 2013,
+  "journal": "Cell Reports"
+ },
+ "lenassi2010": {
+  "id": "lenassi2010",
+  "doi": "10.1111/j.1600-0854.2009.01006.x",
+  "title": "HIV Nef is Secreted in Exosomes and Triggers Apoptosis in Bystander CD4+ T Cells",
+  "first": "Lenassi",
+  "year": 2009,
+  "journal": "Traffic"
+ },
+ "besse2016": {
+  "id": "besse2016",
+  "doi": "10.1080/2162402x.2015.1071008",
+  "title": "Dendritic cell-derived exosomes as maintenance immunotherapy after first line chemotherapy in NSCLC",
+  "first": "Besse",
+  "year": 2016,
+  "journal": "OncoImmunology"
+ },
+ "smyth2013": {
+  "id": "smyth2013",
+  "doi": "10.1002/eji.201242909",
+  "title": "CD73 expression on extracellular vesicles derived from CD4+CD25+Foxp3+ T cells contributes to their regulatory function",
+  "first": "Smyth",
+  "year": 2013,
+  "journal": "European Journal of Immunology"
+ },
+ "hanayama2002": {
+  "id": "hanayama2002",
+  "doi": "10.1038/417182a",
+  "title": "Identification of a factor that links apoptotic cells to phagocytes",
+  "first": "Hanayama",
+  "year": 2002,
+  "journal": "Nature"
+ },
+ "aldache2020": {
+  "id": "aldache2020",
+  "doi": "10.1096/fj.201901917rr",
+  "title": "Blood contains circulating cell‐free respiratory competent mitochondria",
+  "first": "Al Amir Dache",
+  "year": 2020,
+  "journal": "The FASEB Journal"
+ },
+ "zhang2015wnt4": {
+  "id": "zhang2015wnt4",
+  "doi": "10.1002/stem.1771",
+  "title": "HucMSC-Exosome Mediated-Wnt4 Signaling Is Required for Cutaneous Wound Healing",
+  "first": "Zhang",
+  "year": 2015,
+  "journal": "Stem Cells"
+ },
+ "liu2019ipsc": {
+  "id": "liu2019ipsc",
+  "doi": "10.1002/stem.2996",
+  "title": "Highly Purified Human Extracellular Vesicles Produced by Stem Cells Alleviate Aging Cellular Phenotypes of Senescent Human Cells",
+  "first": "Liu",
+  "year": 2019,
+  "journal": "Stem Cells"
+ },
+ "chen2019esc": {
+  "id": "chen2019esc",
+  "doi": "10.1186/s13287-019-1253-6",
+  "title": "Human embryonic stem cell-derived exosomes promote pressure ulcer healing in aged mice by rejuvenating senescent endothelial cells",
+  "first": "Chen",
+  "year": 2019,
+  "journal": "Stem Cell Research & Therapy"
+ },
+ "ibrahim2014": {
+  "id": "ibrahim2014",
+  "doi": "10.1016/j.stemcr.2014.04.006",
+  "title": "Exosomes as Critical Agents of Cardiac Regeneration Triggered by Cell Therapy",
+  "first": "Ibrahim",
+  "year": 2014,
+  "journal": "Stem Cell Reports"
+ },
+ "grigorian2017": {
+  "id": "grigorian2017",
+  "doi": "10.1093/eurheartj/ehx454",
+  "title": "Cardiac and systemic rejuvenation after cardiosphere-derived cell therapy in senescent rats",
+  "first": "Grigorian-Shamagian",
+  "year": 2017,
+  "journal": "European Heart Journal"
+ },
+ "weilner2016": {
+  "id": "weilner2016",
+  "doi": "10.1111/acel.12484",
+  "title": "Secreted microvesicular miR-31 inhibits osteogenic differentiation of mesenchymal stem cells",
+  "first": "Weilner",
+  "year": 2016,
+  "journal": "Aging Cell"
+ },
+ "jeon2019": {
+  "id": "jeon2019",
+  "doi": "10.1172/jci.insight.125019",
+  "title": "Senescence cell–associated extracellular vesicles serve as osteoarthritis disease and therapeutic markers",
+  "first": "Jeon",
+  "year": 2019,
+  "journal": "JCI Insight"
+ },
+ "lehmann2008": {
+  "id": "lehmann2008",
+  "doi": "10.1158/0008-5472.can-07-6538",
+  "title": "Senescence-Associated Exosome Release from Human Prostate Cancer Cells",
+  "first": "Lehmann",
+  "year": 2008,
+  "journal": "Cancer Research"
+ },
+ "pieters2015": {
+  "id": "pieters2015",
+  "doi": "10.1371/journal.pone.0121123",
+  "title": "Commercial Cow Milk Contains Physically Stable Extracellular Vesicles Expressing Immunoregulatory TGF-β",
+  "first": "Pieters",
+  "year": 2015,
+  "journal": "PLOS ONE"
+ },
+ "reinhardt2012": {
+  "id": "reinhardt2012",
+  "doi": "10.1016/j.jprot.2011.11.017",
+  "title": "Bovine milk exosome proteome",
+  "first": "Reinhardt",
+  "year": 2012,
+  "journal": "Journal of Proteomics"
+ },
+ "arntz2015": {
+  "id": "arntz2015",
+  "doi": "10.1002/mnfr.201500222",
+  "title": "Oral administration of bovine milk derived extracellular vesicles attenuates arthritis in two mouse models",
+  "first": "Arntz",
+  "year": 2015,
+  "journal": "Molecular Nutrition & Food Research"
+ },
+ "thangaraju2021": {
+  "id": "thangaraju2021",
+  "doi": "10.3390/ijms22010153",
+  "title": "Extracellular Vesicles from Red Blood Cells and Their Evolving Roles in Health, Coagulopathy and Therapy",
+  "first": "Thangaraju",
+  "year": 2020,
+  "journal": "International Journal of Molecular Sciences"
+ },
+ "dreux2012": {
+  "id": "dreux2012",
+  "doi": "10.1016/j.chom.2012.08.010",
+  "title": "Short-Range Exosomal Transfer of Viral RNA from Infected Cells to Plasmacytoid Dendritic Cells Triggers Innate Immunity",
+  "first": "Dreux",
+  "year": 2012,
+  "journal": "Cell Host & Microbe"
+ },
+ "feng2010": {
+  "id": "feng2010",
+  "doi": "10.1111/j.1600-0854.2010.01041.x",
+  "title": "Cellular Internalization of Exosomes Occurs Through Phagocytosis",
+  "first": "Feng",
+  "year": 2010,
+  "journal": "Traffic"
+ },
+ "morelli2004": {
+  "id": "morelli2004",
+  "doi": "10.1182/blood-2004-03-0824",
+  "title": "Endocytosis, intracellular sorting, and processing of exosomes by dendritic cells",
+  "first": "Morelli",
+  "year": 2004,
+  "journal": "Blood"
+ },
+ "elandaloussi2013": {
+  "id": "elandaloussi2013",
+  "doi": "10.1038/nrd3978",
+  "title": "Extracellular vesicles: biology and emerging therapeutic opportunities",
+  "first": "EL Andaloussi",
+  "year": 2013,
+  "journal": "Nature Reviews Drug Discovery"
+ },
+ "turek2021": {
+  "id": "turek2021",
+  "doi": "10.15252/embr.202052071",
+  "title": "Muscle-derived exophers promote reproductive fitness",
+  "first": "Turek",
+  "year": 2021,
+  "journal": "The EMBO Reports"
+ },
+ "cooper2021": {
+  "id": "cooper2021",
+  "doi": "10.1073/pnas.2101410118",
+  "title": "Stress increases in exopher-mediated neuronal extrusion require lipid biosynthesis, FGF, and EGF RAS/MAPK signaling",
+  "first": "Cooper",
+  "year": 2021,
+  "journal": "Proceedings of the National Academy of Sciences"
+ },
+ "siddique2021": {
+  "id": "siddique2021",
+  "doi": "10.1101/2021.12.06.471479",
+  "title": "Exophers are components of mammalian cell neurobiology in health and disease",
+  "first": "Siddique",
+  "year": 2021,
+  "journal": ""
+ },
+ "grad2014": {
+  "id": "grad2014",
+  "doi": "10.1073/pnas.1312245111",
+  "title": "Intercellular propagated misfolding of wild-type Cu/Zn superoxide dismutase occurs via exosome-dependent and -independent mechanisms",
+  "first": "Grad",
+  "year": 2014,
+  "journal": "Proceedings of the National Academy of Sciences"
+ },
+ "golan2017": {
+  "id": "golan2017",
+  "doi": "10.1002/mnfr.201700009",
+  "title": "Characterization and biological function of milk‐derived miRNAs",
+  "first": "Golan‐Gerstl",
+  "year": 2017,
+  "journal": "Molecular Nutrition & Food Research"
+ },
+ "jiang2019mig": {
+  "id": "jiang2019mig",
+  "doi": "10.1038/s41556-019-0358-6",
+  "title": "Migrasomes provide regional cues for organ morphogenesis during zebrafish gastrulation",
+  "first": "Jiang",
+  "year": 2019,
+  "journal": "Nature Cell Biology"
+ },
+ "jeppesen2019": {
+  "id": "jeppesen2019",
+  "doi": "10.1016/j.cell.2019.02.029",
+  "title": "Reassessment of Exosome Composition",
+  "first": "Jeppesen",
+  "year": 2019,
+  "journal": "Cell"
+ },
+ "zhang2021": {
+  "id": "zhang2021",
+  "doi": "10.1038/s41556-021-00805-8",
+  "title": "Supermeres are functional extracellular nanoparticles replete with disease biomarkers and therapeutic targets",
+  "first": "Zhang",
+  "year": 2021,
+  "journal": "Nature Cell Biology"
+ },
+ "vanaja2016": {
+  "id": "vanaja2016",
+  "doi": "10.1016/j.cell.2016.04.015",
+  "title": "Bacterial Outer Membrane Vesicles Mediate Cytosolic Localization of LPS and Caspase-11 Activation",
+  "first": "Vanaja",
+  "year": 2016,
+  "journal": "Cell"
+ },
+ "wolf2015": {
+  "id": "wolf2015",
+  "doi": "10.3945/jn.115.218586",
+  "title": "The Intestinal Transport of Bovine Milk Exosomes Is Mediated by Endocytosis in Human Colon Carcinoma Caco-2 Cells and Rat Small Intestinal IEC-6 Cells",
+  "first": "Wolf",
+  "year": 2015,
+  "journal": "The Journal of Nutrition"
+ },
+ "auerbach2016": {
+  "id": "auerbach2016",
+  "doi": "10.12688/f1000research.8548.1",
+  "title": "Uptake of dietary milk miRNAs by adult humans: a validation study",
+  "first": "Auerbach",
+  "year": 2016,
+  "journal": "F1000Research"
+ },
+ "sanzros2022": {
+  "id": "sanzros2022",
+  "doi": "10.1126/sciadv.abq2226",
+  "title": "Small extracellular vesicles from young adipose-derived stem cells prevent frailty, improve health span, and decrease epigenetic age in old mice",
+  "first": "Sanz-Ros",
+  "year": 2022,
+  "journal": "Science Advances"
+ },
+ "coppe2008": {
+  "id": "coppe2008",
+  "doi": "10.1371/journal.pbio.0060301",
+  "title": "Senescence-Associated Secretory Phenotypes Reveal Cell-Nonautonomous Functions of Oncogenic RAS and the p53 Tumor Suppressor",
+  "first": "Coppé",
+  "year": 2008,
+  "journal": "PLoS Biology"
+ },
+ "basisty2020": {
+  "id": "basisty2020",
+  "doi": "10.2139/ssrn.3380253",
+  "title": "A Proteomic Atlas of Senescence-Associated Secretomes for Aging Biomarker Development",
+  "first": "Basisty",
+  "year": 2019,
+  "journal": ""
+ },
+ "lee2009tsg6": {
+  "id": "lee2009tsg6",
+  "doi": "10.1016/j.stem.2009.05.003",
+  "title": "Intravenous hMSCs Improve Myocardial Infarction in Mice because Cells Embolized in Lung Are Activated to Secrete the Anti-inflammatory Protein TSG-6",
+  "first": "Lee",
+  "year": 2009,
+  "journal": "Cell Stem Cell"
+ },
+ "fda2019": {
+  "id": "fda2019",
+  "doi": null,
+  "url": "https://www.fda.gov/vaccines-blood-biologics/safety-availability-biologics/public-safety-notification-exosome-products",
+  "title": "Public Safety Notification on Exosome Products",
+  "first": "U.S. FDA",
+  "year": 2019,
+  "journal": "FDA CBER notice"
+ },
+ "vilella2015": {
+  "id": "vilella2015",
+  "doi": "10.1242/dev.124289",
+  "title": "Hsa-miR-30d, secreted by the human endometrium, is taken up by the pre-implantation embryo and might modify its transcriptome",
+  "first": "Vilella",
+  "year": 2015,
+  "journal": "Development"
+ },
+ "ratajczak2006": {
+  "id": "ratajczak2006",
+  "doi": "10.1038/sj.leu.2404132",
+  "title": "Embryonic stem cell-derived microvesicles reprogram hematopoietic progenitors: evidence for horizontal transfer of mRNA and protein delivery",
+  "first": "Ratajczak",
+  "year": 2006,
+  "journal": "Leukemia"
+ },
+ "delorme2013": {
+  "id": "delorme2013",
+  "doi": "10.1073/pnas.1304718110",
+  "title": "Human placental trophoblasts confer viral resistance to recipient cells",
+  "first": "Delorme-Axford",
+  "year": 2013,
+  "journal": "Proceedings of the National Academy of Sciences"
+ },
+ "zhou2012": {
+  "id": "zhou2012",
+  "doi": "10.7150/ijbs.8.118",
+  "title": "Immune-related MicroRNAs are Abundant in Breast Milk Exosomes",
+  "first": "Zhou",
+  "year": 2012,
+  "journal": "International Journal of Biological Sciences"
+ },
+ "pisano2020": {
+  "id": "pisano2020",
+  "doi": "10.1016/j.jpedsurg.2019.09.052",
+  "title": "Human Breast Milk-Derived Extracellular Vesicles in the Protection Against Experimental Necrotizing Enterocolitis",
+  "first": "Pisano",
+  "year": 2020,
+  "journal": "Journal of Pediatric Surgery"
+ },
+ "mittelbrunn2011": {
+  "id": "mittelbrunn2011",
+  "doi": "10.1038/ncomms1285",
+  "title": "Unidirectional transfer of microRNA-loaded exosomes from T cells to antigen-presenting cells",
+  "first": "Mittelbrunn",
+  "year": 2011,
+  "journal": "Nature Communications"
+ },
+ "oconnell2021": {
+  "id": "oconnell2021",
+  "doi": "10.1007/s00383-020-04826-6",
+  "title": "Administration of extracellular vesicles derived from human amniotic fluid stem cells: a new treatment for necrotizing enterocolitis",
+  "first": "O’Connell",
+  "year": 2021,
+  "journal": "Pediatric Surgery International"
+ }
+}

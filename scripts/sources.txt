@@ -1,0 +1,164 @@
+vanniel2018|van Niel|2018|Shedding light on the cell biology of extracellular vesicles
+jeppesen2019|Jeppesen|2019|doi:10.1016/j.cell.2019.02.029
+kowal2016|Kowal|2016|Proteomic comparison defines novel markers to characterize heterogeneous populations of extracellular vesicle subtypes
+zhang2021|Zhang|2021|doi:10.1038/s41556-021-00805-8
+kugeratski2021|Kugeratski|2021|Quantitative proteomics identifies the core proteome of exosomes with syntenin-1 as the highest abundant protein and a putative universal biomarker
+baietti2012|Baietti|2012|Syndecan-syntenin-ALIX regulates the biogenesis of exosomes
+trajkovic2008|Trajkovic|2008|Ceramide triggers budding of exosome vesicles into multivesicular endosomes
+ostrowski2010|Ostrowski|2010|Rab27a and Rab27b control different steps of the exosome secretion pathway
+fan2020|Fan|2020|Glutamine deprivation alters the origin and function of cancer cell exosomes
+nabhan2012|Nabhan|2012|Formation and release of arrestin domain-containing protein 1-mediated microvesicles (ARMMs) at plasma membrane by recruitment of TSG101 protein
+wang2018armm|Wang|2018|ARMMs as a versatile platform for intracellular delivery of macromolecules
+muralidharan2009|Muralidharan-Chari|2009|ARF6-regulated shedding of tumor cell-derived plasma membrane microvesicles
+minciacchi2015|Minciacchi|2015|Large oncosomes contain distinct protein cargo and represent a separate functional class of tumor-derived extracellular vesicles
+alnedawi2008|Al-Nedawi|2008|Intercellular transfer of the oncogenic receptor EGFRvIII by microvesicles derived from tumour cells
+atkinsmith2015|Atkin-Smith|2015|A novel mechanism of generating extracellular vesicles during apoptosis via a beads-on-a-string membrane structure
+melentijevic2017|Melentijevic|2017|C. elegans neurons jettison protein aggregates and mitochondria under neurotoxic stress
+nicolasavila2020|Nicolás-Ávila|2020|A Network of Macrophages Supports Mitochondrial Homeostasis in the Heart
+ma2015|Ma|2015|Discovery of the migrasome, an organelle mediating release of cytoplasmic contents during cell migration
+zhao2019|Zhao|2019|Identification of markers for migrasome detection
+jiao2021|Jiao|2021|Mitocytosis, a migrasome-mediated mitochondrial quality-control process
+dacunzo2021|Acunzo|2021|Mitovesicles are a novel population of extracellular vesicles of mitochondrial origin altered in Down syndrome
+jeppesen2025|Jeppesen|2025|Blebbisomes are large, organelle-rich extracellular vesicles with cell-like properties
+leidal2020|Leidal|2020|The LC3-conjugation machinery specifies the loading of RNA-binding proteins into extracellular vesicles
+pastuzyn2018|Pastuzyn|2018|The Neuronal Gene Arc Encodes a Repurposed Retrotransposon Gag Protein that Mediates Intercellular RNA Transfer
+rai2021|Rai|2021|Secreted midbody remnants are a class of extracellular vesicles molecularly distinct from exosomes and microparticles
+wood2015|Wood|2015|Ciliary ectosomes: transmissions from the cell's antenna
+hoshino2015|Hoshino|2015|Tumour exosome integrins determine organotropic metastasis
+chen2018pdl1|Chen|2018|Exosomal PD-L1 contributes to immunosuppression and is associated with anti-PD-1 response
+poggio2019|Poggio|2019|Suppression of Exosomal PD-L1 Induces Systemic Anti-tumor Immunity and Memory
+kamerkar2017|Kamerkar|2017|Exosomes facilitate therapeutic targeting of oncogenic KRAS in pancreatic cancer
+miyanishi2007|Miyanishi|2007|Identification of Tim4 as a phosphatidylserine receptor
+saunderson2014|Saunderson|2014|CD169 mediates the capture of exosomes in spleen and lymph node
+christianson2013|Christianson|2013|Cancer cell exosomes depend on cell-surface heparan sulfate proteoglycans for their internalization and functional activity
+purushothaman2016|Purushothaman|2016|Fibronectin on the Surface of Myeloma Cell-derived Exosomes Mediates Exosome-Cell Interactions
+nazarenko2010|Nazarenko|2010|Cell surface tetraspanin Tspan8 contributes to molecular pathways of exosome-induced endothelial cell activation
+segura2005|Segura|2005|ICAM-1 on exosomes from mature dendritic cells is critical for efficient naive T-cell priming
+mulcahy2014|Mulcahy|2014|Routes and mechanisms of extracellular vesicle uptake
+parolini2009|Parolini|2009|Microenvironmental pH is a key factor for exosome traffic in tumor cells
+joshi2020|Joshi|2020|Endocytosis of Extracellular Vesicles and Release of Their Cargo from Endosomes
+bonsergent2021|Bonsergent|2021|Quantitative characterization of extracellular vesicle uptake and content delivery within mammalian cells
+vargas2014|Vargas|2014|Syncytin proteins incorporated in placenta exosomes are important for cell uptake and show variation in abundance in serum exosomes from patients with preeclampsia
+gross2012|Gross|2012|Active Wnt proteins are secreted on exosomes
+webber2010|Webber|2010|Cancer exosomes trigger fibroblast to myofibroblast differentiation
+chalmin2010|Chalmin|2010|Membrane-associated Hsp72 from tumor-derived exosomes mediates STAT3-dependent immunosuppressive function of mouse and human myeloid-derived suppressor cells
+soares2015|Soares|2015|Gap junctional protein Cx43 is involved in the communication between extracellular vesicles and mammalian cells
+naslund2014|Näslund|2014|Exosomes from breast milk inhibit HIV-1 infection of dendritic cells and subsequent viral transfer to CD4+ T cells
+valadi2007|Valadi|2007|Exosome-mediated transfer of mRNAs and microRNAs is a novel mechanism of genetic exchange between cells
+admyre2007|Admyre|2007|Exosomes with immune modulatory features are present in human breast milk
+izumi2012|Izumi|2012|Bovine milk contains microRNA and messenger RNA that are stable under degradative conditions
+baier2014|Baier|2014|MicroRNAs are absorbed in biologically meaningful amounts from nutritionally relevant doses of cow milk and affect gene expression in peripheral blood mononuclear cells, HEK-293 kidney cell cultures, and mouse livers
+title2015|Title|2015|Uptake and Function Studies of Maternal Milk-derived MicroRNAs
+manca2018|Manca|2018|Milk exosomes are bioavailable and distinct microRNA cargos have unique tissue distribution patterns
+hock2017|Hock|2017|Breast milk-derived exosomes promote intestinal epithelial cell growth
+chen2016milk|Chen|2016|Porcine milk-derived exosomes promote proliferation of intestinal epithelial cells
+agrawal2017|Agrawal|2017|Milk-derived exosomes for oral delivery of paclitaxel
+melnik2019|Melnik|2019|Exosomes of pasteurized milk: potential pathogens of Western diseases
+khan2015|Khan|2015|Embryonic stem cell-derived exosomes promote endogenous repair mechanisms and enhance cardiac function following myocardial infarction
+yu2023|Yu|2023|Embryonic stem cell-derived extracellular vesicles rejuvenate senescent cells and antagonize aging in mice
+lai2010|Lai|2010|Exosome secreted by MSC reduces myocardial ischemia/reperfusion injury
+yoshida2019|Yoshida|2019|Extracellular Vesicle-Contained eNAMPT Delays Aging and Extends Lifespan in Mice
+sahu2021|Sahu|2021|Regulation of aged skeletal muscle regeneration by circulating extracellular vesicles
+chen2024|Chen|2024|Small extracellular vesicles from young plasma reverse age-related functional declines by improving mitochondrial energy metabolism
+sanzros2022|Sanz-Ros|2022|doi:10.1126/sciadv.abq2226
+fafian2020|Fafián-Labora|2020|Small Extracellular Vesicles Have GST Activity and Ameliorate Senescence-Related Tissue Damage
+zhang2017hypo|Zhang|2017|Hypothalamic stem cells control ageing speed partly through exosomal miRNAs
+takasugi2017|Takasugi|2017|Small extracellular vesicles secreted from senescent cells promote cancer cell proliferation through EphA2
+borghesan2019|Borghesan|2019|Small Extracellular Vesicles Are Key Regulators of Non-cell Autonomous Intercellular Communication in Senescence via the Interferon Protein IFITM3
+takahashi2017|Takahashi|2017|Exosomes maintain cellular homeostasis by excreting harmful DNA from cells
+alibhai2020|Alibhai|2020|Cellular senescence contributes to age-dependent changes in circulating extracellular vesicle cargo and function
+eitan2017|Eitan|2017|Age-Related Changes in Plasma Extracellular Vesicle Characteristics and Internalization by Leukocytes
+lazo2021|Lazo|2021|Mitochondrial DNA in extracellular vesicles declines with age
+fulzele2019|Fulzele|2019|Muscle-derived miR-34a increases with age in circulating extracellular vesicles and induces senescence of bone marrow stem cells
+davis2017|Davis|2017|MicroRNA-183-5p Increases with Age in Bone-Derived Extracellular Vesicles, Suppresses Bone Marrow Stromal (Stem) Cell Proliferation, and Induces Stem Cell Senescence
+asai2015|Asai|2015|Depletion of microglia and inhibition of exosome synthesis halt tau propagation
+rajendran2006|Rajendran|2006|Alzheimer's disease beta-amyloid peptides are released in association with exosomes
+emmanouilidou2010|Emmanouilidou|2010|Cell-produced alpha-synuclein is secreted in a calcium-dependent manner by exosomes and impacts neuronal survival
+fevrier2004|Fevrier|2004|Cells release prions in association with exosomes
+iguchi2016|Iguchi|2016|Exosome secretion is a key pathway for clearance of pathological TDP-43
+torralba2018|Torralba|2018|Priming of dendritic cells by DNA-containing extracellular vesicles from activated T cells through antigen-driven contacts
+hayakawa2016|Hayakawa|2016|Transfer of mitochondria from astrocytes to neurons after stroke
+imai2015|Imai|2015|Macrophage-dependent clearance of systemically administered B16BL6-derived exosomes from the blood circulation in mice
+matsumoto2017|Matsumoto|2017|Role of Phosphatidylserine-Derived Negative Surface Charges in the Recognition and Uptake of Intravenously Injected B16BL6-Derived Exosomes by Macrophages
+thery2002|Théry|2002|Indirect activation of naïve CD4+ T cells by dendritic cell-derived exosomes
+raposo1996|Raposo|1996|B lymphocytes secrete antigen-presenting vesicles
+costasilva2015|Costa-Silva|2015|Pancreatic cancer exosomes initiate pre-metastatic niche formation in the liver
+peinado2012|Peinado|2012|Melanoma exosomes educate bone marrow progenitor cells toward a pro-metastatic phenotype through MET
+thomou2017|Thomou|2017|Adipose-derived circulating miRNAs regulate gene expression in other tissues
+ying2017|Ying|2017|Adipose Tissue Macrophage-Derived Exosomal miRNAs Can Modulate In Vivo and In Vitro Insulin Sensitivity
+boilard2010|Boilard|2010|Platelets amplify inflammation in arthritis via collagen-dependent microparticle production
+anderson2003|Anderson|2003|Matrix vesicles and calcification
+ronquist2012|Ronquist|2012|Prostasomes are mediators of intercellular communication: from basic research to clinical implications
+mcbroom2006|McBroom|2006|Release of outer membrane vesicles by Gram-negative bacteria is a novel envelope stress response
+mu2014|Mu|2014|Interspecies communication between plant and mouse gut host cells through edible plant derived exosome-like nanoparticles
+salomon2014|Salomon|2014|A gestational profile of placental exosomes in maternal plasma and their effects on endothelial cell migration
+donker2012|Donker|2012|The expression profile of C19MC microRNAs in primary human trophoblast cells and exosomes
+giacomini2017|Giacomini|2017|Secretome of in vitro cultured human embryos contains extracellular vesicles that are uptaken by the maternal side
+balbi2017|Balbi|2017|First Characterization of Human Amniotic Fluid Stem Cell Extracellular Vesicles as a Powerful Paracrine Tool Endowed with Regenerative Potential
+kordelas2014|Kordelas|2014|MSC-derived exosomes: a novel tool to treat therapy-refractory graft-versus-host disease
+lightner2023|Lightner|2023|Bone Marrow Mesenchymal Stem Cell-Derived Extracellular Vesicle Infusion for the Treatment of Respiratory Failure From COVID-19: A Randomized, Placebo-Controlled Dosing Clinical Trial
+kwon2020|Kwon|2020|Combination Treatment with Human Adipose Tissue Stem Cell-derived Exosomes and Fractional CO2 Laser for Acne Scars: A 12-week Prospective, Double-blind, Randomized, Split-face Study
+park2023|Park|2023|Skin rejuvenation with human adipose tissue stem cell-derived exosomes and microneedling split-face
+proffer2022|Proffer|2022|Efficacy and Tolerability of Topical Platelet Exosomes for Skin Rejuvenation: Six-Week Results
+lener2015|Lener|2015|Applying extracellular vesicles based therapeutics in clinical trials - an ISEV position paper
+mathieu2021|Mathieu|2021|Specificities of exosome versus small ectosome secretion revealed by live intracellular tracking of CD63 and CD9
+sodar2016|Sódar|2016|Low-density lipoprotein mimics blood plasma-derived exosomes and microvesicles during isolation and detection
+arraud2014|Arraud|2014|Extracellular vesicles from blood plasma: determination of their morphology, size, phenotype and concentration
+skotland2019|Skotland|2017|Lipids in exosomes: Current knowledge and the way forward
+murillo2019|Murillo|2019|exRNA Atlas Analysis Reveals Distinct Extracellular RNA Cargo Types and Their Carriers Present across Human Biofluids
+villarroya2013|Villarroya-Beltri|2013|Sumoylated hnRNPA2B1 controls the sorting of miRNAs into exosomes through binding to specific motifs
+chevillet2014|Chevillet|2014|Quantitative and stoichiometric analysis of the microRNA content of exosomes
+thakur2014|Thakur|2014|Double-stranded DNA in exosomes: a novel biomarker in cancer detection
+wiklander2015|Wiklander|2015|Extracellular vesicle in vivo biodistribution is determined by cell origin and the administration route and targeting
+toth2021|Tóth|2021|Formation of a protein corona on the surface of extracellular vesicles in blood plasma
+buzas2022|Buzas|2022|The roles of extracellular vesicles in the immune system
+hergenreider2012|Hergenreider|2012|Atheroprotective communication between endothelial cells and smooth muscle cells through miRNAs
+cossetti2014|Cossetti|2014|Extracellular vesicles from neural stem cells transfer IFN-γ via Ifngr1 to activate Stat1 signaling in target cells
+sardar2018|Sardar Sinha|2018|Alzheimer's disease pathology propagation by exosomes containing toxic amyloid-beta oligomers
+phinney2015|Phinney|2015|Mesenchymal stem cells use extracellular vesicles to outsource mitophagy and shuttle microRNAs
+sansone2017|Sansone|2017|Packaging and transfer of mitochondrial DNA via exosomes regulate escape from dormancy in hormonal therapy-resistant breast cancer
+misev2023|Welsh|2024|doi:10.1002/jev2.12404
+misev2018|Théry|2018|doi:10.1080/20013078.2018.1535750
+zhang2018|Zhang|2018|doi:10.1038/s41556-018-0040-4
+hoshino2020|Hoshino|2020|doi:10.1016/j.cell.2020.07.009
+kalluri2020|Kalluri|2020|The biology, function, and biomedical applications of exosomes
+fitzner2011|Fitzner|2011|Selective transfer of exosomes from oligodendrocytes to microglia by macropinocytosis
+rosina2022|Rosina|2022|Ejection of damaged mitochondria and their removal by macrophages ensure efficient thermogenesis in brown adipose tissue
+westergard2016|Westergard|2016|Cell-to-Cell Transmission of Dipeptide Repeat Proteins Linked to C9orf72-ALS/FTD
+grad2014|Grad|2014|doi:10.1073/pnas.1312245111
+danzer2012|Danzer|2012|Exosomal cell-to-cell transmission of alpha synuclein oligomers
+wang2017tau|Wang|2017|The release and trans-synaptic transmission of Tau via exosomes
+safaei2005|Safaei|2005|Abnormal lysosomal trafficking and enhanced exosomal export of cisplatin in drug-resistant human ovarian carcinoma cells
+abrami2013|Abrami|2013|Hijacking multivesicular bodies enables long-term and exosome-mediated long-distance action of anthrax toxin
+lenassi2010|Lenassi|2010|HIV Nef is secreted in exosomes and triggers apoptosis in bystander CD4+ T cells
+besse2016|Besse|2016|Dendritic cell-derived exosomes as maintenance immunotherapy after first line chemotherapy in NSCLC
+smyth2013|Smyth|2013|CD73 expression on extracellular vesicles derived from CD4+ CD25+ Foxp3+ T cells contributes to their regulatory function
+hanayama2002|Hanayama|2002|Identification of a factor that links apoptotic cells to phagocytes
+aldache2020|Al Amir Dache|2020|Blood contains circulating cell-free respiratory competent mitochondria
+zhang2015wnt4|Zhang|2015|HucMSC-exosome mediated-Wnt4 signaling is required for cutaneous wound healing
+liu2019ipsc|Liu|2019|Highly Purified Human Extracellular Vesicles Produced by Stem Cells Alleviate Aging Cellular Phenotypes of Senescent Human Cells
+chen2019esc|Chen|2019|Human embryonic stem cell-derived exosomes promote pressure ulcer healing in aged mice by rejuvenating senescent endothelial cells
+ibrahim2014|Ibrahim|2014|Exosomes as critical agents of cardiac regeneration triggered by cell therapy
+grigorian2017|Grigorian-Shamagian|2017|Cardiac and systemic rejuvenation after cardiosphere-derived cell therapy in senescent rats
+weilner2016|Weilner|2016|Secreted microvesicular miR-31 inhibits osteogenic differentiation of mesenchymal stem cells
+jeon2019|Jeon|2019|Senescence cell-associated extracellular vesicles serve as osteoarthritis disease and therapeutic markers
+lehmann2008|Lehmann|2008|Senescence-associated exosome release from human prostate cancer cells
+pieters2015|Pieters|2015|Commercial cow milk contains physically stable extracellular vesicles expressing immunoregulatory TGF-β
+reinhardt2012|Reinhardt|2012|Bovine milk exosome proteome
+arntz2015|Arntz|2015|Oral administration of bovine milk derived extracellular vesicles attenuates arthritis in two mouse models
+golan2017|Golan|2017|Characterization and biological function of milk-derived miRNAs
+thangaraju2021|Thangaraju|2021|Extracellular vesicles from red blood cells and their evolving roles in health, coagulopathy and therapy
+dreux2012|Dreux|2012|Short-range exosomal transfer of viral RNA from infected cells to plasmacytoid dendritic cells triggers innate immunity
+feng2010|Feng|2010|Cellular internalization of exosomes occurs through phagocytosis
+morelli2004|Morelli|2004|Endocytosis, intracellular sorting, and processing of exosomes by dendritic cells
+elandaloussi2013|EL Andaloussi|2013|Extracellular vesicles: biology and emerging therapeutic opportunities
+jiang2019mig|Jiang|2019|Migrasomes provide regional cues for organ morphogenesis during zebrafish gastrulation
+turek2021|Turek|2021|Muscle-derived exophers promote reproductive fitness
+cooper2021|Cooper|2021|Stress increases in exopher-mediated neuronal extrusion require lipid biosynthesis, FGF, and EGF RAS/MAPK signaling
+siddique2021|Siddique|2021|Exophers are components of mammalian cell neurobiology in health and disease
+vanaja2016|Vanaja|2016|Bacterial Outer Membrane Vesicles Mediate Cytosolic Localization of LPS and Caspase-11 Activation
+wolf2015|Wolf|2015|The Intestinal Transport of Bovine Milk Exosomes Is Mediated by Endocytosis in Human Colon Carcinoma Caco-2 Cells and Rat Small Intestinal IEC-6 Cells
+auerbach2016|Auerbach|2016|Uptake of dietary milk miRNAs by adult humans: a validation study
+coppe2008|Coppé|2008|Senescence-associated secretory phenotypes reveal cell-nonautonomous functions of oncogenic RAS and the p53 tumor suppressor
+basisty2020|Basisty|2020|A proteomic atlas of senescence-associated secretomes for aging biomarker development
+lee2009tsg6|Lee|2009|Intravenous hMSCs improve myocardial infarction in mice because cells embolized in lung are activated to secrete the anti-inflammatory protein TSG-6

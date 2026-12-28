@@ -1,0 +1,96 @@
+import React, { useEffect, useState } from "react";
+import { Button, TooltipProvider } from "@devin/ds-kit";
+import { CircleDot, Ruler, Waypoints, Baby, Skull, BookOpen, Download } from "lucide-react";
+import { vesicles, byId } from "./data/vesicles";
+import { uptake } from "./data/uptake";
+import { secretomes } from "./data/secretomes";
+import sources from "./data/sources.json";
+import Atlas from "./Atlas";
+import Sizes from "./Sizes";
+import Uptake from "./Uptake";
+import Ages from "./Ages";
+import Toxic from "./Toxic";
+import Sources from "./Sources";
+
+export const tabs = [
+  ["atlas", "Vesicle atlas", CircleDot],
+  ["sizes", "Size & biogenesis", Ruler],
+  ["uptake", "Uptake & fusion", Waypoints],
+  ["ages", "Young, aged & milk", Baby],
+  ["toxic", "Toxic cargo & immune uptake", Skull],
+  ["sources", "Evidence & sources", BookOpen],
+];
+
+function initial() {
+  const p = new URLSearchParams(typeof window === "undefined" ? "" : window.location.search);
+  const tab = tabs.some(([id]) => id === p.get("tab")) ? p.get("tab") : "atlas";
+  const ev = byId[p.get("ev")] ? p.get("ev") : "exosome";
+  return { tab, ev, uptake: p.get("uptake") || null };
+}
+
+function download() {
+  const blob = new Blob([JSON.stringify({ version: 1, vesicles, uptake, secretomes, sources }, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "ev-atlas-data.json";
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+
+export default function App() {
+  const [{ tab, ev, uptake: focus }, set] = useState(initial);
+  const go = (patch) => {
+    set((s) => ({ ...s, ...patch }));
+    if (typeof window !== "undefined") window.scrollTo?.(0, 0);
+  };
+  const onSelect = (id) => go({ tab: "atlas", ev: id });
+  const onUptake = (id) => set((s) => ({ ...s, tab: "uptake", uptake: id }));
+  useEffect(() => {
+    const url = new URL(window.location.href);
+    url.searchParams.set("tab", tab);
+    url.searchParams.set("ev", ev);
+    if (tab === "uptake" && focus) url.searchParams.set("uptake", focus);
+    else url.searchParams.delete("uptake");
+    window.history.replaceState({}, "", url);
+    document.title = `${tab === "atlas" ? byId[ev].short : tabs.find(([id]) => id === tab)[1]} · EV atlas`;
+  }, [tab, ev, focus]);
+  return (
+    <TooltipProvider>
+      <header className="app-header">
+        <a href="?tab=atlas&ev=exosome" className="brand">
+          <span className="brand-icon"><CircleDot size={25} /></span>
+          <div>
+            <strong>Extracellular vesicle atlas</strong>
+            <span>Sizes · cargo · surface markers · uptake · age</span>
+          </div>
+        </a>
+        <div className="header-meta">
+          <span>{vesicles.length} vesicle types</span>
+          <span>{uptake.length} uptake routes</span>
+          <span>{Object.keys(sources).length} sources</span>
+        </div>
+        <Button variant="secondary" size="sm" onClick={download}>
+          <Download size={15} />
+          <span>Export data</span>
+        </Button>
+      </header>
+      <nav className="main-nav" aria-label="Explorer sections">
+        {tabs.map(([id, label, Icon]) => (
+          <button key={id} className={tab === id ? "active" : ""} onClick={() => go({ tab: id })} aria-current={tab === id ? "page" : undefined}>
+            <Icon size={15} />
+            {label}
+          </button>
+        ))}
+      </nav>
+      <div className="content">
+        {tab === "atlas" && <Atlas selected={ev} onSelect={(id) => set((s) => ({ ...s, ev: id }))} onUptake={onUptake} />}
+        {tab === "sizes" && <Sizes onSelect={onSelect} />}
+        {tab === "uptake" && <Uptake focus={focus} onSelect={onSelect} />}
+        {tab === "ages" && <Ages onSelect={onSelect} />}
+        {tab === "toxic" && <Toxic onSelect={onSelect} onUptake={onUptake} />}
+        {tab === "sources" && <Sources onSelect={onSelect} />}
+      </div>
+      <footer className="app-footer">Educational schematic built from published literature. Not medical advice; no EV product is FDA-approved for anti-ageing use.</footer>
+    </TooltipProvider>
+  );
+}
