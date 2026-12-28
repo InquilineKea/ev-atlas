@@ -5,6 +5,7 @@ import { vesicles, families } from "./data/vesicles";
 import { glyphs, lifeStages, statuses } from "./data/glyphs";
 import { uptakeById } from "./data/uptake";
 const Viewer = lazy(() => import("./Viewer"));
+import { PathwayPassport } from "./Pathway";
 import { nm, Sources, Status, LifeDots, Thumb, SizeBar, sizeText, flagLabels, familyColor, lifeById } from "./common";
 
 export function filterVesicles(list, { q = "", family = "", life = [], flags = [], glyph = "" }) {
@@ -100,7 +101,7 @@ function Detail({ v, onUptake, onSelect, onCompare, prev, next }) {
       </section>
       <section>
         <h3>How it docks, fuses or is taken up</h3>
-        {!v.uptake.length && <p className="muted">No recipient-cell uptake route is described; this particle acts where it is released.</p>}
+        {!v.uptake.length && <p className="muted">No recipient-cell uptake route is described in this record; its fate remains unresolved.</p>}
         <div className="pairs">
           {v.uptake.map((id) => {
             const u = uptakeById[id];
@@ -218,7 +219,7 @@ export default function Atlas({ selected, onSelect, onUptake, onCompare, onLifec
         </div>
       </aside>
       <main className="atlas-main">
-        <div className="atlas-lab-banner"><div><strong>Follow this vesicle beyond its membrane</strong><small>Explore biogenesis, cargo capacity and conditional fate.</small></div><button className="button-link" onClick={()=>onLifecycle?.(v.id)}>Open life cycle lab →</button></div>
+        <PathwayPassport v={v}/>
         <label className="compare-pick">Compare at the same scale with
           <select value={cmp} onChange={(e) => setCmp(e.target.value)}>
             <option value="">nothing</option>

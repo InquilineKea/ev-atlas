@@ -15,9 +15,11 @@ import GlobalSearch from "./Search";
 import Lifecycle from "./Lifecycle";
 import Endosome from "./Endosome";
 import Relationships from "./Relationships";
+import Pathway from "./Pathway";
 
 export const tabs = [
   ["atlas", "Vesicle atlas", CircleDot],
+  ["pathway", "Specific EV pathway", Workflow],
   ["lifecycle", "Life cycle lab", Workflow],
   ["endosome", "Endosome & ESCRT", Waypoints],
   ["relationships", "EV comparisons & evolution", Waypoints],
@@ -65,6 +67,10 @@ export default function App() {
     url.searchParams.set("ev", ev);
     if (tab === "uptake" && focus) url.searchParams.set("uptake", focus);
     else url.searchParams.delete("uptake");
+    if (tab !== "endosome") url.searchParams.delete("stage");
+    if (tab !== "endosome" && tab !== "lifecycle") url.searchParams.delete("route");
+    if (tab !== "pathway" && tab !== "lifecycle") url.searchParams.delete("step");
+    if (tab !== "relationships") { url.searchParams.delete("a"); url.searchParams.delete("b"); }
     if (tab === "matrix") url.searchParams.set("cmp", cmp.join(","));
     else url.searchParams.delete("cmp");
     if (url.search !== window.location.search) window.history.pushState({}, "", url);
@@ -101,12 +107,13 @@ export default function App() {
       </nav>
       <div className="content">
         {tab === "atlas" && <Atlas selected={ev} onSelect={(id) => set((s) => ({ ...s, ev: id }))} onUptake={onUptake} onCompare={(c) => go({ tab: "matrix", cmp: c })} onLifecycle={(id)=>go({tab:"lifecycle",ev:id})} />}
+        {tab === "pathway" && <Pathway key={ev} selected={ev} onPick={(id)=>{const u=new URL(window.location.href);u.searchParams.delete("step");window.history.replaceState({}, "", u);go({tab:"pathway",ev:id})}}/> }
         {tab === "lifecycle" && <Lifecycle selected={ev} onPick={(id)=>set(s=>({...s,ev:id}))} onSelect={onSelect} onUptake={onUptake}/> }
-        {tab === "endosome" && <Endosome onLifecycle={(id)=>go({tab:"lifecycle",ev:id})}/> }
-        {tab === "relationships" && <Relationships onSelect={onSelect} onEndosome={()=>go({tab:"endosome"})}/> }
+        {tab === "endosome" && <Endosome selected={ev} onLifecycle={(id)=>go({tab:"lifecycle",ev:id})}/> }
+        {tab === "relationships" && <Relationships selected={ev} onSelect={onSelect} onEndosome={()=>go({tab:"endosome"})}/> }
         {tab === "matrix" && <Matrix picked={cmp} setPicked={(c) => set((s) => ({ ...s, cmp: c }))} onSelect={onSelect} onUptake={onUptake} />}
         {tab === "sizes" && <Sizes onSelect={onSelect} />}
-        {tab === "uptake" && <Uptake focus={focus} onSelect={onSelect} />}
+        {tab === "uptake" && <Uptake focus={focus} onSelect={onSelect} selected={ev} />}
         {tab === "ages" && <Ages onSelect={onSelect} />}
         {tab === "toxic" && <Toxic onSelect={onSelect} onUptake={onUptake} />}
         {tab === "sources" && <Sources onSelect={onSelect} onUptake={onUptake} />}

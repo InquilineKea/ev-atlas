@@ -5,6 +5,8 @@ import {glyphs} from "./data/glyphs";
 import {Sources} from "./common";
 import {sphericalGeometry,occupancy,concentrationCopies,fate} from "./lifecycle-model";
 import "./lifecycle.css";
+import {PathwayContext} from "./Pathway";
+import {lifecycleFor,routeForRecord,href} from "./data/pathways";
 
 const routes=[
  {id:"mvb",ev:"exosome",name:"Endosomal exosome",label:"Inward budding → MVB fusion",color:"#79d9f3",origin:"Endosomal membrane",mechanism:"Syndecan–syntenin–ALIX can couple cargo sorting to inward budding. ESCRT-dependent and ceramide-dependent mechanisms are not universal or necessarily mutually exclusive.",machinery:[["Cargo capture","SDC · SDCBP · PDCD6IP"],["Neck scission","ESCRT-III · VPS4A/B"],["Alternative lipid route","SMPD3 / ceramide"],["MVB docking","RAB27A · RAB27B"]],refs:["baietti2012","trajkovic2008","ostrowski2010"],source:"https://pubmed.ncbi.nlm.nih.gov/22660413/",limit:"CD63, CD9 and CD81 are useful markers, not definitive proof of an endosomal origin."},
@@ -22,7 +24,7 @@ const steps=[
 const num=x=>Number.isFinite(x)?Intl.NumberFormat("en-US",{maximumSignificantDigits:3}).format(x):"—";
 const pct=x=>num(100*x)+"%";
 const colors={free:"#708397",surface:"#e4b76a",delivery:"#76e0bd",recycle:"#a7a0ee",retained:"#e0808c",internal:"#78c6ef"};
-function getRoute(id){return routes.find(r=>r.ev===id)?.id||"mvb"}
+function getRoute(id){return lifecycleFor(id)}
 
 function EV({x,y,r=17,color="#79d9f3",opacity=1,membrane=true,children}){
  return <g transform={`translate(${x} ${y})`} opacity={opacity}>
@@ -149,21 +151,25 @@ function FateLab(){
  </section>
 }
 export default function Lifecycle({selected,onSelect,onPick,onUptake}){
- const [routeId,setRoute]=useState(getRoute(selected)),[step,setStep]=useState(0),[playing,setPlaying]=useState(false);
- const route=routes.find(r=>r.id===routeId)||routes[0],v=byId[selected]||byId.exosome;
- const pickRoute=r=>{setRoute(r.id);setStep(0)};
+ const urlParams=new URLSearchParams(typeof window==="undefined"?"":window.location.search);const requested=urlParams.get("route");const initialRoute=routes.some(r=>r.id===requested)?requested:getRoute(selected);const requestedStep=Number(urlParams.get("step"));
+ const [routeId,setRoute]=useState(initialRoute),[step,setStep]=useState(Number.isInteger(requestedStep)&&requestedStep>=0&&requestedStep<steps.length?requestedStep:0),[playing,setPlaying]=useState(false);
+ const route=routes.find(r=>r.id===routeId)||null,v=byId[selected]||byId.exosome;
+ const pickRoute=r=>{setRoute(r.id);setStep(0);setPlaying(false)};
+ const pickRecord=id=>{setRoute(getRoute(id));setStep(0);setPlaying(false);onPick(id)};
+ useEffect(()=>{if(typeof window==="undefined")return;const u=new URL(window.location.href);if(routeId)u.searchParams.set("route",routeId);else u.searchParams.delete("route");u.searchParams.set("step",String(step));window.history.replaceState({}, "", u)},[routeId,step]);
  useEffect(()=>{if(!playing)return;const id=setInterval(()=>setStep(s=>(s+1)%steps.length),3900);return()=>clearInterval(id)},[playing]);
  return <div className="page ev-lab">
  <header className="ev-lab-title"><div className="ev-kicker">EXTRACELLULAR COMMUNICATION / MECHANISM LAB</div><h1>From membrane to message</h1><p>Follow vesicles across cellular compartments, distinguish sorting from uptake and delivery, then explore the physical and statistical bottlenecks.</p><div className="ev-tagline"><span>4 representative routes</span><span>{vesicles.length} atlas particles</span><span>Evidence-linked mechanisms</span><span>Explicit toy-model assumptions</span></div></header>
+ <PathwayContext v={v} kind="lifecycle" extra={routeId?routeId===getRoute(selected)?"Linked representative mechanism. The selected record’s pathway evidence remains separate.":"Manually selected representative route, not an established origin of this record.":"No matching representative route. Open the specific pathway passport or select an example below."}/>
  <section className="card ev-circuit"><div className="ev-kicker">BIOGENESIS → RECIPIENT FATE</div><h2>Where did the vesicle come from?</h2><p>Origin, not diameter, defines an exosome or ectosome. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC10850029/" target="_blank" rel="noreferrer">MISEV2023 ↗</a></p>
  <div className="ev-route-picks">{routes.map(r=><button key={r.id} className={r.id===routeId?"active":""} style={{"--route":r.color}} onClick={()=>pickRoute(r)} aria-pressed={r.id===routeId}><i/><strong>{r.name}</strong><small>{r.label}</small></button>)}</div>
- <p className="ev-mobile-swipe">Swipe the cell diagram sideways to inspect each compartment.</p><BioScene route={route} step={step} playing={playing} setStep={s=>{setStep(s);setPlaying(false)}}/>
+ {route?<><p className="ev-mobile-swipe">Swipe the cell diagram sideways to inspect each compartment.</p><BioScene route={route} step={step} playing={playing} setStep={s=>{setStep(s);setPlaying(false)}}/>
  <div className="ev-steps">{steps.map(([title,desc],i)=><button key={title} aria-pressed={i===step} className={i===step?"active":""} onClick={()=>{setStep(i);setPlaying(false)}}><span>{i+1}</span><strong>{title}</strong><small>{desc}</small></button>)}</div>
  <div className="ev-transport"><button className="button-link" onClick={()=>setPlaying(!playing)}>{playing?<Pause size={15}/>:<Play size={15}/>} {playing?"Pause sequence":"Play sequence"}</button><button className="button-link" onClick={()=>{setStep(0);setPlaying(false)}}><RotateCcw size={15}/> Reset</button><strong>{steps[step][0]}:</strong><span>{steps[step][1]} {step===4?"The alternatives are not universal probabilities.":""}</span></div>
  <div className="ev-mechanism"><div><h3>{route.name}</h3><p>{route.mechanism}</p><p className="ev-warning">{route.limit}</p><div className="ev-linkline"><button onClick={()=>onSelect(route.ev)} className="button-link"><Layers size={14}/> {byId[route.ev].short} cargo atlas <ArrowRight size={14}/></button><a href={route.source} target="_blank" rel="noreferrer">Primary study <ExternalLink size={12}/></a>{route.refs.length>0&&<Sources ids={route.refs}/>}</div></div><div className="ev-machinery">{route.machinery.map(([name,genes])=><div key={name}><small>{name}</small><strong>{genes}</strong></div>)}</div></div>
- <div className="ev-callouts"><button onClick={()=>onUptake("hspg")}>Attachment: HSPG <ArrowRight size={15}/></button><button onClick={()=>onUptake("clathrin")}>Entry: clathrin-associated <ArrowRight size={15}/></button><button onClick={()=>onUptake("endo-escape")}>Post-entry: endosomal release <ArrowRight size={15}/></button></div>
+ <div className="ev-callouts"><button onClick={()=>onUptake("hspg")}>Attachment: HSPG <ArrowRight size={15}/></button><button onClick={()=>onUptake("clathrin")}>Entry: clathrin-associated <ArrowRight size={15}/></button><button onClick={()=>onUptake("endo-escape")}>Post-entry: endosomal release <ArrowRight size={15}/></button></div></>:<div className="ev-held"><strong>No matching confirmed life-cycle schematic for {v.short}.</strong><p>Choose a representative route above only as an analogy, or use the record-specific pathway including unresolved steps.</p><a href={href(v.id,{tab:"pathway"})}>Open specific pathway →</a></div>}
  </section>
- <div className="ev-quant-grid"><Geometry v={v} pick={onPick}/><FateLab/></div>
+ <div className="ev-quant-grid"><Geometry v={v} pick={pickRecord}/><FateLab/></div>
  <section className="card ev-evidence"><div className="ev-kicker">03 / interpretation</div><h2>What a real experiment must distinguish</h2><div className="ev-evidence-grid">{[
  ["Origin","Live imaging and compartment-specific perturbations","Marker-positive fractions and diameter alone cannot identify biogenesis."],
  ["Cargo","Protection assay ± membrane disruption; single-particle assays","Adsorbed material and co-isolated particles can inflate cargo counts."],

@@ -2,7 +2,9 @@ import React, { Suspense, lazy, useEffect, useRef, useState } from "react";
 import { Play } from "lucide-react";
 const Docking = lazy(() => import("./Docking"));
 import { uptake, uptakeGroups, journey } from "./data/uptake";
-import { vesicles } from "./data/vesicles";
+import { vesicles, byId } from "./data/vesicles";
+import {PathwayContext} from "./Pathway";
+import {href} from "./data/pathways";
 import { Sources, Status, Thumb } from "./common";
 
 const usedBy = Object.fromEntries(uptake.map((u) => [u.id, vesicles.filter((v) => v.uptake.includes(u.id))]));
@@ -31,7 +33,7 @@ function Journey() {
   );
 }
 
-export default function Uptake({ focus, onSelect }) {
+export default function Uptake({ focus, onSelect, selected }) {
   const ref = useRef(null), dock = useRef(null);
   const [routeId, setRouteId] = useState(focus || "ps-tim4");
   useEffect(() => { if (focus) setRouteId(focus); }, [focus]);
@@ -43,6 +45,7 @@ export default function Uptake({ focus, onSelect }) {
         <h1>Uptake & fusion</h1>
         <p>How EV surface proteins meet recipient-cell proteins. Endocytosis, lysosomal trafficking, direct fusion and cargo exposure are distinct outcomes. Their relative frequencies vary by preparation, recipient cell and assay; uptake is not evidence of functional cytosolic delivery.</p>
       </header>
+      <PathwayContext v={byId[selected]} kind="uptake" extra="Recipient-side mechanisms are distinct from donor biogenesis. The linked record lists the reported routes; generic docking visualizations do not prove uptake."/>
       <section className="card" ref={dock}><h2>Watch a vesicle meet a cell</h2><Suspense fallback={<p className="muted">Loading 3-D view…</p>}><Docking routeId={routeId} setRouteId={setRouteId} /></Suspense></section>
       <section className="card"><h2>What happens after an EV meets a cell</h2><Journey /></section>
       {uptakeGroups.map((g) => (
