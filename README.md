@@ -33,3 +33,11 @@ npm start       # serves dist on http://localhost:4177
 ```
 
 Data lives in `src/data/`. `scripts/resolve_sources.py` rebuilds `sources.json` from `scripts/sources.txt` using Crossref.
+
+## Life cycle laboratory
+
+Open [Life cycle lab](https://inquilinekea.github.io/ev-atlas/?tab=lifecycle&ev=exosome) for an interactive donor-to-recipient cell cross-section: endosomal exosome, outward ectosome, LC3-dependent cargo loading, and Rab11a-associated EV routes. Each route has a step-by-step animation, molecular machinery, a link to the atlas record and source-qualified caveats. No route is inferred simply from a particle's diameter.
+
+The geometry calculator converts the selected record's reported diameter range to spherical area, outer volume and lumen volume assuming a 5 nm single bilayer. For nonvesicular, monolayer, and double-membrane records the single-lumen calculation is withheld. The uniform-concentration example uses Avogadro's constant and a Poisson occupancy assumption; it is not experimentally measured cargo stoichiometry.
+
+The fate calculator is a mass-conserving educational conditional-probability tree with user-supplied binding, entry, exposure and recycling assumptions (not estimated probabilities). Cytosolic exposure is explicitly distinct from biological activity. The new model is covered by unit tests, including boundary cases and conservation checks. The 3D viewer now supports X-ray membranes, lighting and resolution controls, PNG export and a no-WebGL 2D cross-section.

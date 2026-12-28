@@ -1,9 +1,10 @@
 import React, { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
-import { RotateCcw, Pause, Play, Scissors, Tag, Users } from "lucide-react";
+import { RotateCcw, Pause, Play, Scissors, Tag, Users, Camera, Layers, Eye } from "lucide-react";
 import { glyphs } from "./data/glyphs";
 import { buildVesicle, scaleOf } from "./vesicle3d";
+import SectionView from "./SectionView";
 
 export { buildVesicle };
 
@@ -18,7 +19,10 @@ export default function Viewer({ vesicle, highlight, onHighlight, compare }) {
   const state = useRef({});
   const labelsRef = useRef(null);
   const [cut, setCut] = useState(true);
-  const [spin, setSpin] = useState(true);
+  const [spin, setSpin] = useState(()=>typeof window!=="undefined" && !window.matchMedia?.("(prefers-reduced-motion: reduce), (max-width: 700px)")?.matches);
+  const [flat,setFlat]=useState(false);
+  const [ghost,setGhost]=useState(false);
+  const [quality,setQuality]=useState("balanced");
   const [labels, setLabels] = useState(true);
   const [crowd, setCrowd] = useState(true);
   const barRef = useRef(null);
@@ -35,14 +39,19 @@ export default function Viewer({ vesicle, highlight, onHighlight, compare }) {
       return;
     }
     renderer.localClippingEnabled = true;
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-    renderer.setClearColor("#0b1118");
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.35));
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.12;
+    renderer.setClearColor("#081725");
+    renderer.domElement.addEventListener("webglcontextlost", (event)=>{event.preventDefault();setFailed(true);});
     el.appendChild(renderer.domElement);
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 500);
     camera.position.copy(HOME);
-    scene.add(new THREE.HemisphereLight("#ffffff", "#223", 1.5));
-    const key = new THREE.DirectionalLight("#ffffff", 2.2);
+    scene.add(new THREE.HemisphereLight("#e7f8ff", "#352444", 1.35));
+    const rim=new THREE.DirectionalLight("#72d7da",2.4); rim.position.set(-20,9,-18);scene.add(rim);
+    const fill=new THREE.DirectionalLight("#f7bc87",0.55);fill.position.set(10,-20,6);scene.add(fill);
+    const key = new THREE.DirectionalLight("#fff3de", 2.6);
     key.position.set(20, 30, 25);
     camera.add(key);
     scene.add(camera);
@@ -51,33 +60,41 @@ export default function Viewer({ vesicle, highlight, onHighlight, compare }) {
     controls.autoRotateSpeed = 0.8;
     controls.minDistance = 6;
     controls.maxDistance = 160;
-    const st = (state.current = { renderer, scene, camera, controls, spin: true, items: [], root: null });
+    const st = (state.current = { renderer, scene, camera, controls, spin: true, items: [], root: null, dirty: true });
     const resize = () => {
       const w = el.clientWidth, h = el.clientHeight;
       renderer.setSize(w, h);
       camera.aspect = w / h;
       camera.fov = w < h * 1.1 ? Math.min(75, 38 * (h * 1.1) / w) : 38;
       camera.updateProjectionMatrix();
+      st.dirty=true;
     };
     const ro = new ResizeObserver(resize);
     ro.observe(el);
     resize();
     const ray = new THREE.Raycaster();
+    let lastHover=0;
     const onMove = (e) => {
-      if (!st.root) return;
+      if (!st.root || st.flat || performance.now()-lastHover<55) return;
+      lastHover=performance.now();
       const b = renderer.domElement.getBoundingClientRect();
       ray.setFromCamera(new THREE.Vector2(((e.clientX - b.left) / b.width) * 2 - 1, -((e.clientY - b.top) / b.height) * 2 + 1), camera);
-      const hit = ray.intersectObject(st.root, true).find((h) => h.object.visible && h.object.parent?.visible !== false && h.object.userData.item !== undefined);
+      const visible=o=>{for(let x=o;x;x=x.parent)if(!x.visible)return false;return true};
+      const hit = ray.intersectObject(st.root, true).find((h) => visible(h.object) && h.object.userData.item !== undefined);
       setTip(hit ? { x: e.clientX - b.left, y: e.clientY - b.top, text: st.items[hit.object.userData.item].item.label, place: st.items[hit.object.userData.item].where } : null);
     };
     renderer.domElement.addEventListener("pointermove", onMove);
     renderer.domElement.addEventListener("pointerleave", () => setTip(null));
-    let raf;
+    let raf, lastFrame=0;
     const tmp = new THREE.Vector3();
-    const loop = () => {
+    const loop = (now=0) => {
       raf = requestAnimationFrame(loop);
+      if(st.flat || st.failed || now-lastFrame < (st.quality==="ultra"?15:30))return;
+      lastFrame=now;
       controls.autoRotate = st.spin;
-      controls.update();
+      const moved=controls.update();
+      if(!st.spin&&!moved&&!st.dirty)return;
+      st.dirty=false;
       renderer.render(scene, camera);
       const bar = barRef.current;
       if (bar && st.nmPerUnit) {
@@ -112,6 +129,7 @@ export default function Viewer({ vesicle, highlight, onHighlight, compare }) {
       cancelAnimationFrame(raf);
       ro.disconnect();
       controls.dispose();
+      for(const o of [st.root,st.other])o?.traverse(c=>{c.geometry?.dispose();c.material?.dispose?.()});
       renderer.dispose();
       el.removeChild(renderer.domElement);
     };
@@ -160,10 +178,16 @@ export default function Viewer({ vesicle, highlight, onHighlight, compare }) {
       st.camera.position.copy(st.home);
       st.controls.target.set(mid, 0, 0);
     }
+    st.dirty=true;
     setTip(null);
   }, [vesicle, cut, crowd, compare]);
 
-  useEffect(() => { state.current.spin = spin; }, [spin]);
+  useEffect(() => { state.current.spin = spin; state.current.dirty=true; }, [spin]);
+  useEffect(()=>{const st=state.current;st.flat=flat||failed;st.failed=failed;st.dirty=true;},[flat,failed]);
+  useEffect(()=>{const st=state.current;st.quality=quality;st.dirty=true;if(!st.renderer)return;st.renderer.setPixelRatio(quality==="ultra"?Math.min(2,Math.max(1.5,window.devicePixelRatio)):Math.min(window.devicePixelRatio,quality==="fast"?.8:1.35));const el=mount.current;st.renderer.setSize(el.clientWidth,el.clientHeight);},[quality]);
+  useEffect(()=>{const st=state.current;for(const root of [st.root,st.other])root?.traverse(o=>{if(!o.userData.membrane||!o.material)return;const m=o.material;if(m.userData.baseOpacity===undefined){m.userData.baseOpacity=m.opacity;m.userData.baseTransparent=m.transparent;m.userData.baseDepthWrite=m.depthWrite}m.opacity=ghost?.17:m.userData.baseOpacity;m.transparent=ghost||m.userData.baseTransparent;m.depthWrite=!ghost&&m.userData.baseDepthWrite;m.needsUpdate=true;});st.dirty=true;},[ghost,vesicle,cut,crowd,compare]);
+  const saveFrame=()=>{const st=state.current;if(!st.renderer||flat||failed)return;st.renderer.render(st.scene,st.camera);try{const a=document.createElement("a");a.href=st.renderer.domElement.toDataURL("image/png");a.download=vesicle.id+"-ev-view.png";a.click()}catch{}};
+
 
   useEffect(() => {
     const st = state.current;
@@ -180,13 +204,15 @@ export default function Viewer({ vesicle, highlight, onHighlight, compare }) {
       }));
     });
     st.dimmable?.forEach((m) => (m.opacity = highlight != null ? 0.06 : 0.3));
+  st.dirty=true;
   }, [highlight, vesicle, cut, crowd]);
+  useEffect(()=>{state.current.dirty=true;},[labels]);
 
   const reset = () => {
     const { camera, controls } = state.current;
     if (!camera) return;
     camera.position.copy(state.current.home || HOME);
-    controls.target.set(state.current.mid || 0, 0, 0);
+    controls.target.set(state.current.mid || 0, 0, 0);state.current.dirty=true;
   };
   const sc = scaleOf(vesicle);
   const big = sc.enlarge > 1;
@@ -205,8 +231,8 @@ export default function Viewer({ vesicle, highlight, onHighlight, compare }) {
   return (
     <div className="viewer">
       <div className="viewer-canvas" ref={mount} aria-label={`Schematic 3-D model of ${vesicle.name} showing packaged cargo`} role="img">
-        {failed && <p className="viewer-fallback">3-D view needs WebGL. Cargo is listed in the legend.</p>}
-        {labels && (
+        {(flat||failed) && <div className="ev-flat-overlay"><SectionView v={vesicle} compare={compare} highlight={highlight} onHighlight={onHighlight}/>{failed&&<span className="ev-flat-badge">WebGL unavailable · 2D cross-section</span>}</div>}
+        {labels && !flat && !failed && (
           <div className="viewer-labels" ref={labelsRef}>
             {built.map((s, i) => (
               <span key={s.label} data-i={labelIndex(i)} className={highlight && highlight !== s.label ? "dim" : ""}>
@@ -226,16 +252,19 @@ export default function Viewer({ vesicle, highlight, onHighlight, compare }) {
           <strong>{vesicle.short}{compare ? ` vs ${compare.short}` : ""}</strong>
           <span>{nm(vesicle.size.lo)} – {nm(vesicle.size.hi)} · {vesicle.size.status.toLowerCase()}</span>
         </div>
-        <div className="viewer-scale" ref={barRef} title={big ? "Scale of the vesicle; molecules are enlarged" : "Scale of the vesicle and its molecules"}><i /><span /></div>
-        <div className="viewer-note">{fullNote}</div>
+        <div hidden={flat||failed} className="viewer-scale" ref={barRef} title={big ? "Scale of the vesicle; molecules are enlarged" : "Scale of the vesicle and its molecules"}><i /><span /></div>
+        <div className="viewer-note">{flat||failed?"Schematic cross-section. Relative diameters shown on one scale; cargo symbols are illustrative.":fullNote}</div>
       </div>
       <div className="viewer-controls">
-        <button className={cut ? "on" : ""} onClick={() => setCut(!cut)} aria-pressed={cut}><Scissors size={14} /> Cutaway</button>
-        <button className={labels ? "on" : ""} onClick={() => setLabels(!labels)} aria-pressed={labels}><Tag size={14} /> Labels</button>
-        <button className={crowd ? "on" : ""} onClick={() => setCrowd(!crowd)} aria-pressed={crowd} title="Unlisted bulk protein that fills a real vesicle"><Users size={14} /> Crowding</button>
-        <button onClick={() => setSpin(!spin)}>{spin ? <Pause size={14} /> : <Play size={14} />} {spin ? "Pause" : "Rotate"}</button>
-        <button onClick={reset}><RotateCcw size={14} /> Reset view</button>
-        <span className="muted">Drag to rotate · scroll to zoom · hover cargo to identify</span>
+        <button className={!flat&&!failed?"on":""} disabled={failed} onClick={()=>setFlat(false)} aria-pressed={!flat&&!failed}><Layers size={14}/> 3D</button>
+        <button className={flat||failed?"on":""} onClick={()=>setFlat(true)} aria-pressed={flat||failed}>2D section</button>
+        <button className={ghost?"on":""} disabled={flat||failed} onClick={()=>setGhost(!ghost)} aria-pressed={ghost}><Eye size={14}/> X-ray</button>
+        <button className={cut ? "on" : ""} disabled={flat||failed} onClick={() => setCut(!cut)} aria-pressed={cut}><Scissors size={14} /> Cutaway</button>
+        <button className={labels ? "on" : ""} disabled={flat||failed} onClick={() => setLabels(!labels)} aria-pressed={labels}><Tag size={14} /> Labels</button>
+        <button className={crowd ? "on" : ""} disabled={flat||failed} onClick={() => setCrowd(!crowd)} aria-pressed={crowd} title="Illustrative unlisted bulk protein; no measured concentration"><Users size={14} /> Crowding</button>
+        <button disabled={flat||failed} onClick={() => setSpin(!spin)}>{spin ? <Pause size={14} /> : <Play size={14} />} {spin ? "Pause" : "Rotate"}</button>
+        <button disabled={flat||failed} onClick={reset}><RotateCcw size={14} /> Reset view</button>
+        <select aria-label="Rendering quality" value={quality} onChange={e=>setQuality(e.target.value)} disabled={flat||failed}><option value="fast">Fast</option><option value="balanced">Balanced</option><option value="ultra">High resolution</option></select><button onClick={saveFrame} disabled={flat||failed}><Camera size={14}/> PNG</button><span className="muted">Drag to rotate · scroll to zoom · hover cargo to identify</span>
       </div>
     </div>
   );

@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { CircleDot, Ruler, Waypoints, Baby, Skull, BookOpen, Download, Grid3x3 } from "lucide-react";
+import { CircleDot, Ruler, Waypoints, Baby, Skull, BookOpen, Download, Grid3x3, Workflow } from "lucide-react";
 import { vesicles, byId } from "./data/vesicles";
 import { uptake } from "./data/uptake";
 import { secretomes } from "./data/secretomes";
@@ -12,9 +12,11 @@ import Toxic from "./Toxic";
 import Sources, { citations } from "./Sources";
 import Matrix from "./Matrix";
 import GlobalSearch from "./Search";
+import Lifecycle from "./Lifecycle";
 
 export const tabs = [
   ["atlas", "Vesicle atlas", CircleDot],
+  ["lifecycle", "Life cycle lab", Workflow],
   ["matrix", "Compare cargo & markers", Grid3x3],
   ["sizes", "Size & biogenesis", Ruler],
   ["uptake", "Uptake & fusion", Waypoints],
@@ -94,7 +96,8 @@ export default function App() {
         ))}
       </nav>
       <div className="content">
-        {tab === "atlas" && <Atlas selected={ev} onSelect={(id) => set((s) => ({ ...s, ev: id }))} onUptake={onUptake} onCompare={(c) => go({ tab: "matrix", cmp: c })} />}
+        {tab === "atlas" && <Atlas selected={ev} onSelect={(id) => set((s) => ({ ...s, ev: id }))} onUptake={onUptake} onCompare={(c) => go({ tab: "matrix", cmp: c })} onLifecycle={(id)=>go({tab:"lifecycle",ev:id})} />}
+        {tab === "lifecycle" && <Lifecycle selected={ev} onPick={(id)=>set(s=>({...s,ev:id}))} onSelect={onSelect} onUptake={onUptake}/> }
         {tab === "matrix" && <Matrix picked={cmp} setPicked={(c) => set((s) => ({ ...s, cmp: c }))} onSelect={onSelect} onUptake={onUptake} />}
         {tab === "sizes" && <Sizes onSelect={onSelect} />}
         {tab === "uptake" && <Uptake focus={focus} onSelect={onSelect} />}

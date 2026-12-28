@@ -41,7 +41,7 @@ export default function Uptake({ focus, onSelect }) {
     <div className="page">
       <header className="page-head">
         <h1>Uptake & fusion</h1>
-        <p>How EV surface proteins meet recipient-cell proteins. Most EVs are endocytosed and degraded; direct membrane fusion and cytosolic cargo release are the minority outcome.</p>
+        <p>How EV surface proteins meet recipient-cell proteins. Endocytosis, lysosomal trafficking, direct fusion and cargo exposure are distinct outcomes. Their relative frequencies vary by preparation, recipient cell and assay; uptake is not evidence of functional cytosolic delivery.</p>
       </header>
       <section className="card" ref={dock}><h2>Watch a vesicle meet a cell</h2><Suspense fallback={<p className="muted">Loading 3-D view…</p>}><Docking routeId={routeId} setRouteId={setRouteId} /></Suspense></section>
       <section className="card"><h2>What happens after an EV meets a cell</h2><Journey /></section>

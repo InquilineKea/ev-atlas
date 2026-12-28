@@ -141,7 +141,7 @@ function Detail({ v, onUptake, onSelect, onCompare, prev, next }) {
   );
 }
 
-export default function Atlas({ selected, onSelect, onUptake, onCompare }) {
+export default function Atlas({ selected, onSelect, onUptake, onCompare, onLifecycle }) {
   const [q, setQ] = useState("");
   const [family, setFamily] = useState("");
   const [life, setLife] = useState([]);
@@ -218,6 +218,7 @@ export default function Atlas({ selected, onSelect, onUptake, onCompare }) {
         </div>
       </aside>
       <main className="atlas-main">
+        <div className="atlas-lab-banner"><div><strong>Follow this vesicle beyond its membrane</strong><small>Explore biogenesis, cargo capacity and conditional fate.</small></div><button className="button-link" onClick={()=>onLifecycle?.(v.id)}>Open life cycle lab →</button></div>
         <label className="compare-pick">Compare at the same scale with
           <select value={cmp} onChange={(e) => setCmp(e.target.value)}>
             <option value="">nothing</option>
@@ -226,7 +227,7 @@ export default function Atlas({ selected, onSelect, onUptake, onCompare }) {
         </label>
         <div className="viewer-row">
           <Suspense fallback={<div className="viewer viewer-loading">Loading 3-D view…</div>}>
-            <Viewer vesicle={v} highlight={highlight} compare={cmp && cmp !== v.id ? vesicles.find((x) => x.id === cmp) : undefined} />
+            <Viewer vesicle={v} highlight={highlight} onHighlight={setHighlight} compare={cmp && cmp !== v.id ? vesicles.find((x) => x.id === cmp) : undefined} />
           </Suspense>
           <Legend v={v} highlight={highlight} setHighlight={setHighlight} />
         </div>
