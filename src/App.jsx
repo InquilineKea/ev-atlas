@@ -16,10 +16,14 @@ import Lifecycle from "./Lifecycle";
 import Endosome from "./Endosome";
 import Relationships from "./Relationships";
 import Pathway from "./Pathway";
+import Machinery from "./Machinery";
+import EvidenceStudio from "./EvidenceStudio";
 
 export const tabs = [
   ["atlas", "Vesicle atlas", CircleDot],
   ["pathway", "Specific EV pathway", Workflow],
+  ["machinery", "Molecular traffic control", Waypoints],
+  ["experiments", "Primary experimental data", BookOpen],
   ["lifecycle", "Life cycle lab", Workflow],
   ["endosome", "Endosome & ESCRT", Waypoints],
   ["relationships", "EV comparisons & evolution", Waypoints],
@@ -68,6 +72,8 @@ export default function App() {
     if (tab === "uptake" && focus) url.searchParams.set("uptake", focus);
     else url.searchParams.delete("uptake");
     if (tab !== "endosome") url.searchParams.delete("stage");
+    if (tab !== "machinery") { url.searchParams.delete("module"); url.searchParams.delete("path"); }
+    if (tab !== "experiments") url.searchParams.delete("panel");
     if (tab !== "endosome" && tab !== "lifecycle") url.searchParams.delete("route");
     if (tab !== "pathway" && tab !== "lifecycle") url.searchParams.delete("step");
     if (tab !== "relationships") { url.searchParams.delete("a"); url.searchParams.delete("b"); }
@@ -108,6 +114,8 @@ export default function App() {
       <div className="content">
         {tab === "atlas" && <Atlas selected={ev} onSelect={(id) => set((s) => ({ ...s, ev: id }))} onUptake={onUptake} onCompare={(c) => go({ tab: "matrix", cmp: c })} onLifecycle={(id)=>go({tab:"lifecycle",ev:id})} />}
         {tab === "pathway" && <Pathway key={ev} selected={ev} onPick={(id)=>{const u=new URL(window.location.href);u.searchParams.delete("step");window.history.replaceState({}, "", u);go({tab:"pathway",ev:id})}}/> }
+        {tab === "machinery" && <Machinery selected={ev}/> }
+        {tab === "experiments" && <EvidenceStudio selected={ev}/> }
         {tab === "lifecycle" && <Lifecycle selected={ev} onPick={(id)=>set(s=>({...s,ev:id}))} onSelect={onSelect} onUptake={onUptake}/> }
         {tab === "endosome" && <Endosome selected={ev} onLifecycle={(id)=>go({tab:"lifecycle",ev:id})}/> }
         {tab === "relationships" && <Relationships selected={ev} onSelect={onSelect} onEndosome={()=>go({tab:"endosome"})}/> }
