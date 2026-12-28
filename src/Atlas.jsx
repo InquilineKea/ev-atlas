@@ -1,10 +1,11 @@
 import React, { Suspense, lazy, useMemo, useState } from "react";
-import { Search, X } from "lucide-react";
+import { Search, X, ChevronLeft, ChevronRight, Link2, Grid3x3, Check } from "lucide-react";
+import { bandOf, typical } from "./data/sizeclasses";
 import { vesicles, families } from "./data/vesicles";
 import { glyphs, lifeStages, statuses } from "./data/glyphs";
 import { uptakeById } from "./data/uptake";
 const Viewer = lazy(() => import("./Viewer"));
-import { Sources, Status, LifeDots, Thumb, SizeBar, sizeText, flagLabels, familyColor, lifeById } from "./common";
+import { nm, Sources, Status, LifeDots, Thumb, SizeBar, sizeText, flagLabels, familyColor, lifeById } from "./common";
 
 export function filterVesicles(list, { q = "", family = "", life = [], flags = [], glyph = "" }) {
   const t = q.trim().toLowerCase();
@@ -40,7 +41,24 @@ function Legend({ v, highlight, setHighlight }) {
   );
 }
 
-function Detail({ v, onUptake }) {
+const strength = Object.keys(statuses);
+const classes = (v) => new Set([...v.surface, ...v.lumen].map((s) => s.glyph));
+// Particles sharing the most marker and cargo classes (Jaccard overlap of the classes recorded here).
+export function similar(v, n = 4) {
+  const a = classes(v);
+  if (!a.size) return [];
+  return vesicles.filter((x) => x.id !== v.id).map((x) => {
+    const b = classes(x), shared = [...a].filter((k) => b.has(k));
+    return { x, shared, score: shared.length / (a.size + b.size - shared.length) };
+  }).filter((r) => r.shared.length > 1).sort((p, q) => q.score - p.score).slice(0, n);
+}
+
+function Detail({ v, onUptake, onSelect, onCompare, prev, next }) {
+  const [copied, setCopied] = useState(false);
+  const counts = strength.map((k) => [k, v.claims.filter((c) => c.status === k).length]).filter(([, n]) => n);
+  const claims = [...v.claims].sort((a, b) => strength.indexOf(a.status) - strength.indexOf(b.status));
+  const band = bandOf(v), like = similar(v);
+  const copy = () => navigator.clipboard?.writeText(window.location.href).then(() => { setCopied(true); setTimeout(() => setCopied(false), 1500); });
   return (
     <div className="detail">
       <div className="detail-head">
@@ -48,12 +66,26 @@ function Detail({ v, onUptake }) {
           <p className="eyebrow" style={{ color: familyColor[v.family] }}>{v.family}</p>
           <h2>{v.name}</h2>
         </div>
+        <div className="detail-actions">
+          <button className="button-link" disabled={!prev} onClick={() => onSelect(prev.id)} title={prev ? `Previous: ${prev.short}` : undefined} aria-label="Previous vesicle"><ChevronLeft size={14} /></button>
+          <button className="button-link" disabled={!next} onClick={() => onSelect(next.id)} title={next ? `Next: ${next.short}` : undefined} aria-label="Next vesicle"><ChevronRight size={14} /></button>
+          <button className="button-link" onClick={() => onCompare([v.id, ...like.slice(0, 2).map((r) => r.x.id)])}><Grid3x3 size={14} /> Compare</button>
+          <button className="button-link" onClick={copy}>{copied ? <Check size={14} /> : <Link2 size={14} />} {copied ? "Copied" : "Copy link"}</button>
+        </div>
         <div className="chips">
           {v.life.map((l) => <span key={l} className="chip" style={{ borderColor: lifeById[l].color }}><i style={{ background: lifeById[l].color }} />{lifeById[l].label}</span>)}
           {v.flags.map((f) => <span key={f} className={`chip flag-${f}`}>{flagLabels[f]}</span>)}
         </div>
       </div>
       <p className="summary">{v.summary}</p>
+      <dl className="glance">
+        <div><dt>Typical diameter</dt><dd className="numeric">{nm(Math.round(typical(v)))}</dd></div>
+        <div><dt>Size band</dt><dd>{band.name}</dd></div>
+        <div><dt>Surface markers</dt><dd className="numeric">{v.surface.length}</dd></div>
+        <div><dt>Cargo types</dt><dd className="numeric">{v.lumen.length}</dd></div>
+        <div><dt>Uptake routes</dt><dd className="numeric">{v.uptake.length}</dd></div>
+        <div><dt>Evidence</dt><dd className="glance-ev">{counts.map(([k, n]) => <span key={k}><Status s={k} /> {n}</span>)}</dd></div>
+      </dl>
       <section className="facts">
         <div className="fact wide">
           <h3>Diameter <span className="numeric">{sizeText(v.size)}</span> <Status s={v.size.status} /> <Sources ids={v.size.src} /></h3>
@@ -86,16 +118,30 @@ function Detail({ v, onUptake }) {
       <section>
         <h3>Evidence</h3>
         <ul className="claims">
-          {v.claims.map((c) => (
+          {claims.map((c) => (
             <li key={c.text}><Status s={c.status} /> <span>{c.text}</span> <Sources ids={c.src} /></li>
           ))}
         </ul>
       </section>
+      {like.length > 0 && (
+        <section>
+          <h3>Closest by markers and cargo</h3>
+          <p className="muted small">Particles sharing the most marker and cargo classes recorded in this atlas. Overlap in what is reported, not proof of a shared origin.</p>
+          <div className="pairs">
+            {like.map(({ x, shared }) => (
+              <button key={x.id} className="pair like" onClick={() => onSelect(x.id)}>
+                <span className="lig"><Thumb v={x} size={22} /> {x.short}</span>
+                <small>{sizeText(x.size)} · shares {shared.map((k) => glyphs[k].label.toLowerCase()).join(", ")}</small>
+              </button>
+            ))}
+          </div>
+        </section>
+      )}
     </div>
   );
 }
 
-export default function Atlas({ selected, onSelect, onUptake }) {
+export default function Atlas({ selected, onSelect, onUptake, onCompare }) {
   const [q, setQ] = useState("");
   const [family, setFamily] = useState("");
   const [life, setLife] = useState([]);
@@ -184,7 +230,7 @@ export default function Atlas({ selected, onSelect, onUptake }) {
           </Suspense>
           <Legend v={v} highlight={highlight} setHighlight={setHighlight} />
         </div>
-        <Detail v={v} onUptake={onUptake} />
+        <Detail key={v.id} v={v} onUptake={onUptake} onSelect={select} onCompare={onCompare} prev={order[order.findIndex((x) => x.id === v.id) - 1]} next={order[order.findIndex((x) => x.id === v.id) + 1]} />
         <p className="muted small statuses-key">{Object.entries(statuses).map(([k, s]) => <span key={k}><Status s={k} /> {s.text}</span>)}</p>
       </main>
     </div>

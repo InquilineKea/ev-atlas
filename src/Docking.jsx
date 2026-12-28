@@ -16,6 +16,47 @@ export function modeOf(u) {
   if (/surface|signal|binding|paracrine|contact|docking|competition/i.test(r)) return "signal";
   return "engulf";
 }
+// How the recipient-side partner is drawn, read from its name.
+export function kindOf(u) {
+  const r = u.receptor;
+  if (/not identified|^—$/i.test(r)) return "unknown";
+  if (/cGAS|caspase|TLR7/i.test(r)) return "inside";
+  if (/membrane$/i.test(r)) return "none";
+  if (/clathrin/i.test(r)) return "pit";
+  if (/integrin|LFA-1/i.test(r)) return "integrin";
+  if (/syndecan|glypican|heparan|HSPG/i.test(r)) return "hspg";
+  if (/frizzled|adenosine receptor|ASCT2|MFSD2A|Cx43/i.test(r)) return "barrel";
+  if (/^(uptake|endocytosis|kupffer)|machinery|ruffles|phagocytic|endocytic|scavenger and/i.test(r)) return "generic";
+  return "ig";
+}
+export const kindText = {
+  unknown: "The receptor has not been identified, so the partners are drawn grey.",
+  inside: "The sensor sits inside the cell, so it only meets cargo after uptake.",
+  none: "No protein receptor is named: the two lipid membranes meet directly.",
+  pit: "Receptors cluster in a clathrin-coated pit (orange cage).",
+  integrin: "Receptor drawn as an integrin: two legs with a ligand-binding head.",
+  hspg: "Receptor drawn as a proteoglycan: a core protein carrying long heparan sulfate chains.",
+  barrel: "Receptor drawn as a multi-pass membrane protein spanning the bilayer.",
+  generic: "Several receptors do this job; a generic one is drawn.",
+  ig: "Receptor drawn as a single-pass protein with stacked extracellular domains.",
+};
+const rg = new THREE.SphereGeometry(1, 10, 8);
+function receptor(kind, m, i) {
+  const g = new THREE.Group();
+  const bead = (sx, sy, sz, x, y, z) => { const o = new THREE.Mesh(rg, m); o.scale.set(sx, sy, sz); o.position.set(x, y, z); g.add(o); return o; };
+  if (kind === "integrin") { bead(0.32, 1.5, 0.32, -0.45, 1.4, 0).rotation.z = -0.18; bead(0.32, 1.5, 0.32, 0.45, 1.4, 0).rotation.z = 0.18; bead(0.95, 0.55, 0.6, 0, 3.1, 0); }
+  else if (kind === "hspg") {
+    bead(0.4, 0.9, 0.4, 0, 0.8, 0);
+    for (let k = 0; k < 3; k++) {
+      const a = i + k * 2.1, pts = [0, 1, 2, 3, 4].map((j) => new THREE.Vector3(Math.cos(a) * j * 0.55 + Math.sin(j * 2 + k) * 0.25, 1.4 + j * 0.85, Math.sin(a) * j * 0.55));
+      g.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 12, 0.13, 5), m));
+    }
+  } else if (kind === "barrel") { for (let k = 0; k < 6; k++) bead(0.28, 1.3, 0.28, Math.cos(k * 1.047) * 0.55, 0.1, Math.sin(k * 1.047) * 0.55); bead(0.7, 0.3, 0.7, 0, 1.3, 0); }
+  else if (kind === "inside") bead(0.9, 0.7, 0.8, 0, 0, 0);
+  else if (kind === "ig") { bead(0.3, 0.6, 0.3, 0, 0.5, 0); bead(0.5, 0.55, 0.45, 0, 1.4, 0); bead(0.5, 0.55, 0.45, 0.1, 2.4, 0); bead(0.55, 0.5, 0.5, -0.05, 3.3, 0); }
+  else { bead(0.45, 1.1, 0.45, 0, 1, 0); bead(0.8, 0.6, 0.7, 0, 2.2, 0); }
+  return g;
+}
 const stages = {
   engulf: [[0, "Approach"], [0.28, "Ligand meets receptor"], [0.4, "Membrane wraps the vesicle"], [0.68, "Pinched off inside an endosome"], [0.85, "Endosome acidifies: most cargo is degraded"]],
   fuse: [[0, "Approach"], [0.28, "Ligand meets receptor"], [0.45, "Membranes merge"], [0.62, "Vesicle membrane joins the cell surface"], [0.75, "Cargo released into the cytosol"]],
@@ -30,7 +71,7 @@ export default function Docking({ routeId, setRouteId }) {
   const users = vesicles.filter((v) => v.uptake.includes(u.id) && (v.viz?.membrane || "bilayer") !== "none");
   const [evId, setEvId] = useState(null);
   const v = users.find((x) => x.id === evId) || users[0] || vesicles[0];
-  const mode = modeOf(u);
+  const mode = modeOf(u), kind = kindOf(u), bridged = /bridge|\bvia\b/i.test(u.ligand);
   const mount = useRef(null), st = useRef({}), slider = useRef(null), cap = useRef(null);
   const [playing, setPlaying] = useState(true);
   const [failed, setFailed] = useState(false);
@@ -69,13 +110,9 @@ export default function Docking({ routeId, setRouteId }) {
     scene.add(endo);
     const recMat = new THREE.MeshStandardMaterial({ color: "#35c9a5", roughness: 0.5, emissive: "#35c9a5", emissiveIntensity: 0 });
     const recs = [];
-    const rg = new THREE.SphereGeometry(1, 10, 8);
     for (let i = 0; i < 14; i++) {
       const a = i * 2.39996, d = i < 7 ? 1.2 + i * 1.1 : 14 + (i - 7) * 5.5;
       const g = new THREE.Group();
-      const stalk = new THREE.Mesh(rg, recMat); stalk.scale.set(0.45, 1.1, 0.45); stalk.position.y = 1;
-      const head = new THREE.Mesh(rg, recMat); head.scale.set(0.8, 0.6, 0.7); head.position.y = 2.2;
-      g.add(stalk, head);
       g.userData = { x: Math.cos(a) * d, z: -Math.abs(Math.sin(a) * d), d };
       recs.push(g); scene.add(g);
     }
@@ -83,7 +120,13 @@ export default function Docking({ routeId, setRouteId }) {
       const m = new THREE.Mesh(new THREE.TorusGeometry(1, 0.18, 8, 48), new THREE.MeshBasicMaterial({ color: "#35c9a5", transparent: true }));
       m.rotation.x = Math.PI / 2; scene.add(m); return m;
     });
-    const s = (st.current = { renderer, scene, camera, controls, pm, endo, recs, rings, recMat, t: 0, playing: true, mode: "engulf" });
+    const coat = new THREE.Mesh(new THREE.IcosahedronGeometry(RP + 1.3, 2), new THREE.MeshBasicMaterial({ color: "#e0913a", wireframe: true, transparent: true, opacity: 0.7 }));
+    scene.add(coat);
+    const bridge = new THREE.Group();
+    const bm = new THREE.MeshStandardMaterial({ color: "#f2c94c", roughness: 0.5 });
+    for (let i = 0; i < 7; i++) { const o = new THREE.Mesh(rg, bm); o.scale.set(0.7, 0.5, 0.7); o.position.set(Math.cos(i * 0.9) * (i ? 2.6 : 0), 0, -Math.abs(Math.sin(i * 0.9)) * (i ? 2.6 : 0)); bridge.add(o); }
+    scene.add(bridge);
+    const s = (st.current = { renderer, scene, camera, controls, pm, endo, recs, rings, recMat, coat, bridge, kind: "generic", t: 0, playing: true, mode: "engulf" });
     const resize = () => {
       const w = el.clientWidth, h = el.clientHeight;
       renderer.setSize(w, h); camera.aspect = w / h;
@@ -114,10 +157,15 @@ export default function Docking({ routeId, setRouteId }) {
       };
       for (let i = 0; i < pos.count; i++) pos.setY(i, hAt(Math.hypot(pos.getX(i), pos.getZ(i))));
       pos.needsUpdate = true; geo.computeVertexNormals();
-      s.recs.forEach((g) => { const { x, z, d } = g.userData; g.position.set(x, hAt(d), z); g.visible = !(wrap && d < RP && t > 0.36) && !(m === "fuse" && d < RP && t > 0.45); });
+      s.recs.forEach((g) => { const { x, z, d } = g.userData; g.position.set(x, hAt(d) - (s.kind === "inside" ? 7 : 0), z); g.visible = s.kind !== "none" && !(wrap && d < RP && t > 0.36) && !(m === "fuse" && d < RP && t > 0.45); });
       const bound = t > 0.28 && (m !== "block" || t < 0.5) && (m !== "signal" || t < 0.84);
       s.recMat.emissiveIntensity = bound ? 0.5 + 0.4 * Math.sin(t * 60) : 0;
-      s.recMat.color.set(m === "block" ? "#e0566b" : "#35c9a5"); s.recMat.emissive.set(m === "block" ? "#e0566b" : "#35c9a5");
+      const rc = s.kind === "unknown" ? "#8a94a3" : m === "block" ? "#e0566b" : "#35c9a5";
+      s.recMat.color.set(rc); s.recMat.emissive.set(rc);
+      s.coat.visible = s.kind === "pit" && m === "engulf" && t > 0.38 && t < 0.8;
+      s.coat.position.y = cy; s.coat.material.opacity = 0.7 * (1 - ease(0.7, 0.8, t));
+      s.bridge.visible = s.bridged && t > 0.12 && !(m === "engulf" && t > 0.66);
+      s.bridge.position.y = cy - RP - 0.9;
       s.rings.forEach((r, k) => {
         const on = m === "signal" && t > 0.4 && t < 0.84;
         const ph = ((t - 0.4) * 9 + k / 3) % 1;
@@ -174,6 +222,12 @@ export default function Docking({ routeId, setRouteId }) {
     Object.assign(s, { root, cargo, surfGroup, shell, surf, mode, t: 0 });
     s.scene.add(root);
   }, [v, mode]);
+  useEffect(() => {
+    const s = st.current;
+    if (!s.scene) return;
+    s.kind = kind; s.bridged = bridged;
+    s.recs.forEach((g, i) => { g.traverse((o) => { if (o.geometry && o.geometry !== rg) o.geometry.dispose(); }); g.clear(); if (kind !== "none") g.add(receptor(kind, s.recMat, i)); });
+  }, [kind, bridged]);
   useEffect(() => { st.current.playing = playing; }, [playing]);
 
   const sc = scaleOf(v);
@@ -195,8 +249,9 @@ export default function Docking({ routeId, setRouteId }) {
         <div className="viewer-canvas dock-canvas" ref={mount} role="img" aria-label={`Animation of ${v.name} meeting a recipient cell: ${u.route}`}>
           {failed && <p className="viewer-fallback">3-D view needs WebGL. The route is described in the table below.</p>}
           <div className="viewer-tag"><strong ref={cap}>Approach</strong><span>{v.short} · {u.cell}</span></div>
+          <div className="dock-key"><span><i style={{ background: "#ef7fb0" }} />On the vesicle: {u.ligand}</span>{bridged && <span><i style={{ background: "#f2c94c" }} />Bridging protein</span>}<span><i style={{ background: kind === "unknown" ? "#8a94a3" : mode === "block" ? "#e0566b" : "#35c9a5" }} />On the cell: {u.receptor === "—" ? "not identified" : u.receptor}</span></div>
           <div className="dock-side"><span>outside the cell</span><span>cytosol</span></div>
-          <div className="viewer-note">{v.short} drawn as a {nm(Math.round(sc.typical))} particle{Math.round(sc.enlarge) > 1 ? `, molecules enlarged ×${Math.round(sc.enlarge)}` : ""}. Receptors (green) and timing are schematic; real uptake takes minutes.</div>
+          <div className="viewer-note">{v.short} drawn as a {nm(Math.round(sc.typical))} particle{Math.round(sc.enlarge) > 1 ? `, molecules enlarged ×${Math.round(sc.enlarge)}` : ""}. {kindText[kind]}{bridged ? " A soluble bridging protein (yellow) links the two." : ""} Shapes and timing are schematic; real uptake takes minutes.</div>
         </div>
         <div className="viewer-controls">
           <button onClick={() => setPlaying(!playing)}>{playing ? <Pause size={14} /> : <Play size={14} />} {playing ? "Pause" : "Play"}</button>

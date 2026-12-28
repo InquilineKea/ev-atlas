@@ -1,5 +1,4 @@
 import React, { useEffect, useState } from "react";
-import { Button, TooltipProvider } from "@devin/ds-kit";
 import { CircleDot, Ruler, Waypoints, Baby, Skull, BookOpen, Download, Grid3x3 } from "lucide-react";
 import { vesicles, byId } from "./data/vesicles";
 import { uptake } from "./data/uptake";
@@ -66,7 +65,7 @@ export default function App() {
     document.title = `${tab === "atlas" ? byId[ev].short : tabs.find(([id]) => id === tab)[1]} · EV atlas`;
   }, [tab, ev, focus, cmp]);
   return (
-    <TooltipProvider>
+    <>
       <header className="app-header">
         <a href="?tab=atlas&ev=exosome" className="brand">
           <span className="brand-icon"><CircleDot size={25} /></span>
@@ -81,10 +80,10 @@ export default function App() {
           <span>{uptake.length} uptake routes</span>
           <span>{Object.keys(citations()).length} sources</span>
         </div>
-        <Button variant="secondary" size="sm" onClick={download}>
+        <button className="button-link" onClick={download}>
           <Download size={15} />
           <span>Export data</span>
-        </Button>
+        </button>
       </header>
       <nav className="main-nav" aria-label="Explorer sections">
         {tabs.map(([id, label, Icon]) => (
@@ -95,7 +94,7 @@ export default function App() {
         ))}
       </nav>
       <div className="content">
-        {tab === "atlas" && <Atlas selected={ev} onSelect={(id) => set((s) => ({ ...s, ev: id }))} onUptake={onUptake} />}
+        {tab === "atlas" && <Atlas selected={ev} onSelect={(id) => set((s) => ({ ...s, ev: id }))} onUptake={onUptake} onCompare={(c) => go({ tab: "matrix", cmp: c })} />}
         {tab === "matrix" && <Matrix picked={cmp} setPicked={(c) => set((s) => ({ ...s, cmp: c }))} onSelect={onSelect} onUptake={onUptake} />}
         {tab === "sizes" && <Sizes onSelect={onSelect} />}
         {tab === "uptake" && <Uptake focus={focus} onSelect={onSelect} />}
@@ -104,6 +103,6 @@ export default function App() {
         {tab === "sources" && <Sources onSelect={onSelect} onUptake={onUptake} />}
       </div>
       <footer className="app-footer">Educational schematic built from published literature. Not medical advice; no EV product is FDA-approved for anti-ageing use.</footer>
-    </TooltipProvider>
+    </>
   );
 }

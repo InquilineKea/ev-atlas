@@ -39,6 +39,14 @@ test("every tab and every vesicle detail view renders", async () => {
     assert.equal(searchAll(idx, "exosome")[0].ev, "exosome");
     assert.equal(searchAll(idx, "tau exo").length, 1);
     assert.equal(searchAll(idx, " ").length, 0);
+    const { kindOf, kindText, modeOf } = await server.ssrLoadModule("/src/Docking.jsx");
+    const { uptake } = await server.ssrLoadModule("/src/data/uptake.js");
+    for (const u of uptake) { assert.ok(kindText[kindOf(u)], u.id); assert.ok(modeOf(u), u.id); }
+    assert.equal(kindOf(uptake.find((u) => u.id === "mfge8")), "integrin");
+    assert.equal(kindOf(uptake.find((u) => u.id === "hspg")), "hspg");
+    assert.equal(kindOf(uptake.find((u) => u.id === "liver-uptake")), "unknown");
+    const { similar } = await server.ssrLoadModule("/src/Atlas.jsx");
+    assert.ok(similar(vesicles[0]).every((r) => r.x.id !== vesicles[0].id && r.score > 0 && r.score <= 1));
     assert.ok(allClaims().every((c) => c.text && c.status && Array.isArray(c.src)));
     assert.ok(allClaims().length > vesicles.length * 3);
   } finally {

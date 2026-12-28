@@ -532,10 +532,10 @@ html.dark {
 }
 @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
 
-.docking { display: grid; gap: 10px; }
+.docking { display: grid; gap: 10px; grid-template-columns: minmax(0, 1fr); }
 .dock-pick { display: flex; flex-wrap: wrap; gap: 12px; }
 .dock-pick label { display: grid; gap: 3px; font-size: 11.5px; color: var(--text-muted); min-width: 0; flex: 1 1 240px; }
-.dock-pick select { max-width: 100%; }
+.dock-pick select { max-width: 100%; min-width: 0; width: 100%; }
 .dock-canvas { height: 460px; }
 .dock-side { position: absolute; right: 14px; top: 12px; bottom: 34px; display: flex; flex-direction: column; justify-content: space-between; font-size: 10.5px; color: var(--viewer-muted); text-align: right; pointer-events: none; }
 .dock-slider { flex: 1 1 160px; min-width: 120px; accent-color: #7db8f0; }
@@ -639,3 +639,19 @@ html.dark {
   .gsearch ul { position: fixed; left: 8px; right: 8px; top: 62px; }
   .all-claims .where { min-width: 0; }
 }
+
+.detail-actions { display: flex; gap: 6px; align-items: flex-start; flex-wrap: wrap; }
+.detail-actions .button-link { padding: 6px 9px; cursor: pointer; }
+.detail-actions .button-link:disabled { opacity: 0.4; cursor: default; }
+.app-header .button-link { cursor: pointer; }
+.glance { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 1px; margin: 0; background: var(--border); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+.glance > div { background: var(--surface); padding: 10px 12px; min-width: 0; }
+.glance dt { font-size: 10px; letter-spacing: 0.8px; text-transform: uppercase; color: var(--text-muted); font-weight: 600; }
+.glance dd { margin: 4px 0 0; font-size: 15px; font-weight: 600; color: var(--text); }
+.glance-ev { display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: 12px !important; font-weight: 500 !important; }
+.glance > div:last-child { grid-column: span 2; }
+.pair.like { grid-template-columns: 1fr; }
+.pair.like .lig { display: flex; align-items: center; gap: 8px; font-weight: 600; }
+.dock-key { position: absolute; left: 14px; top: 56px; display: flex; flex-direction: column; gap: 3px; font-size: 11px; color: var(--viewer-text); max-width: 60%; pointer-events: none; }
+.dock-key i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; }
+@media (max-width: 520px) { .glance > div:last-child { grid-column: 1 / -1; } .dock-key { font-size: 10px; max-width: 75%; } }
