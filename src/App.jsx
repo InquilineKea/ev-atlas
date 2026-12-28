@@ -13,10 +13,12 @@ import Sources, { citations } from "./Sources";
 import Matrix from "./Matrix";
 import GlobalSearch from "./Search";
 import Lifecycle from "./Lifecycle";
+import Endosome from "./Endosome";
 
 export const tabs = [
   ["atlas", "Vesicle atlas", CircleDot],
   ["lifecycle", "Life cycle lab", Workflow],
+  ["endosome", "Endosome & ESCRT", Waypoints],
   ["matrix", "Compare cargo & markers", Grid3x3],
   ["sizes", "Size & biogenesis", Ruler],
   ["uptake", "Uptake & fusion", Waypoints],
@@ -98,6 +100,7 @@ export default function App() {
       <div className="content">
         {tab === "atlas" && <Atlas selected={ev} onSelect={(id) => set((s) => ({ ...s, ev: id }))} onUptake={onUptake} onCompare={(c) => go({ tab: "matrix", cmp: c })} onLifecycle={(id)=>go({tab:"lifecycle",ev:id})} />}
         {tab === "lifecycle" && <Lifecycle selected={ev} onPick={(id)=>set(s=>({...s,ev:id}))} onSelect={onSelect} onUptake={onUptake}/> }
+        {tab === "endosome" && <Endosome onLifecycle={(id)=>go({tab:"lifecycle",ev:id})}/> }
         {tab === "matrix" && <Matrix picked={cmp} setPicked={(c) => set((s) => ({ ...s, cmp: c }))} onSelect={onSelect} onUptake={onUptake} />}
         {tab === "sizes" && <Sizes onSelect={onSelect} />}
         {tab === "uptake" && <Uptake focus={focus} onSelect={onSelect} />}
