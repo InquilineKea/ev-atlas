@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { Button, TooltipProvider } from "@devin/ds-kit";
-import { CircleDot, Ruler, Waypoints, Baby, Skull, BookOpen, Download } from "lucide-react";
+import { CircleDot, Ruler, Waypoints, Baby, Skull, BookOpen, Download, Grid3x3 } from "lucide-react";
 import { vesicles, byId } from "./data/vesicles";
 import { uptake } from "./data/uptake";
 import { secretomes } from "./data/secretomes";
@@ -11,9 +11,12 @@ import Uptake from "./Uptake";
 import Ages from "./Ages";
 import Toxic from "./Toxic";
 import Sources, { citations } from "./Sources";
+import Matrix from "./Matrix";
+import GlobalSearch from "./Search";
 
 export const tabs = [
   ["atlas", "Vesicle atlas", CircleDot],
+  ["matrix", "Compare cargo & markers", Grid3x3],
   ["sizes", "Size & biogenesis", Ruler],
   ["uptake", "Uptake & fusion", Waypoints],
   ["ages", "Young, aged & milk", Baby],
@@ -25,7 +28,8 @@ function initial() {
   const p = new URLSearchParams(typeof window === "undefined" ? "" : window.location.search);
   const tab = tabs.some(([id]) => id === p.get("tab")) ? p.get("tab") : "atlas";
   const ev = byId[p.get("ev")] ? p.get("ev") : "exosome";
-  return { tab, ev, uptake: p.get("uptake") || null };
+  const cmp = (p.get("cmp") || "exosome,microvesicle,apoptotic").split(",").filter((id) => byId[id]).slice(0, 4);
+  return { tab, ev, uptake: p.get("uptake") || null, cmp };
 }
 
 function download() {
@@ -38,7 +42,7 @@ function download() {
 }
 
 export default function App() {
-  const [{ tab, ev, uptake: focus }, set] = useState(initial);
+  const [{ tab, ev, uptake: focus, cmp }, set] = useState(initial);
   const go = (patch) => {
     set((s) => ({ ...s, ...patch }));
     if (typeof window !== "undefined") window.scrollTo?.(0, 0);
@@ -56,9 +60,11 @@ export default function App() {
     url.searchParams.set("ev", ev);
     if (tab === "uptake" && focus) url.searchParams.set("uptake", focus);
     else url.searchParams.delete("uptake");
+    if (tab === "matrix") url.searchParams.set("cmp", cmp.join(","));
+    else url.searchParams.delete("cmp");
     if (url.search !== window.location.search) window.history.pushState({}, "", url);
     document.title = `${tab === "atlas" ? byId[ev].short : tabs.find(([id]) => id === tab)[1]} · EV atlas`;
-  }, [tab, ev, focus]);
+  }, [tab, ev, focus, cmp]);
   return (
     <TooltipProvider>
       <header className="app-header">
@@ -69,6 +75,7 @@ export default function App() {
             <span>Sizes · cargo · surface markers · uptake · age</span>
           </div>
         </a>
+        <GlobalSearch onSelect={onSelect} onUptake={onUptake} />
         <div className="header-meta">
           <span>{vesicles.length} vesicle types</span>
           <span>{uptake.length} uptake routes</span>
@@ -89,11 +96,12 @@ export default function App() {
       </nav>
       <div className="content">
         {tab === "atlas" && <Atlas selected={ev} onSelect={(id) => set((s) => ({ ...s, ev: id }))} onUptake={onUptake} />}
+        {tab === "matrix" && <Matrix picked={cmp} setPicked={(c) => set((s) => ({ ...s, cmp: c }))} onSelect={onSelect} onUptake={onUptake} />}
         {tab === "sizes" && <Sizes onSelect={onSelect} />}
         {tab === "uptake" && <Uptake focus={focus} onSelect={onSelect} />}
         {tab === "ages" && <Ages onSelect={onSelect} />}
         {tab === "toxic" && <Toxic onSelect={onSelect} onUptake={onUptake} />}
-        {tab === "sources" && <Sources onSelect={onSelect} />}
+        {tab === "sources" && <Sources onSelect={onSelect} onUptake={onUptake} />}
       </div>
       <footer className="app-footer">Educational schematic built from published literature. Not medical advice; no EV product is FDA-approved for anti-ageing use.</footer>
     </TooltipProvider>

@@ -585,3 +585,57 @@ html.dark {
   .method p { grid-column: 1; }
   .method-axis { margin-left: 0; }
 }
+
+.viewer-loading { min-height: 420px; align-items: center; justify-content: center; color: var(--text-muted); font-size: 12px; }
+.gsearch { position: relative; flex: 1 1 0; min-width: 0; max-width: 420px; }
+.gsearch label { display: flex; align-items: center; gap: 8px; padding: 0 10px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg); color: var(--text-muted); }
+.gsearch label:focus-within { border-color: var(--accent); }
+.gsearch input { flex: 1; min-width: 0; border: 0; background: none; color: var(--text); padding: 7px 0; outline: none; font-size: 13px; }
+.gsearch kbd { border: 1px solid var(--border); border-radius: 4px; padding: 0 5px; font-size: 10.5px; }
+.gsearch ul { position: absolute; z-index: 50; left: 0; right: 0; top: calc(100% + 4px); margin: 0; padding: 4px; list-style: none; max-height: 60vh; overflow: auto; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25); }
+.gsearch li { display: grid; grid-template-columns: 84px 1fr; gap: 8px; padding: 6px 8px; border-radius: 5px; cursor: pointer; font-size: 12px; }
+.gsearch li.on { background: var(--bg); }
+.gsearch li.none { display: block; color: var(--text-muted); cursor: default; }
+.gsearch li em { font-style: normal; color: var(--text-muted); font-size: 10.5px; padding-top: 2px; }
+.gsearch li span { display: flex; flex-direction: column; min-width: 0; }
+.gsearch li b { font-weight: 600; overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.gsearch li small { color: var(--text-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mx-controls { display: flex; gap: 8px; flex-wrap: wrap; }
+.mx-wrap { overflow: auto; max-height: 78vh; border: 1px solid var(--border); border-radius: 6px; }
+.mx { border-collapse: separate; border-spacing: 0; font-size: 11.5px; }
+.mx thead th { position: sticky; top: 0; z-index: 2; background: var(--surface); }
+.mx thead tr:nth-child(2) th { top: 22px; }
+.mx-group { height: 22px; text-align: left; padding: 0 6px; color: var(--text-muted); font-weight: 600; font-size: 11px; border-left: 1px solid var(--border); }
+.mx-col { height: 172px; width: 22px; min-width: 22px; padding: 0; vertical-align: bottom; border-bottom: 1px solid var(--border); }
+.mx-col button { background: none; border: 0; color: var(--text-muted); padding: 0; width: 22px; height: 168px; cursor: pointer; }
+.mx-col button span { display: block; writing-mode: vertical-rl; transform: rotate(180deg); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-height: 164px; margin: 0 auto; font-size: 10.5px; font-weight: 500; }
+.mx-col.on button, .mx-col button:hover { color: var(--accent); }
+.mx-name { position: sticky; left: 0; z-index: 1; background: var(--surface); text-align: left; white-space: nowrap; padding: 2px 10px 2px 8px; font-weight: 500; border-right: 1px solid var(--border); }
+.mx thead .mx-name { z-index: 3; }
+.mx-name i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin: 0 6px; }
+.mx-name input { vertical-align: -2px; }
+.mx td { width: 22px; height: 22px; padding: 2px; border-bottom: 1px solid color-mix(in srgb, var(--border) 45%, transparent); }
+.mx td.mx-split { border-left: 1px solid var(--border); }
+.mx td b { display: block; width: 17px; height: 17px; border-radius: 4px; }
+.mx tr.picked .mx-name, .mx tbody tr:hover .mx-name { background: var(--bg); }
+.mx tbody tr:hover td { background: var(--bg); }
+.cmp th { white-space: nowrap; }
+.cmp thead th { font-size: 12.5px; color: var(--text); white-space: normal; }
+.cmp td { min-width: 220px; }
+.cmp .sizebar { margin-top: 6px; }
+.cmp-list { margin: 0; padding-left: 16px; }
+.cmp-x { background: none; border: 0; color: var(--text-muted); margin-left: 6px; vertical-align: -2px; cursor: pointer; }
+.cmp-ev { font-size: 11px; white-space: nowrap; }
+.cmp .chip { border-style: dashed; }
+.cmp .chip.shared { border-style: solid; background: var(--bg); }
+.all-claims { margin-top: 12px; }
+.all-claims .where { display: inline-block; min-width: 92px; margin: 0 6px; font-size: 11.5px; text-align: left; }
+@media (max-width: 900px) {
+  .app-header { gap: 10px; }
+  .gsearch kbd { display: none; }
+}
+@media (max-width: 520px) {
+  .brand div { display: none; }
+  .gsearch ul { position: fixed; left: 8px; right: 8px; top: 62px; }
+  .all-claims .where { min-width: 0; }
+}

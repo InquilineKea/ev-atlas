@@ -31,6 +31,16 @@ test("every tab and every vesicle detail view renders", async () => {
     assert.ok(filterVesicles(vesicles, { life: ["embryonic"] }).every((v) => v.life.includes("embryonic")));
     assert.ok(filterVesicles(vesicles, { flags: ["toxic", "immune"] }).every((v) => v.flags.includes("toxic") && v.flags.includes("immune")));
     assert.ok(filterVesicles(vesicles, { glyph: "aggregate" }).length >= 4);
+    const { cell } = await server.ssrLoadModule("/src/Matrix.jsx");
+    const { searchAll } = await server.ssrLoadModule("/src/Search.jsx");
+    const { allClaims } = await server.ssrLoadModule("/src/Sources.jsx");
+    for (const v of vesicles) for (const s of [...v.surface, ...v.lumen]) assert.ok(cell(v, s.glyph).n > 0, `${v.id} matrix ${s.glyph}`);
+    const idx = [{ kind: "Vesicle", title: "Exosome", ev: "exosome", w: 3, low: "exosome mvb" }, { kind: "Claim", title: "Tau spreads", ev: "tau-ev", w: 1, low: "tau spreads in exosome" }];
+    assert.equal(searchAll(idx, "exosome")[0].ev, "exosome");
+    assert.equal(searchAll(idx, "tau exo").length, 1);
+    assert.equal(searchAll(idx, " ").length, 0);
+    assert.ok(allClaims().every((c) => c.text && c.status && Array.isArray(c.src)));
+    assert.ok(allClaims().length > vesicles.length * 3);
   } finally {
     await server.close();
   }

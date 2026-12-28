@@ -1,9 +1,9 @@
-import React, { useMemo, useState } from "react";
+import React, { Suspense, lazy, useMemo, useState } from "react";
 import { Search, X } from "lucide-react";
 import { vesicles, families } from "./data/vesicles";
 import { glyphs, lifeStages, statuses } from "./data/glyphs";
 import { uptakeById } from "./data/uptake";
-import Viewer from "./Viewer";
+const Viewer = lazy(() => import("./Viewer"));
 import { Sources, Status, LifeDots, Thumb, SizeBar, sizeText, flagLabels, familyColor, lifeById } from "./common";
 
 export function filterVesicles(list, { q = "", family = "", life = [], flags = [], glyph = "" }) {
@@ -107,6 +107,16 @@ export default function Atlas({ selected, onSelect, onUptake }) {
   const v = vesicles.find((x) => x.id === selected) || vesicles[0];
   const toggle = (arr, set, x) => set(arr.includes(x) ? arr.filter((y) => y !== x) : [...arr, x]);
   const select = (id) => { setHighlight(null); onSelect(id); };
+  const order = families.flatMap((f) => list.filter((x) => x.family === f));
+  const onKeys = (e) => {
+    if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
+    const i = order.findIndex((x) => x.id === v.id);
+    const next = order[Math.max(0, Math.min(order.length - 1, i + (e.key === "ArrowDown" ? 1 : -1)))];
+    if (!next) return;
+    e.preventDefault();
+    select(next.id);
+    e.currentTarget.querySelector(`[data-id="${next.id}"]`)?.focus();
+  };
   const filtered = q || family || life.length || flags.length || glyph;
   return (
     <div className="atlas">
@@ -142,14 +152,14 @@ export default function Atlas({ selected, onSelect, onUptake }) {
             {filtered && <button className="linklike" onClick={() => { setQ(""); setFamily(""); setLife([]); setFlags([]); setGlyph(""); }}>Clear filters</button>}
           </div>
         </div>
-        <div className="list">
+        <div className="list" onKeyDown={onKeys}>
           {families.map((f) => {
             const items = list.filter((x) => x.family === f);
             return items.length ? (
               <div key={f}>
                 <p className="eyebrow list-group" style={{ color: familyColor[f] }}>{f}</p>
                 {items.map((x) => (
-                  <button key={x.id} className={`list-item ${x.id === v.id ? "active" : ""}`} onClick={() => select(x.id)}>
+                  <button key={x.id} data-id={x.id} className={`list-item ${x.id === v.id ? "active" : ""}`} onClick={() => select(x.id)} aria-current={x.id === v.id ? "true" : undefined}>
                     <Thumb v={x} size={36} />
                     <span><strong>{x.short}</strong><small className="numeric">{sizeText(x.size)}</small></span>
                     <LifeDots life={x.life} />
@@ -169,7 +179,9 @@ export default function Atlas({ selected, onSelect, onUptake }) {
           </select>
         </label>
         <div className="viewer-row">
-          <Viewer vesicle={v} highlight={highlight} compare={cmp && cmp !== v.id ? vesicles.find((x) => x.id === cmp) : undefined} />
+          <Suspense fallback={<div className="viewer viewer-loading">Loading 3-D view…</div>}>
+            <Viewer vesicle={v} highlight={highlight} compare={cmp && cmp !== v.id ? vesicles.find((x) => x.id === cmp) : undefined} />
+          </Suspense>
           <Legend v={v} highlight={highlight} setHighlight={setHighlight} />
         </div>
         <Detail v={v} onUptake={onUptake} />

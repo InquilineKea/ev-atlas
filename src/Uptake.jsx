@@ -1,6 +1,6 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { Suspense, lazy, useEffect, useRef, useState } from "react";
 import { Play } from "lucide-react";
-import Docking from "./Docking";
+const Docking = lazy(() => import("./Docking"));
 import { uptake, uptakeGroups, journey } from "./data/uptake";
 import { vesicles } from "./data/vesicles";
 import { Sources, Status, Thumb } from "./common";
@@ -43,7 +43,7 @@ export default function Uptake({ focus, onSelect }) {
         <h1>Uptake & fusion</h1>
         <p>How EV surface proteins meet recipient-cell proteins. Most EVs are endocytosed and degraded; direct membrane fusion and cytosolic cargo release are the minority outcome.</p>
       </header>
-      <section className="card" ref={dock}><h2>Watch a vesicle meet a cell</h2><Docking routeId={routeId} setRouteId={setRouteId} /></section>
+      <section className="card" ref={dock}><h2>Watch a vesicle meet a cell</h2><Suspense fallback={<p className="muted">Loading 3-D view…</p>}><Docking routeId={routeId} setRouteId={setRouteId} /></Suspense></section>
       <section className="card"><h2>What happens after an EV meets a cell</h2><Journey /></section>
       {uptakeGroups.map((g) => (
         <section key={g} className="card">
