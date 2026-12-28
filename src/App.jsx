@@ -18,10 +18,13 @@ import Relationships from "./Relationships";
 import Pathway from "./Pathway";
 import Machinery from "./Machinery";
 import EvidenceStudio from "./EvidenceStudio";
+import Classification from "./Classification";
+import { classificationFor } from "./data/classification";
 const Proteome = lazy(() => import("./Proteome"));
 
 export const tabs = [
   ["atlas", "Vesicle atlas", CircleDot],
+  ["classification", "Biogenesis & taxonomy lab", Ruler],
   ["pathway", "Specific EV pathway", Workflow],
   ["machinery", "Molecular traffic control", Waypoints],
   ["experiments", "Primary experimental data", BookOpen],
@@ -46,7 +49,7 @@ function initial() {
 }
 
 function download() {
-  const blob = new Blob([JSON.stringify({ version: 1, vesicles, uptake, secretomes, sources: Object.fromEntries(Object.keys(citations()).map((id) => [id, sources[id]])) }, null, 2)], { type: "application/json" });
+  const blob = new Blob([JSON.stringify({ version: 2, vesicles, classification: Object.fromEntries(vesicles.map(v=>[v.id,classificationFor(v)])), uptake, secretomes, sources: Object.fromEntries(Object.keys(citations()).map((id) => [id, sources[id]])) }, null, 2)], { type: "application/json" });
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
   a.download = "ev-atlas-data.json";
@@ -92,12 +95,12 @@ export default function App() {
           <span className="brand-icon"><CircleDot size={25} /></span>
           <div>
             <strong>Extracellular vesicle atlas</strong>
-            <span>Sizes · cargo · surface markers · uptake · age</span>
+            <span>Biogenesis · size · cargo · uptake · evidence</span>
           </div>
         </a>
         <GlobalSearch onSelect={onSelect} onUptake={onUptake} />
         <div className="header-meta">
-          <span>{vesicles.length} vesicle types</span>
+          <span>{vesicles.length} atlas records</span>
           <span>{uptake.length} uptake routes</span>
           <span>{Object.keys(citations()).length} sources</span>
         </div>
@@ -115,6 +118,7 @@ export default function App() {
         ))}
       </nav>
       <div className="content">
+        {tab === "classification" && <Classification selected={ev} onSelect={onSelect}/>}
         {tab === "atlas" && <Atlas selected={ev} onSelect={(id) => set((s) => ({ ...s, ev: id }))} onUptake={onUptake} onCompare={(c) => go({ tab: "matrix", cmp: c })} onLifecycle={(id)=>go({tab:"lifecycle",ev:id})} />}
         {tab === "pathway" && <Pathway key={ev} selected={ev} onPick={(id)=>{const u=new URL(window.location.href);u.searchParams.delete("step");window.history.replaceState({}, "", u);go({tab:"pathway",ev:id})}}/> }
         {tab === "machinery" && <Machinery selected={ev}/> }

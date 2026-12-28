@@ -11,7 +11,7 @@ export const routes={
  S('Cargo selection','Endosomal membrane','HGS/STAM · TSG101 · ALIX','Select a cargo domain; canonical and alternative recruitment pathways coexist.','Separate capture from overall membrane abundance.',['baietti2012'],E('zero')),
  S('Inward scission','Endosome lumen','CHMP · VPS4 · SMPD3 (alternative route)','Create a detached intraluminal vesicle.','Image ILVs and control for alternate biogenesis.',['trajkovic2008'],E('three')),
  S('MVB fate','Late endosome','RAB7 · lysosomal fusion vs RAB27','An MVB can be degraded or dock at the plasma membrane.','Quantify competing fates; distinguish docking from fusion.',['ostrowski2010'],E('late')),
- S('Release and entry','Extracellular → recipient','RAB27 effectors · SNAREs; cell-specific uptake','Only released ILVs are exosomes. Recipient uptake and cargo exposure are separate gates.','Measure release and cargo function separately.',['ostrowski2010'],L('mvb',1))],'ectosome','#77dcca'),
+ S('Release and entry','Extracellular → recipient','RAB27 effectors · SNAREs; cell-specific uptake','Only released ILVs are exosomes. Recipient uptake and cargo exposure are separate gates.','Measure release and cargo function separately.',['ostrowski2010','snare2023'],L('mvb',1))],'ectosome','#77dcca'),
  rab11:P('rab11','Recycling-endosome EV under nutrient stress','A recycling compartment can support ILVs and secretion in the studied context; Rab11 is not simply a late-endosome marker.',[
  S('Nutrient cue','Donor cell','Glutamine / mTORC1','Nutrient stress changes the relative source of secreted small EVs.','Measure nutrient/MTOR state in matched cells.',['fan2020']),
  S('Recycling compartment','RAB11A endosome','RAB11A','Compartment identity differs from a late Rab7 endosome; some cargo normally returns to the surface.','Track vesicle origin by live imaging.',['fan2020'],E('recycle')),
@@ -118,8 +118,8 @@ const direct={
  exosome:'exosome','rab11-exo':'rab11','lc3-ev':'lc3',arc:'arc',exomere:'nonvesicular',supermere:'nonvesicular','small-ecto':'ectosome',microvesicle:'ectosome',armm:'armm',ciliary:'ciliary',midbody:'midbody','platelet-mp':'platelet','rbc-ev':'rbc',apoptotic:'apoptotic',oncosome:'oncosome',blebbisome:'blebbisome','exopher-neuron':'exopher','exopher-muscle':'muscle','exopher-cardiac':'cardiac',migrasome:'migrasome',mitovesicle:'mito','mito-ev':'mito','matrix-vesicle':'matrix','oncogene-mv':'ectosome',omv:'omv',lipoprotein:'nonvesicular'
 };
 const context={
- 'exo-s':['exosome','AF4-separated subfraction; endosomal origin is not established for every particle by separation alone.'],
- 'exo-l':['exosome','AF4-separated subfraction; endosomal origin is not established for every particle by separation alone.'],
+ 'exo-s':['mixed','AF4-separated subfraction; endosomal origin is not established by separation alone.'],
+ 'exo-l':['mixed','AF4-separated subfraction; endosomal origin is not established by separation alone.'],
  prostasome:['exosome','MVB-like storage and release described; not a universal canonical ESCRT assignment.'],
  'senescent-ev':['senescent','Some models show increased MVBs and TSAP6-associated secretion, not a single confirmed route across all senescent EVs.'],
  'dna-excretion-ev':['exosome','ALIX/RAB27 perturbation supports release in studied model; DNA association remains preparation- and assay-dependent.'],
@@ -136,7 +136,7 @@ const context={
 };
 export const routeForRecord=id=>{
  if(direct[id])return {id:direct[id],level:['mitovesicle','mito-ev'].includes(id)?'Partial mechanism':'Origin-linked example',note:['mitovesicle','mito-ev'].includes(id)?'Mitochondrial association is characterized; the complete cellular exit route is unresolved.':'Mechanism is anchored to the named class or specific model, not asserted for every biological sample.'};
- if(context[id])return {id:context[id][0],level:'Context-dependent analogy',note:context[id][1]};
+ if(context[id])return {id:context[id][0],level:context[id][0]==='mixed'?'Origin unresolved':'Context-dependent analogy',note:context[id][1]};
  return {id:'mixed',level:'Origin unresolved',note:'The record is source-, cargo-, preparation- or product-defined. No single biogenesis is assigned.'};
 };
 export const href=(ev,opts={})=>'?'+new URLSearchParams({tab:opts.tab||'atlas',ev,...Object.fromEntries(Object.entries(opts).filter(([k,v])=>k!=='tab'&&v!==undefined&&v!==null))}).toString();

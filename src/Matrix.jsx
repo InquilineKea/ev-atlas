@@ -45,7 +45,7 @@ function Heat({ picked, toggle, onSelect }) {
         <h2>Cargo and marker matrix</h2>
         <div className="mx-controls">
           <select value={fam} onChange={(e) => setFam(e.target.value)} aria-label="Family in matrix">
-            <option value="">All families</option>
+            <option value="">All catalog groups</option>
             {families.map((f) => <option key={f}>{f}</option>)}
           </select>
           <select value={cols.includes(sort) ? "col" : sort} onChange={(e) => setSort(e.target.value)} aria-label="Row order">

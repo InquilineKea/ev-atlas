@@ -98,12 +98,12 @@ function BySize({ onSelect }) {
     <section className="card">
       <div className="card-head">
         <h2>The atlas by size</h2>
-        <select value={fam} onChange={(e) => setFam(e.target.value)} aria-label="Family in size view">
-          <option value="">All families</option>
+        <select value={fam} onChange={(e) => setFam(e.target.value)} aria-label="Catalog group in size view">
+          <option value="">All catalog groups</option>
           {families.map((f) => <option key={f}>{f}</option>)}
         </select>
       </div>
-      <p className="small muted">All {vesicles.length} particles, binned by typical diameter (geometric mean of the reported range) and sorted smallest first. Dot colour is the family. "Spans" marks ranges that cross the 200 nm small/large cut-off.</p>
+      <p className="small muted">All {vesicles.length} particles, binned by typical diameter (geometric mean of the reported range) and sorted smallest first. Dot colour represents the catalog group (not a biological lineage). "Spans" marks ranges that cross the 200 nm small/large cut-off.</p>
       {sizeBands.map((b) => {
         const rows = vesicles.filter((v) => bandOf(v) === b && (!fam || v.family === fam)).sort((x, y) => typical(x) - typical(y));
         return (
@@ -123,7 +123,7 @@ function BySize({ onSelect }) {
                   {v.size.lo < 200 && v.size.hi > 200 && <small>spans</small>}
                 </button>
               ))}
-              {!rows.length && <span className="small muted">None in this family.</span>}
+              {!rows.length && <span className="small muted">None in this catalog group.</span>}
             </div>
           </div>
         );
@@ -139,7 +139,7 @@ export default function Sizes({ onSelect }) {
     <div className="page">
       <header className="page-head">
         <h1>Size & biogenesis</h1>
-        <p>EV names describe where a particle comes from, not just how big it is. Ranges overlap heavily, which is why MISEV recommends "small EV" / "large EV" unless biogenesis is shown.</p>
+        <p>Some EV names describe origin; others describe physical properties or samples. Ranges overlap heavily, which is why MISEV recommends "small EV" / "large EV" with explicit method and cut-off unless subcellular origin is shown.</p>
       </header>
       <div className="two-col">
         <section className="card">
@@ -148,7 +148,8 @@ export default function Sizes({ onSelect }) {
           <p className="small muted">Schematic. Click a route to open that vesicle in the atlas.</p>
         </section>
         <section className="card">
-          <h2>Size classes</h2>
+          <h2>Operational diameter bins</h2>
+          <a className="button-link" href="?tab=classification">Explore independent classification axes →</a>
           <table className="table">
             <thead><tr><th>Typical diameter</th><th>ISEV term</th><th className="numeric">In atlas</th></tr></thead>
             <tbody>
@@ -165,8 +166,8 @@ export default function Sizes({ onSelect }) {
       <section className="card">
         <div className="card-head">
           <h2>Every vesicle on one log scale</h2>
-          <select value={fam} onChange={(e) => setFam(e.target.value)} aria-label="Family">
-            <option value="">All families</option>
+          <select value={fam} onChange={(e) => setFam(e.target.value)} aria-label="Catalog group">
+            <option value="">All catalog groups</option>
             {families.map((f) => <option key={f}>{f}</option>)}
           </select>
         </div>

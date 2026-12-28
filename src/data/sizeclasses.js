@@ -2,10 +2,10 @@
 // Bands are operational bins on the typical (geometric-mean) diameter, not biological classes.
 
 export const sizeBands = [
-  { id: "nvep", name: "Under 50 nm", lo: 0, hi: 50, term: "Mostly non-vesicular extracellular particles (NVEPs)", note: "Exomeres, supermeres and lipoproteins have no enclosing bilayer; they co-isolate with small EVs and overlap them in size.", src: ["misev2023", "zhang2018"] },
-  { id: "sev-a", name: "50–100 nm", lo: 50, hi: 100, term: "Small EVs (sEV), lower half", note: "The classic 'exosome-sized' window. Below the detection limit of most light-scatter instruments, so counts here are usually underestimates.", src: ["misev2018", "vanderpol2014"] },
+  { id: "nvep", name: "Under 50 nm", lo: 0, hi: 50, term: "Smallest particles (EVs and NVEPs)", note: "Exomeres, supermeres and lipoproteins have no enclosing bilayer; they co-isolate with small EVs and overlap them in size.", src: ["misev2023", "zhang2018"] },
+  { id: "sev-a", name: "50–100 nm", lo: 50, hi: 100, term: "Small EVs (sEV), lower half", note: "A common nanoscale window shared by several particle classes. Below the detection limit of most light-scatter instruments, so counts here are usually underestimates.", src: ["misev2018", "vanderpol2014"] },
   { id: "sev-b", name: "100–200 nm", lo: 100, hi: 200, term: "Small EVs (sEV), upper half", note: "Where exosomes, small ectosomes and enveloped viruses overlap. Size alone cannot tell them apart.", src: ["misev2018", "misev2023"] },
-  { id: "lev", name: "200 nm – 1 µm", lo: 200, hi: 1000, term: "Medium/large EVs (m/lEV)", note: "Mostly plasma-membrane-derived. Pelleted at lower g-force than small EVs; visible to dedicated flow cytometers.", src: ["misev2018", "kowal2016"] },
+  { id: "lev", name: "200 nm – 1 µm", lo: 200, hi: 1000, term: "Medium/large EVs (m/lEV)", note: "Often enriched in lower-g-force fractions; particles may arise via several routes. Diameter cannot establish plasma-membrane origin.", src: ["misev2018", "kowal2016"] },
   { id: "vlev", name: "Over 1 µm", lo: 1000, hi: Infinity, term: "Very large EVs", note: "Apoptotic bodies, large oncosomes, exophers, migrasomes, blebbisomes. Resolved by light microscopy; can carry whole organelles.", src: ["misev2023"] },
 ];
 

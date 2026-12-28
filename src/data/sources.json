@@ -1535,5 +1535,13 @@
    "first": "Roier",
    "year": 2016,
    "journal": "Nature Communications"
+ },
+ "snare2023": {
+  "id": "snare2023",
+  "doi": "10.1002/jev2.12356",
+  "title": "Identification of the SNARE complex that mediates the fusion of multivesicular bodies with the plasma membrane in exosome secretion",
+  "first": "Liu",
+  "year": 2023,
+  "journal": "Journal of Extracellular Vesicles"
  }
 }

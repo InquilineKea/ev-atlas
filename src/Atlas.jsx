@@ -6,6 +6,7 @@ import { glyphs, lifeStages, statuses } from "./data/glyphs";
 import { uptakeById } from "./data/uptake";
 const Viewer = lazy(() => import("./Viewer"));
 import { PathwayPassport } from "./Pathway";
+import { ClassificationBadge } from "./Classification";
 import { nm, Sources, Status, LifeDots, Thumb, SizeBar, sizeText, flagLabels, familyColor, lifeById } from "./common";
 
 export function filterVesicles(list, { q = "", family = "", life = [], flags = [], glyph = "" }) {
@@ -174,8 +175,8 @@ export default function Atlas({ selected, onSelect, onUptake, onCompare, onLifec
           {q && <button onClick={() => setQ("")} aria-label="Clear search"><X size={14} /></button>}
         </label>
         <div className="filters">
-          <select value={family} onChange={(e) => setFamily(e.target.value)} aria-label="Family">
-            <option value="">All families</option>
+          <select value={family} onChange={(e) => setFamily(e.target.value)} aria-label="Catalog group">
+            <option value="">All catalog groups</option>
             {families.map((f) => <option key={f}>{f}</option>)}
           </select>
           <select value={glyph} onChange={(e) => setGlyph(e.target.value)} aria-label="Contains cargo or marker">
@@ -195,7 +196,7 @@ export default function Atlas({ selected, onSelect, onUptake, onCompare, onLifec
             ))}
           </div>
           <div className="count">
-            {list.length} of {vesicles.length} vesicle types
+            {list.length} of {vesicles.length} atlas records
             {filtered && <button className="linklike" onClick={() => { setQ(""); setFamily(""); setLife([]); setFlags([]); setGlyph(""); }}>Clear filters</button>}
           </div>
         </div>
@@ -215,10 +216,11 @@ export default function Atlas({ selected, onSelect, onUptake, onCompare, onLifec
               </div>
             ) : null;
           })}
-          {!list.length && <p className="muted pad">No vesicle types match these filters.</p>}
+          {!list.length && <p className="muted pad">No atlas records match these filters.</p>}
         </div>
       </aside>
       <main className="atlas-main">
+        <ClassificationBadge v={v}/>
         <PathwayPassport v={v}/>
         <label className="compare-pick">Compare at the same scale with
           <select value={cmp} onChange={(e) => setCmp(e.target.value)}>
