@@ -15,7 +15,7 @@ Interactive explorer for extracellular vesicles and the particles that co-purify
 
 Every claim carries a status: Established, Reported, Animal, Human trial, Approximate, Contested, Hypothesis, Unproven or Regulatory. Names follow MISEV2023: "exosome" and "ectosome" describe biogenesis, which most preparations do not prove, so size ranges overlap.
 
-The 3-D view is a schematic. It shows which cargo types a particle carries and their relative emphasis in the literature, not copy numbers or molecular scale.
+The 3-D view draws the ~5 nm bilayer, lipid headgroups and every molecule at real size relative to the vesicle's typical diameter, with a live scale bar. Vesicles too large for a 5 nm protein to be visible state the enlargement factor. Molecule dimensions are textbook approximations (`src/data/glyphs.js`), shapes are simplified surfaces rather than solved structures, and copy numbers are illustrative.
 
 Educational only, not medical advice. No exosome product is FDA-approved.
 

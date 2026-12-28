@@ -47,7 +47,7 @@ export default function Sources({ onSelect }) {
           <ul className="method">
             <li>Nomenclature follows MISEV2023: "exosome" only when endosomal origin is shown, otherwise small/large EV.</li>
             <li>Sizes are literature ranges for each preparation; methods (NTA, TEM, AF4, flow) disagree and ranges overlap.</li>
-            <li>Cargo in the 3-D viewer and thumbnails is schematic: glyph shape marks molecule class; count marks how often it is reported, not copies per vesicle.</li>
+            <li>The 3-D viewer draws the ~5 nm bilayer and each molecule at real size relative to the vesicle (textbook approximate dimensions), and states the enlargement factor where a vesicle is too large for that. Shapes are simplified surfaces, not solved structures; counts mark how often cargo is reported, not copies per vesicle.</li>
             <li>Bulk EV preparations co-isolate lipoproteins, exomeres and protein; several "EV cargo" reports (dsDNA, Ago2, some miRNA) have been revised by high-resolution isolation.</li>
             <li>Citation metadata was resolved from Crossref by DOI; claims were checked against Europe PMC abstracts.</li>
           </ul>

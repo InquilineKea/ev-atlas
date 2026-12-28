@@ -23,7 +23,7 @@ function Legend({ v, highlight, setHighlight }) {
   const rows = (arr, where) => arr.map((s) => (
     <button key={where + s.label} className={`legend-row ${highlight === s.label ? "on" : ""}`} onClick={() => setHighlight(highlight === s.label ? null : s.label)} aria-pressed={highlight === s.label}>
       <i style={{ background: glyphs[s.glyph].color }} />
-      <span>{s.label}<small>{glyphs[s.glyph].label}</small></span>
+      <span>{s.label}<small>{glyphs[s.glyph].label} · ~{glyphs[s.glyph].nm >= 1000 ? `${glyphs[s.glyph].nm / 1000} µm` : `${glyphs[s.glyph].nm} nm`}</small></span>
       <em>{"●".repeat(Math.min(5, Math.ceil(s.n / 2)))}</em>
     </button>
   ));

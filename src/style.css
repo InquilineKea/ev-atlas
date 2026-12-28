@@ -343,7 +343,9 @@ html.dark {
 .viewer-tag { position: absolute; left: 14px; top: 12px; color: var(--viewer-text); }
 .viewer-tag strong { display: block; font-size: 15px; color: #fff; }
 .viewer-tag span { font-size: 11px; color: var(--viewer-muted); }
-.viewer-note { position: absolute; left: 14px; bottom: 10px; font-size: 10.5px; color: var(--viewer-muted); }
+.viewer-scale { position: absolute; right: 14px; bottom: 10px; display: flex; flex-direction: column; align-items: flex-end; gap: 2px; font-size: 10.5px; color: var(--viewer-text); pointer-events: none; }
+.viewer-scale i { display: block; height: 5px; min-width: 8px; border: 1px solid #e8eef5; border-top: 0; }
+.viewer-note { right: 150px; position: absolute; left: 14px; bottom: 10px; font-size: 10.5px; color: var(--viewer-muted); }
 .viewer-controls { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; padding: 8px 10px; border-top: 1px solid rgba(200, 216, 232, 0.15); }
 .viewer-controls button { display: inline-flex; align-items: center; gap: 5px; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(200, 216, 232, 0.2); color: var(--viewer-text); border-radius: 5px; padding: 4px 9px; font-size: 11.5px; }
 .viewer-controls button.on { border-color: #7db8f0; color: #cfe5fb; background: rgba(125, 184, 240, 0.15); }
