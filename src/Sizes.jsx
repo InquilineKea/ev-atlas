@@ -45,6 +45,51 @@ function CellMap({ onSelect }) {
   );
 }
 
+// Every particle drawn as a circle of its typical (geometric-mean) diameter at one linear scale.
+function Lineup({ onSelect }) {
+  const [z, setZ] = useState(-0.7); // log10 of px per nm
+  const ppn = 10 ** z;
+  const all = [
+    ...vesicles.map((v) => ({ id: v.id, label: v.short, d: Math.sqrt(v.size.lo * v.size.hi), color: familyColor[v.family], v })),
+    ...refs.map((r) => ({ id: "ref-" + r.label, label: r.label, d: r.n, ref: true })),
+    { id: "ref-cell", label: "Typical mammalian cell", d: 15000, ref: true },
+  ].sort((a, b) => a.d - b.d);
+  const H = 300, base = 232;
+  let x = 30;
+  const placed = all.map((p) => {
+    const px = p.d * ppn, w = Math.max(px, 24);
+    const o = { ...p, px, cx: x + w / 2 };
+    x += w + 8;
+    return o;
+  });
+  const barNm = [1, 2, 5, 10, 20, 50, 100, 200, 500, 1000, 2000, 5000, 10000].reverse().find((n) => n * ppn <= 140) || 1;
+  return (
+    <section className="card">
+      <div className="card-head">
+        <h2>To-scale lineup</h2>
+        <label className="zoom">Zoom <input type="range" min="-2.2" max="1" step="0.02" value={z} onChange={(e) => setZ(+e.target.value)} aria-label="Zoom" /></label>
+      </div>
+      <p className="small muted">Linear scale, smallest to largest, each drawn at its typical diameter. Dashed outlines are familiar objects for reference. Zoom out to fit a whole cell; scroll sideways.</p>
+      <div className="lineup">
+        <svg width={x + 30} height={H} role="img" aria-label="All particles drawn to one linear scale">
+          <line x1="30" x2={30 + barNm * ppn} y1={H - 14} y2={H - 14} className="lu-bar" />
+          <text x={36 + barNm * ppn} y={H - 10} className="lu-barlabel">{nm(barNm)}</text>
+          {placed.map((p) => {
+            const r = Math.max(p.px / 2, 0.75), cy = Math.max(base - r, base - 2000);
+            return (
+              <g key={p.id} className={p.ref ? "lu-ref" : "lu-ev"} onClick={p.v ? () => onSelect(p.v.id) : undefined}>
+                <title>{`${p.label}: ~${nm(Math.round(p.d))}`}</title>
+                <circle cx={p.cx} cy={cy} r={r} fill={p.ref ? "none" : p.color} />
+                <text x={p.cx} y={base + 12} transform={`rotate(40 ${p.cx} ${base + 12})`}>{p.label.length > 24 ? p.label.slice(0, 23) + "…" : p.label}</text>
+              </g>
+            );
+          })}
+        </svg>
+      </div>
+    </section>
+  );
+}
+
 export default function Sizes({ onSelect }) {
   const [fam, setFam] = useState("");
   const rows = vesicles.filter((v) => !fam || v.family === fam).slice().sort((a, b) => a.size.lo - b.size.lo || a.size.hi - b.size.hi);
@@ -74,6 +119,7 @@ export default function Sizes({ onSelect }) {
           <p className="small muted">MISEV2023 defines sEV/lEV by a reported cut-off (commonly 200 nm) rather than fixed numbers. <Status s="Approximate" /></p>
         </section>
       </div>
+      <Lineup onSelect={onSelect} />
       <section className="card">
         <div className="card-head">
           <h2>Every vesicle on one log scale</h2>
