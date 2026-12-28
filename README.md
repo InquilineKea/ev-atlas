@@ -4,9 +4,9 @@ Interactive explorer for extracellular vesicles and the particles that co-purify
 
 ## What it covers
 
-- **Vesicle atlas**: every particle with a 3-D cutaway showing surface markers and packaged cargo, size, membrane, biogenesis machinery, lipids, source cells and uptake routes. Filter by family, life stage, cargo type, or flags (toxic cargo, immune signalling, cleared by phagocytes, dietary, therapeutic/commercial).
-- **Size & biogenesis**: where each class buds from, and every particle on one log-scale ruler (supermeres at 15 nm to blebbisomes at 20 µm).
-- **Uptake & fusion**: EV surface ligand → recipient-cell protein → route → outcome, plus the fate of an EV after it meets a cell.
+- **Vesicle atlas**: every particle with a 3-D cutaway showing surface markers and packaged cargo, size, membrane, biogenesis machinery, lipids, source cells and uptake routes. Any second vesicle can be drawn beside it at the same scale. Filter by family, life stage, cargo type, or flags (toxic cargo, immune signalling, cleared by phagocytes, dietary, therapeutic/commercial).
+- **Size & biogenesis**: where each class buds from, and every particle on one log-scale ruler (supermeres at 15 nm to blebbisomes at 20 µm), plus a zoomable linear to-scale lineup next to familiar objects.
+- **Uptake & fusion**: EV surface ligand → recipient-cell protein → route → outcome, plus the fate of an EV after it meets a cell and an animated 3-D view of each route (engulfment, fusion, surface signalling or blocked uptake).
 - **Young, aged & milk**: embryonic, young, adult, aged and senescent sources; soluble secretome versus EV-packaged cargo; milk and dietary EVs; an evidence ladder for "young EV" rejuvenation claims and injected products.
 - **Toxic cargo & immune uptake**: tau, amyloid-β, α-synuclein, prions, mtDNA, oncogenic and viral cargo, and the eat-me / don't-eat-me signals that decide macrophage clearance.
 - **Evidence & sources**: searchable bibliography with DOI links and back-links to the vesicles that cite each paper.

@@ -1003,7 +1003,7 @@ export const vesicles = [
       C("Oral bovine milk EVs attenuate arthritis in two mouse models.", "Animal", "arntz2015"),
       C("Milk exosome miRNAs show distinct tissue distribution after oral dosing in mice.", "Animal", "manca2018"),
       C("Porcine milk exosomes promote intestinal epithelial proliferation.", "Animal", "chen2016milk"),
-      C("Adults drinking milk showed raised plasma miR-29b/miR-200c.", "Contested", "baier2014"),
+      C("Five adults drinking milk showed raised plasma miR-29b/miR-200c.", "Contested", "baier2014"),
       C("Re-analysis of the same samples found no milk-related miRNA changes and no uniquely bovine miRNAs in plasma.", "Contested", "auerbach2016"),
       C("Pasteurised-milk exosomes (miR-148a → DNMT1) proposed as drivers of Western diseases.", "Hypothesis", "melnik2019"),
       C("Milk exosomes as oral carriers for paclitaxel.", "Animal", "agrawal2017"),
