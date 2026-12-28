@@ -13,7 +13,7 @@ function nm(n) {
 
 const HOME = new THREE.Vector3(21, 11, 25);
 
-export default function Viewer({ vesicle, highlight, onHighlight }) {
+export default function Viewer({ vesicle, highlight, onHighlight, compare }) {
   const mount = useRef(null);
   const state = useRef({});
   const labelsRef = useRef(null);
@@ -96,11 +96,11 @@ export default function Viewer({ vesicle, highlight, onHighlight }) {
         [...box.children].forEach((node) => {
           const s = st.items[+node.dataset.i];
           const o = s?.objects.find((x) => x.visible);
-          if (!o) return (node.style.display = "none");
+          if (!o || st.root.scale.x < 0.35) return (node.style.display = "none");
           o.getWorldPosition(tmp);
-          const toward = tmp.clone().sub(camera.position).length();
+          const toward = tmp.distanceTo(camera.position);
           tmp.project(camera);
-          const hidden = tmp.z > 1 || toward > camera.position.length() + 3;
+          const hidden = tmp.z > 1 || toward > camera.position.distanceTo(st.root.position) + 3 * st.root.scale.x;
           node.style.display = hidden ? "none" : "";
           const x = Math.max(0, Math.min(((tmp.x + 1) / 2) * w, w - node.offsetWidth - 12));
           node.style.transform = `translate(${x}px, ${Math.max(14, Math.min(((1 - tmp.y) / 2) * h, h - 14))}px)`;
@@ -128,17 +128,40 @@ export default function Viewer({ vesicle, highlight, onHighlight }) {
     st.root = built.root;
     st.items = built.items;
     st.dimmable = built.dimmable;
-    st.nmPerUnit = built.scale.nmPerUnit;
-    // Frame the whole particle, including tall surface molecules, when the vesicle changes.
-    if (st.framed !== vesicle.id) {
-      st.framed = vesicle.id;
-      st.home = HOME.clone().multiplyScalar(Math.min(built.extent, 24) / 11);
-      st.camera.position.copy(st.home);
-      st.controls.target.set(0, 0, 0);
-    }
     st.scene.add(st.root);
+    if (st.other) {
+      st.scene.remove(st.other);
+      st.other.traverse((o) => { o.geometry?.dispose(); o.material?.dispose?.(); });
+      st.other = null;
+    }
+    // With a second vesicle, both are drawn at one nm scale: the larger keeps the full radius.
+    let k = 1, mid = 0, extent = built.extent;
+    if (compare) {
+      const b2 = buildVesicle(compare, { cut, crowd });
+      const ratio = b2.scale.typical / built.scale.typical;
+      k = 1 / Math.max(1, ratio);
+      const r1 = built.R * k, r2 = built.R * ratio * k, gap = 2.5 + (built.extent - built.R) * k + (b2.extent - b2.R) * ratio * k;
+      st.root.scale.setScalar(k);
+      b2.root.scale.setScalar(ratio * k);
+      b2.root.position.x = r1 + gap + r2;
+      if (b2.planes[0]) b2.planes[0].constant = b2.root.position.x;
+      mid = (b2.root.position.x + r2 - r1) / 2;
+      extent = (b2.root.position.x + r2 + r1) / 2 + 2;
+      st.other = b2.root;
+      st.scene.add(b2.root);
+    } else st.root.scale.setScalar(1);
+    st.nmPerUnit = built.scale.nmPerUnit / k;
+    const key = `${vesicle.id}|${compare?.id || ""}`;
+    if (st.framed !== key) {
+      st.framed = key;
+      st.mid = mid;
+      st.home = HOME.clone().multiplyScalar(Math.min(extent, 30) / 11);
+      st.home.x += mid;
+      st.camera.position.copy(st.home);
+      st.controls.target.set(mid, 0, 0);
+    }
     setTip(null);
-  }, [vesicle, cut, crowd]);
+  }, [vesicle, cut, crowd, compare]);
 
   useEffect(() => { state.current.spin = spin; }, [spin]);
 
@@ -163,7 +186,7 @@ export default function Viewer({ vesicle, highlight, onHighlight }) {
     const { camera, controls } = state.current;
     if (!camera) return;
     camera.position.copy(state.current.home || HOME);
-    controls.target.set(0, 0, 0);
+    controls.target.set(state.current.mid || 0, 0, 0);
   };
   const sc = scaleOf(vesicle);
   const big = sc.enlarge > 1;
@@ -172,6 +195,10 @@ export default function Viewer({ vesicle, highlight, onHighlight }) {
     : big
       ? `Vesicle at ${nm(Math.round(sc.typical))}; membrane and molecules enlarged ×${Math.round(sc.enlarge)} to stay visible. Copy numbers are illustrative.`
       : `Membrane (~5 nm) and molecules to scale for a ${nm(Math.round(sc.typical))} vesicle. Copy numbers are illustrative.`;
+  const s2 = compare && scaleOf(compare);
+  const fullNote = compare
+    ? `${vesicle.short} (${nm(Math.round(sc.typical))}) beside ${compare.short} (${nm(Math.round(s2.typical))}) at one scale.${Math.round(sc.enlarge) > 1 || Math.round(s2.enlarge) > 1 ? ` Molecules enlarged ×${Math.round(sc.enlarge)} and ×${Math.round(s2.enlarge)}.` : " Membranes and molecules to scale."}`
+    : note;
   const built = [...vesicle.surface.map((s) => ({ ...s, where: "surface" })), ...vesicle.lumen.map((s) => ({ ...s, where: "lumen" }))];
   const psOffset = vesicle.viz?.ps && !vesicle.surface.some((x) => x.glyph === "ps") ? 1 : 0;
   const labelIndex = (i) => (i < vesicle.surface.length ? i : i + psOffset);
@@ -196,11 +223,11 @@ export default function Viewer({ vesicle, highlight, onHighlight }) {
           </div>
         )}
         <div className="viewer-tag">
-          <strong>{vesicle.short}</strong>
+          <strong>{vesicle.short}{compare ? ` vs ${compare.short}` : ""}</strong>
           <span>{nm(vesicle.size.lo)} – {nm(vesicle.size.hi)} · {vesicle.size.status.toLowerCase()}</span>
         </div>
         <div className="viewer-scale" ref={barRef} title={big ? "Scale of the vesicle; molecules are enlarged" : "Scale of the vesicle and its molecules"}><i /><span /></div>
-        <div className="viewer-note">{note}</div>
+        <div className="viewer-note">{fullNote}</div>
       </div>
       <div className="viewer-controls">
         <button className={cut ? "on" : ""} onClick={() => setCut(!cut)} aria-pressed={cut}><Scissors size={14} /> Cutaway</button>

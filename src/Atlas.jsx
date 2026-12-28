@@ -101,6 +101,7 @@ export default function Atlas({ selected, onSelect, onUptake }) {
   const [life, setLife] = useState([]);
   const [flags, setFlags] = useState([]);
   const [glyph, setGlyph] = useState("");
+  const [cmp, setCmp] = useState("");
   const [highlight, setHighlight] = useState(null);
   const list = useMemo(() => filterVesicles(vesicles, { q, family, life, flags, glyph }), [q, family, life, flags, glyph]);
   const v = vesicles.find((x) => x.id === selected) || vesicles[0];
@@ -161,8 +162,14 @@ export default function Atlas({ selected, onSelect, onUptake }) {
         </div>
       </aside>
       <main className="atlas-main">
+        <label className="compare-pick">Compare at the same scale with
+          <select value={cmp} onChange={(e) => setCmp(e.target.value)}>
+            <option value="">nothing</option>
+            {families.map((f) => <optgroup key={f} label={f}>{vesicles.filter((x) => x.family === f && x.id !== v.id).map((x) => <option key={x.id} value={x.id}>{x.short} ({sizeText(x.size)})</option>)}</optgroup>)}
+          </select>
+        </label>
         <div className="viewer-row">
-          <Viewer vesicle={v} highlight={highlight} />
+          <Viewer vesicle={v} highlight={highlight} compare={cmp && cmp !== v.id ? vesicles.find((x) => x.id === cmp) : undefined} />
           <Legend v={v} highlight={highlight} setHighlight={setHighlight} />
         </div>
         <Detail v={v} onUptake={onUptake} />

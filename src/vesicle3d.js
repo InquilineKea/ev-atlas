@@ -501,5 +501,5 @@ export function buildVesicle(v, { cut, crowd = true } = {}) {
   // Keep at least one copy of every surface marker visible in cutaway mode.
   if (doCut) surf.forEach((s) => { if (!s.objects.some((o) => o.visible)) s.objects[0].visible = true; });
   const shapeReach = v.viz?.shape === "beads" ? R * 0.9 : v.viz?.shape === "tether" ? R * 1.6 : 0;
-  return { root, items, R, dimmable, scale: sc, extent: Math.max(R + reach, R + shapeReach, R * 1.05) };
+  return { root, items, R, dimmable, planes, scale: sc, extent: Math.max(R + reach, R + shapeReach, R * 1.05) };
 }
