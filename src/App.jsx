@@ -21,6 +21,7 @@ import EvidenceStudio from "./EvidenceStudio";
 import Classification from "./Classification";
 import { classificationFor } from "./data/classification";
 const Proteome = lazy(() => import("./Proteome"));
+const MarkerEvidence=lazy(()=>import("./MarkerEvidence"));
 
 export const tabs = [
   ["atlas", "Vesicle atlas", CircleDot],
@@ -29,6 +30,7 @@ export const tabs = [
   ["machinery", "Molecular traffic control", Waypoints],
   ["experiments", "Primary experimental data", BookOpen],
   ["proteome", "Quantitative EV proteome", Grid3x3],
+  ["markers", "Origin-marker experiments", BookOpen],
   ["lifecycle", "Life cycle lab", Workflow],
   ["endosome", "Endosome & ESCRT", Waypoints],
   ["relationships", "EV comparisons & evolution", Waypoints],
@@ -79,6 +81,7 @@ export default function App() {
     if (tab !== "endosome") url.searchParams.delete("stage");
     if (tab !== "machinery") { url.searchParams.delete("module"); url.searchParams.delete("path"); }
     if (tab !== "experiments") url.searchParams.delete("panel");
+    if (tab !== "markers") url.searchParams.delete("marker");
     if (tab !== "proteome") { url.searchParams.delete("protein"); url.searchParams.delete("gene"); }
     if (tab !== "endosome" && tab !== "lifecycle") url.searchParams.delete("route");
     if (tab !== "pathway" && tab !== "lifecycle") url.searchParams.delete("step");
@@ -123,6 +126,7 @@ export default function App() {
         {tab === "pathway" && <Pathway key={ev} selected={ev} onPick={(id)=>{const u=new URL(window.location.href);u.searchParams.delete("step");window.history.replaceState({}, "", u);go({tab:"pathway",ev:id})}}/> }
         {tab === "machinery" && <Machinery selected={ev}/> }
         {tab === "experiments" && <EvidenceStudio selected={ev}/> }
+        {tab === "markers" && <Suspense fallback={<div className="page">Loading original marker data…</div>}><MarkerEvidence/></Suspense>}
         {tab === "proteome" && <Suspense fallback={<div className="page">Loading the measured proteomic matrix…</div>}><Proteome selected={ev}/></Suspense> }
         {tab === "lifecycle" && <Lifecycle selected={ev} onPick={(id)=>set(s=>({...s,ev:id}))} onSelect={onSelect} onUptake={onUptake}/> }
         {tab === "endosome" && <Endosome selected={ev} onLifecycle={(id)=>go({tab:"lifecycle",ev:id})}/> }
