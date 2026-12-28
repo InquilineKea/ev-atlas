@@ -162,3 +162,9 @@ auerbach2016|Auerbach|2016|Uptake of dietary milk miRNAs by adult humans: a vali
 coppe2008|Coppé|2008|Senescence-associated secretory phenotypes reveal cell-nonautonomous functions of oncogenic RAS and the p53 tumor suppressor
 basisty2020|Basisty|2020|A proteomic atlas of senescence-associated secretomes for aging biomarker development
 lee2009tsg6|Lee|2009|Intravenous hMSCs improve myocardial infarction in mice because cells embolized in lung are activated to secrete the anti-inflammatory protein TSG-6
+ye2025gut|Ye|2025|doi:10.1002/advs.202417478
+turner2026cortex|Turner|2026|Molecular and Structural Characterization Reveals Divergent Extracellular Vesicle Profiles Between Wild Type and Alzheimer’s Disease Cerebrocortical Organoids
+zhang2021intestinal|Zhang|2021|doi:10.1038/s41385-021-00392-9
+ahmad2023kidney|Ahmad|2023|doi:10.1186/s12964-023-01374-z
+nguyen2022moc|Nguyen|2022|doi:10.1002/jev2.12280
+liu2025brain|Liu|2025|doi:10.1021/acsami.4c22692

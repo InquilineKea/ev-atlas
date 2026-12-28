@@ -24,7 +24,7 @@ function Ev({ v, onSelect }) {
   );
 }
 
-export default function Ages({ onSelect }) {
+export default function Ages({ onSelect, onSecretome }) {
   const rejuv = ["young-plasma-ev", "enampt-ev", "nsc-ev", "young-fibro-ev", "young-adsc-ev", "esc-ev", "ipsc-ev", "msc-ev", "cdc-exo", "placental", "afsc-ev", "rejuvenation-product", "cosmetic-exo"].map((id) => byId[id]);
   const milk = ["human-milk-ev", "bovine-milk-ev", "plant-eln"].map((id) => byId[id]);
   const claims = rejuv.flatMap((v) => v.claims.map((c) => ({ ...c, v })));
@@ -47,7 +47,8 @@ export default function Ages({ onSelect }) {
       </section>
       <section className="card">
         <h2>Secretomes: soluble factors vs EV-packaged cargo</h2>
-        <p className="muted">A cell's secretome includes free proteins and its EVs. The two arms carry different molecules.</p>
+        <p className="muted">A cell's secretome includes free proteins, metabolites, EVs, and other extracellular material. The arms can carry different molecules.</p>
+        <button className="linklike" onClick={onSecretome}>Explore organoid-specific secretomes, their compartments and recipient signaling →</button>
         <div className="secretomes">
           {secretomes.map((p) => {
             const l = lifeStages.find((x) => x.id === p.life);

@@ -3,6 +3,8 @@ import { CircleDot, Ruler, Waypoints, Baby, Skull, BookOpen, Download, Grid3x3, 
 import { vesicles, byId } from "./data/vesicles";
 import { uptake } from "./data/uptake";
 import { secretomes } from "./data/secretomes";
+import { organoidEdges, channelTypes, routeStages, causalChecks } from "./data/organoid-communication";
+import OrganoidCommunication from "./OrganoidCommunication";
 import sources from "./data/sources.json";
 import Atlas from "./Atlas";
 import Sizes from "./Sizes";
@@ -37,6 +39,8 @@ export const tabs = [
   ["matrix", "Compare cargo & markers", Grid3x3],
   ["sizes", "Size & biogenesis", Ruler],
   ["uptake", "Uptake & fusion", Waypoints],
+  ["organoids", "Inter-organoid EV communication", Waypoints],
+  ["secretome", "Organoid secretome & signaling", Grid3x3],
   ["ages", "Young, aged & milk", Baby],
   ["toxic", "Toxic cargo & immune uptake", Skull],
   ["sources", "Evidence & sources", BookOpen],
@@ -51,7 +55,7 @@ function initial() {
 }
 
 function download() {
-  const blob = new Blob([JSON.stringify({ version: 2, vesicles, classification: Object.fromEntries(vesicles.map(v=>[v.id,classificationFor(v)])), uptake, secretomes, sources: Object.fromEntries(Object.keys(citations()).map((id) => [id, sources[id]])) }, null, 2)], { type: "application/json" });
+  const blob = new Blob([JSON.stringify({ version: 3, organoidCommunication: { edges: organoidEdges, channels: channelTypes, stages: routeStages, causalChecks }, vesicles, classification: Object.fromEntries(vesicles.map(v=>[v.id,classificationFor(v)])), uptake, secretomes, sources: Object.fromEntries(Object.keys(citations()).map((id) => [id, sources[id]])) }, null, 2)], { type: "application/json" });
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
   a.download = "ev-atlas-data.json";
@@ -101,7 +105,7 @@ export default function App() {
             <span>Biogenesis · size · cargo · uptake · evidence</span>
           </div>
         </a>
-        <GlobalSearch onSelect={onSelect} onUptake={onUptake} />
+        <GlobalSearch onSelect={onSelect} onUptake={onUptake} onTab={(id)=>go({tab:id})} />
         <div className="header-meta">
           <span>{vesicles.length} atlas records</span>
           <span>{uptake.length} uptake routes</span>
@@ -134,7 +138,9 @@ export default function App() {
         {tab === "matrix" && <Matrix picked={cmp} setPicked={(c) => set((s) => ({ ...s, cmp: c }))} onSelect={onSelect} onUptake={onUptake} />}
         {tab === "sizes" && <Sizes onSelect={onSelect} />}
         {tab === "uptake" && <Uptake focus={focus} onSelect={onSelect} selected={ev} />}
-        {tab === "ages" && <Ages onSelect={onSelect} />}
+        {tab === "organoids" && <OrganoidCommunication key="organoids" onSelect={onSelect} onMode={(id)=>go({tab:id})}/>}
+        {tab === "secretome" && <OrganoidCommunication key="secretome" mode="secretome" onSelect={onSelect} onMode={(id)=>go({tab:id})}/>}
+        {tab === "ages" && <Ages onSelect={onSelect} onSecretome={()=>go({tab:"secretome"})} />}
         {tab === "toxic" && <Toxic onSelect={onSelect} onUptake={onUptake} />}
         {tab === "sources" && <Sources onSelect={onSelect} onUptake={onUptake} />}
       </div>

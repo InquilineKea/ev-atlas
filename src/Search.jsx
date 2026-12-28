@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 import { Search as Icon } from "lucide-react";
 import { vesicles } from "./data/vesicles";
 import { uptake } from "./data/uptake";
+import { organoidEdges, channelTypes, scopes } from "./data/organoid-communication";
 import { glyphs } from "./data/glyphs";
 import sources from "./data/sources.json";
 import { citations } from "./Sources";
@@ -17,6 +18,8 @@ function build() {
     for (const c of v.claims) out.push({ kind: "Claim", title: c.text, sub: `${v.short} · ${c.status}`, text: c.text, ev: v.id, w: 1 });
   }
   for (const u of uptake) out.push({ kind: "Uptake route", title: `${u.ligand} → ${u.receptor}`, sub: `${u.cell} · ${u.route}`, text: `${u.ligand} ${u.receptor} ${u.cell} ${u.route} ${u.outcome}`, uptake: u.id, w: 2 });
+  for (const e of organoidEdges) out.push({kind:"Organoid communication", title:e.title, sub:scopes[e.scope], text:Object.values(e).flat().join(" "), tab:"organoids", w:3});
+  for (const c of channelTypes) out.push({kind:"Secretome", title:c.label, sub:"Organoid secretome & signaling", text:`organoid secretome ${c.label} ${c.explanation}`, tab:"secretome", w:3});
   const cited = citations();
   for (const s of Object.values(sources)) if (cited[s.id]) out.push({ kind: "Source", title: `${s.first} ${s.year}. ${s.title}`, sub: s.journal || "", text: `${s.first} ${s.year} ${s.title} ${s.journal || ""}`, href: s.doi ? `https://doi.org/${s.doi}` : s.url, w: 0 });
   for (const e of out) e.low = e.text.toLowerCase();
@@ -39,7 +42,7 @@ export function searchAll(index, q, limit = 40) {
   }).slice(0, limit);
 }
 
-export default function GlobalSearch({ onSelect, onUptake }) {
+export default function GlobalSearch({ onSelect, onUptake, onTab }) {
   const [q, setQ] = useState("");
   const [open, setOpen] = useState(false);
   const [at, setAt] = useState(0);
@@ -67,6 +70,7 @@ export default function GlobalSearch({ onSelect, onUptake }) {
     if (!e) return;
     if (e.ev) onSelect(e.ev);
     else if (e.uptake) onUptake(e.uptake);
+    else if (e.tab) onTab?.(e.tab);
     else if (e.href) window.open(e.href, "_blank", "noopener");
     setOpen(false);
     setQ("");

@@ -3,6 +3,7 @@ import sources from "./data/sources.json";
 import { vesicles } from "./data/vesicles";
 import { uptake, journey } from "./data/uptake";
 import { secretomes } from "./data/secretomes";
+import { organoidEdges } from "./data/organoid-communication";
 import { sizeBands, methods, separation, isev } from "./data/sizeclasses";
 import { statuses } from "./data/glyphs";
 import { Status, Sources as SourceList } from "./common";
@@ -17,6 +18,7 @@ export function citations() {
   uptake.forEach((u) => u.src.forEach((s) => add(s, "Uptake")));
   journey.forEach((u) => u.src.forEach((s) => add(s, "Uptake")));
   secretomes.forEach((u) => u.src.forEach((s) => add(s, "Secretomes")));
+  organoidEdges.forEach((e) => e.src.forEach((s) => add(s, "Organoid communication")));
   [...sizeBands, ...methods, ...separation, ...isev.flatMap((g) => g.items)].forEach((u) => u.src.forEach((s) => add(s, "Size & ISEV")));
   return by;
 }
@@ -29,6 +31,7 @@ export function allClaims() {
     for (const c of v.claims) out.push({ ...c, where: v.short, ev: v.id });
   }
   for (const u of uptake) out.push({ text: `${u.ligand} → ${u.receptor} (${u.cell}): ${u.outcome}.`, status: u.status, src: u.src, where: "Uptake", uptake: u.id });
+  for (const e of organoidEdges) out.push({text: `${e.title}: ${e.effect} ${e.boundary}`, status:e.status, src:e.src, where:"Organoid communication"});
   for (const g of isev) for (const c of g.items) out.push({ ...c, where: "ISEV guidance" });
   for (const m of [...methods, ...separation]) out.push({ text: `${m.name}: ${m.note || m.what}`, status: m.status, src: m.src, where: "Sizing methods" });
   return out;
