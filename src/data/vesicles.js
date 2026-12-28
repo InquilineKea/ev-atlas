@@ -616,6 +616,7 @@ export const vesicles = [
     claims: [
       C("MSC exosomes reduce myocardial ischaemia/reperfusion injury.", "Animal", "lai2010"),
       C("Umbilical-cord MSC exosome Wnt4 promotes cutaneous wound healing.", "Animal", "zhang2015wnt4"),
+      C("ISEV, ISCT, ISBT and SOCRATES: MSC small EVs should be defined by quantifiable metrics of cell origin, vesicle presence and integrity.", "Established", "witwer2019msc"),
       C("Compassionate use in one patient with therapy-refractory GvHD.", "Human trial", "kordelas2014"),
       C("Phase 2 RCT (n=102) in COVID-19 ARDS: safe; primary 60-day mortality endpoint not significant (benefit only in post hoc subgroups).", "Human trial", "lightner2023"),
     ],
@@ -1039,6 +1040,7 @@ export const vesicles = [
     claims: [
       C("No exosome product is FDA-approved; FDA issued a public safety notification on exosome products after serious adverse events in Nebraska.", "Regulatory", "fda2019"),
       C("ISEV position: EV therapeutics need characterisation, potency assays and GMP before clinical use.", "Established", "lener2015"),
+      C("ISEV and ISCT (2020) did not endorse EVs or exosomes for any purpose in COVID-19 pending manufacturing, safety and efficacy data.", "Established", "borger2020"),
       C("IV-injected EVs are cleared from blood within minutes, largely by liver and spleen macrophages.", "Animal", "imai2015", "wiklander2015"),
       C("Anti-ageing benefits from young sEVs, ESC-EVs or eNAMPT-EVs are shown only in mice.", "Animal", "chen2024", "yu2023", "yoshida2019"),
       C("Systemic rejuvenation from commercial exosome injections in humans.", "Unproven"),

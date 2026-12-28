@@ -1375,5 +1375,149 @@
   "first": "O’Connell",
   "year": 2021,
   "journal": "Pediatric Surgery International"
+ },
+ "misev2014": {
+  "id": "misev2014",
+  "doi": "10.3402/jev.v3.26913",
+  "title": "Minimal experimental requirements for definition of extracellular vesicles and their functions: a position statement from the International Society for Extracellular Vesicles",
+  "first": "Lötvall",
+  "year": 2014,
+  "journal": "Journal of Extracellular Vesicles"
+ },
+ "witwer2013": {
+  "id": "witwer2013",
+  "doi": "10.3402/jev.v2i0.20360",
+  "title": "Standardization of sample collection, isolation and analysis methods in extracellular vesicle research",
+  "first": "Witwer",
+  "year": 2013,
+  "journal": "Journal of Extracellular Vesicles"
+ },
+ "witwer2017": {
+  "id": "witwer2017",
+  "doi": "10.1080/20013078.2017.1396823",
+  "title": "Updating the MISEV minimal requirements for extracellular vesicle studies: building bridges to reproducibility",
+  "first": "Witwer",
+  "year": 2017,
+  "journal": "Journal of Extracellular Vesicles"
+ },
+ "witwer2019nom": {
+  "id": "witwer2019nom",
+  "doi": "10.1080/20013078.2019.1648167",
+  "title": "Extracellular vesicles or exosomes? On primacy, precision, and popularity influencing a choice of nomenclature",
+  "first": "Witwer",
+  "year": 2019,
+  "journal": "Journal of Extracellular Vesicles"
+ },
+ "gould2013": {
+  "id": "gould2013",
+  "doi": "10.3402/jev.v2i0.20389",
+  "title": "As we wait: coping with an imperfect nomenclature for extracellular vesicles",
+  "first": "Gould",
+  "year": 2013,
+  "journal": "Journal of Extracellular Vesicles"
+ },
+ "welsh2020": {
+  "id": "welsh2020",
+  "doi": "10.1080/20013078.2020.1713526",
+  "title": "MIFlowCyt-EV: a framework for standardized reporting of extracellular vesicle flow cytometry experiments",
+  "first": "Welsh",
+  "year": 2020,
+  "journal": "Journal of Extracellular Vesicles"
+ },
+ "erdbrugger2021": {
+  "id": "erdbrugger2021",
+  "doi": "10.1002/jev2.12093",
+  "title": "Urinary extracellular vesicles: A position paper by the Urine Task Force of the International Society for Extracellular Vesicles",
+  "first": "Erdbrügger",
+  "year": 2021,
+  "journal": "Journal of Extracellular Vesicles"
+ },
+ "lucien2023": {
+  "id": "lucien2023",
+  "doi": "10.1002/jev2.12385",
+  "title": "MIBlood-EV: Minimal information to enhance the quality and reproducibility of blood extracellular vesicle research",
+  "first": "Lucien",
+  "year": 2023,
+  "journal": "Journal of Extracellular Vesicles"
+ },
+ "mateescu2017": {
+  "id": "mateescu2017",
+  "doi": "10.1080/20013078.2017.1286095",
+  "title": "Obstacles and opportunities in the functional analysis of extracellular vesicle RNA – an ISEV position paper",
+  "first": "Mateescu",
+  "year": 2017,
+  "journal": "Journal of Extracellular Vesicles"
+ },
+ "hill2013": {
+  "id": "hill2013",
+  "doi": "10.3402/jev.v2i0.22859",
+  "title": "ISEV position paper: extracellular vesicle RNA analysis and bioinformatics",
+  "first": "Hill",
+  "year": 2013,
+  "journal": "Journal of Extracellular Vesicles"
+ },
+ "gardiner2016": {
+  "id": "gardiner2016",
+  "doi": "10.3402/jev.v5.32945",
+  "title": "Techniques used for the isolation and characterization of extracellular vesicles: results of a worldwide survey",
+  "first": "Gardiner",
+  "year": 2016,
+  "journal": "Journal of Extracellular Vesicles"
+ },
+ "witwer2019msc": {
+  "id": "witwer2019msc",
+  "doi": "10.1080/20013078.2019.1609206",
+  "title": "Defining mesenchymal stromal cell (MSC)-derived small extracellular vesicles for therapeutic applications",
+  "first": "Witwer",
+  "year": 2019,
+  "journal": "Journal of Extracellular Vesicles"
+ },
+ "nieuwland2020": {
+  "id": "nieuwland2020",
+  "doi": "10.1002/jev2.12037",
+  "title": "Rigor and standardization of extracellular vesicle research: Paving the road towards robustness",
+  "first": "Nieuwland",
+  "year": 2020,
+  "journal": "Journal of Extracellular Vesicles"
+ },
+ "vanderpol2014": {
+  "id": "vanderpol2014",
+  "doi": "10.1111/jth.12602",
+  "title": "Particle size distribution of exosomes and microvesicles determined by transmission electron microscopy, flow cytometry, nanoparticle tracking analysis, and resistive pulse sensing",
+  "first": "van der Pol",
+  "year": 2014,
+  "journal": "Journal of Thrombosis and Haemostasis"
+ },
+ "borger2020": {
+  "id": "borger2020",
+  "doi": "10.1016/j.jcyt.2020.05.002",
+  "title": "International Society for Extracellular Vesicles and International Society for Cell and Gene Therapy statement on extracellular vesicles from mesenchymal stromal cells and other cells: considerations for potential therapeutic agents to suppress coronavirus disease-19",
+  "first": "Börger",
+  "year": 2020,
+  "journal": "Cytotherapy"
+ },
+ "russell2019": {
+  "id": "russell2019",
+  "doi": "10.1080/20013078.2019.1684862",
+  "title": "Biological membranes in EV biogenesis, stability, uptake, and cargo transfer: an ISEV position paper arising from the ISEV membranes and EVs workshop",
+  "first": "Russell",
+  "year": 2019,
+  "journal": "Journal of Extracellular Vesicles"
+ },
+ "clayton2019": {
+  "id": "clayton2019",
+  "doi": "10.1080/20013078.2019.1647027",
+  "title": "Considerations towards a roadmap for collection, handling and storage of blood extracellular vesicles",
+  "first": "Clayton",
+  "year": 2019,
+  "journal": "Journal of Extracellular Vesicles"
+ },
+ "webber2013": {
+  "id": "webber2013",
+  "doi": "10.3402/jev.v2i0.19861",
+  "title": "How pure are your vesicles?",
+  "first": "Webber",
+  "year": 2013,
+  "journal": "Journal of Extracellular Vesicles"
  }
 }

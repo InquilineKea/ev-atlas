@@ -60,7 +60,7 @@ export const uptake = [
 export const journey = [
   { id: "corona", title: "In the fluid", text: "EVs pick up a protein/lipoprotein corona in plasma that changes which receptors they meet.", src: ["toth2021"] },
   { id: "dock", title: "Docking", text: "Surface ligands (integrins, tetraspanins, PS, glycans, HSPG binders) engage recipient receptors. Some signal from the surface without entering.", src: ["mulcahy2014", "hoshino2015"] },
-  { id: "enter", title: "Entry", text: "Clathrin- and caveolin-mediated endocytosis, lipid rafts, macropinocytosis and phagocytosis. Direct plasma-membrane fusion is rarer and favoured at acidic pH.", src: ["mulcahy2014", "parolini2009", "feng2010"] },
+  { id: "enter", title: "Entry", text: "Clathrin- and caveolin-mediated endocytosis, lipid rafts, macropinocytosis and phagocytosis. Direct plasma-membrane fusion is rarer and favoured at acidic pH; an ISEV workshop found little consensus on whether and how EVs fuse with target cells.", src: ["mulcahy2014", "parolini2009", "feng2010", "russell2019"] },
   { id: "endosome", title: "Endosome", text: "EVs traffic to early then late endosomes; acidification is required for cargo release.", src: ["joshi2020", "bonsergent2021"] },
   { id: "release", title: "Cytosolic release", text: "A minority of EVs back-fuse with the endosomal membrane and release cargo into cytosol.", src: ["joshi2020", "bonsergent2021"] },
   { id: "lysosome", title: "Lysosome", text: "Most internalised EVs are degraded in lysosomes; MHC-bearing EVs can be re-presented by DCs.", src: ["joshi2020", "morelli2004"] },

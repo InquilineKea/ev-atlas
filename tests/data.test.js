@@ -5,6 +5,7 @@ import { vesicles, families, byId } from "../src/data/vesicles.js";
 import { glyphs, statuses, lifeStages } from "../src/data/glyphs.js";
 import { uptake, uptakeById, uptakeGroups, journey } from "../src/data/uptake.js";
 import { secretomes } from "../src/data/secretomes.js";
+import { sizeBands, bandOf, methods, separation, isev } from "../src/data/sizeclasses.js";
 
 const sources = JSON.parse(readFileSync(new URL("../src/data/sources.json", import.meta.url), "utf8"));
 const life = new Set(lifeStages.map((l) => l.id));
@@ -54,4 +55,14 @@ test("uptake routes, journey and secretomes cite known sources", () => {
 
 test("sources have a DOI or URL", () => {
   for (const s of Object.values(sources)) assert.ok((s.doi || s.url) && s.title && s.first && s.year, s.id);
+});
+
+test("size bands cover every vesicle and ISEV guidance is cited", () => {
+  for (const v of vesicles) assert.ok(bandOf(v), `${v.id} has no size band`);
+  for (const r of [...sizeBands, ...methods, ...separation, ...isev.flatMap((g) => g.items)]) {
+    assert.ok(r.src.length, `uncited: ${r.name || r.text}`);
+    for (const s of r.src) assert.ok(sources[s], `missing source ${s}`);
+    if (r.status) assert.ok(statuses[r.status], r.status);
+  }
+  for (const m of methods) assert.ok(m.lo > 0 && m.hi > m.lo, m.name);
 });

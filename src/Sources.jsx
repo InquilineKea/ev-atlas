@@ -3,6 +3,7 @@ import sources from "./data/sources.json";
 import { vesicles } from "./data/vesicles";
 import { uptake, journey } from "./data/uptake";
 import { secretomes } from "./data/secretomes";
+import { sizeBands, methods, separation, isev } from "./data/sizeclasses";
 import { statuses } from "./data/glyphs";
 import { Status } from "./common";
 
@@ -16,6 +17,7 @@ export function citations() {
   uptake.forEach((u) => u.src.forEach((s) => add(s, "Uptake")));
   journey.forEach((u) => u.src.forEach((s) => add(s, "Uptake")));
   secretomes.forEach((u) => u.src.forEach((s) => add(s, "Secretomes")));
+  [...sizeBands, ...methods, ...separation, ...isev.flatMap((g) => g.items)].forEach((u) => u.src.forEach((s) => add(s, "Size & ISEV")));
   return by;
 }
 

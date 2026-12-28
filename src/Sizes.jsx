@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { vesicles, families } from "./data/vesicles";
-import { familyColor, logPos, nm, sizeText, Status, Thumb } from "./common";
+import { familyColor, logPos, nm, sizeText, Status, Thumb, Sources } from "./common";
+import { sizeBands, bandOf, typical, methods, separation, isev } from "./data/sizeclasses";
 
 // Familiar objects for scale (rounded textbook values).
 const refs = [
@@ -90,6 +91,47 @@ function Lineup({ onSelect }) {
   );
 }
 
+// The whole atlas regrouped by typical diameter instead of by family.
+function BySize({ onSelect }) {
+  const [fam, setFam] = useState("");
+  return (
+    <section className="card">
+      <div className="card-head">
+        <h2>The atlas by size</h2>
+        <select value={fam} onChange={(e) => setFam(e.target.value)} aria-label="Family in size view">
+          <option value="">All families</option>
+          {families.map((f) => <option key={f}>{f}</option>)}
+        </select>
+      </div>
+      <p className="small muted">All {vesicles.length} particles, binned by typical diameter (geometric mean of the reported range) and sorted smallest first. Dot colour is the family. "Spans" marks ranges that cross the 200 nm small/large cut-off.</p>
+      {sizeBands.map((b) => {
+        const rows = vesicles.filter((v) => bandOf(v) === b && (!fam || v.family === fam)).sort((x, y) => typical(x) - typical(y));
+        return (
+          <div key={b.id} className="band">
+            <div className="band-head">
+              <b className="numeric">{b.name}</b>
+              <span>{b.term}</span>
+              <span className="numeric muted">{rows.length}</span>
+            </div>
+            <p className="small muted">{b.note} <Sources ids={b.src} /></p>
+            <div className="band-items">
+              {rows.map((v) => (
+                <button key={v.id} className="band-item" onClick={() => onSelect(v.id)} title={`${v.name}: ${sizeText(v.size)} (${v.size.status})`}>
+                  <i style={{ background: familyColor[v.family] }} />
+                  <span>{v.short}</span>
+                  <em className="numeric">{sizeText(v.size)}</em>
+                  {v.size.lo < 200 && v.size.hi > 200 && <small>spans</small>}
+                </button>
+              ))}
+              {!rows.length && <span className="small muted">None in this family.</span>}
+            </div>
+          </div>
+        );
+      })}
+    </section>
+  );
+}
+
 export default function Sizes({ onSelect }) {
   const [fam, setFam] = useState("");
   const rows = vesicles.filter((v) => !fam || v.family === fam).slice().sort((a, b) => a.size.lo - b.size.lo || a.size.hi - b.size.hi);
@@ -108,17 +150,17 @@ export default function Sizes({ onSelect }) {
         <section className="card">
           <h2>Size classes</h2>
           <table className="table">
-            <thead><tr><th>Class</th><th>Typical diameter</th><th>Members</th></tr></thead>
+            <thead><tr><th>Typical diameter</th><th>ISEV term</th><th className="numeric">In atlas</th></tr></thead>
             <tbody>
-              <tr><td>Non-vesicular nanoparticles</td><td className="numeric">~15–50 nm</td><td>Supermeres, exomeres, lipoproteins</td></tr>
-              <tr><td>Small EVs (sEV)</td><td className="numeric">&lt;200 nm</td><td>Exosomes (Exo-S, Exo-L), small ectosomes, ARMMs, most cell-type sEVs</td></tr>
-              <tr><td>Large EVs (lEV)</td><td className="numeric">200 nm – 1 µm</td><td>Microvesicles, platelet MPs, midbody remnants, migrasomes (lower end)</td></tr>
-              <tr><td>Very large EVs</td><td className="numeric">1–20 µm</td><td>Apoptotic bodies, large oncosomes, exophers, blebbisomes</td></tr>
+              {sizeBands.map((b) => (
+                <tr key={b.id}><td className="numeric">{b.name}</td><td>{b.term}</td><td className="numeric">{vesicles.filter((v) => bandOf(v) === b).length}</td></tr>
+              ))}
             </tbody>
           </table>
-          <p className="small muted">MISEV2023 defines sEV/lEV by a reported cut-off (commonly 200 nm) rather than fixed numbers. <Status s="Approximate" /></p>
+          <p className="small muted">MISEV asks that "small" and "large" be defined by a stated cut-off and method (commonly 200 nm), not treated as fixed classes. <Status s="Approximate" /> <Sources ids={["misev2018", "misev2023"]} /></p>
         </section>
       </div>
+      <BySize onSelect={onSelect} />
       <Lineup onSelect={onSelect} />
       <section className="card">
         <div className="card-head">
@@ -148,6 +190,46 @@ export default function Sizes({ onSelect }) {
         </div>
         <div className="family-key">{families.map((f) => <span key={f}><i style={{ background: familyColor[f] }} />{f}</span>)}</div>
       </section>
+      <section className="card">
+        <h2>What each sizing method can see</h2>
+        <p className="small muted">A reported EV size depends on the instrument. Bars show the rounded working range; the shaded column is the small-EV window (50–200 nm).</p>
+        <div className="methods">
+          {methods.map((m) => (
+            <div key={m.name} className="method">
+              <div className="method-name"><b>{m.name}</b><span className="small muted">{m.sees}</span></div>
+              <div className="ruler-track method-track">
+                <i className="sev-window" style={{ left: `${logPos(50)}%`, width: `${logPos(200) - logPos(50)}%` }} />
+                {[10, 100, 1000, 10000].map((t) => <i key={t} className="grid" style={{ left: `${logPos(t)}%` }} />)}
+                <span className="ruler-bar" style={{ left: `${logPos(m.lo)}%`, width: `${logPos(m.hi) - logPos(m.lo)}%`, background: "var(--accent)" }} />
+              </div>
+              <p className="small">{m.note} <Status s={m.status} /> <Sources ids={m.src} /></p>
+            </div>
+          ))}
+        </div>
+        <div className="method-axis">
+          {[10, 100, 1000, 10000].map((t) => <span key={t} style={{ left: `${logPos(t)}%` }}>{nm(t)}</span>)}
+        </div>
+      </section>
+      <div className="two-col">
+        <section className="card">
+          <h2>How size-based separation shapes the result</h2>
+          <table className="table">
+            <tbody>
+              {separation.map((m) => <tr key={m.name}><td><b>{m.name}</b></td><td>{m.what} <Status s={m.status} /> <Sources ids={m.src} /></td></tr>)}
+            </tbody>
+          </table>
+        </section>
+        <section className="card">
+          <h2>ISEV guidance</h2>
+          <p className="small muted">Position papers of the International Society for Extracellular Vesicles that this atlas follows for names, sizes and claims.</p>
+          {isev.map((g) => (
+            <div key={g.group} className="isev-group">
+              <h3>{g.group}</h3>
+              <ul>{g.items.map((c) => <li key={c.text}>{c.text} <Status s={c.status} /> <Sources ids={c.src} /></li>)}</ul>
+            </div>
+          ))}
+        </section>
+      </div>
     </div>
   );
 }
