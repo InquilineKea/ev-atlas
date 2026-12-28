@@ -144,7 +144,7 @@ export default function App() {
         {tab === "toxic" && <Toxic onSelect={onSelect} onUptake={onUptake} />}
         {tab === "sources" && <Sources onSelect={onSelect} onUptake={onUptake} />}
       </div>
-      <footer className="app-footer">Educational schematic built from published literature. Not medical advice; no EV product is FDA-approved for anti-ageing use.</footer>
+      <footer className="app-footer"><a href="library/">Vesicle catalog &amp; pathway guide (text)</a> · Educational schematic built from published literature. Not medical advice; no EV product is FDA-approved for anti-ageing use.</footer>
     </>
   );
 }
