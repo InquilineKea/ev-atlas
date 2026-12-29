@@ -61,3 +61,9 @@ test('record origin audits never upgrade a size, marker or cargo-defined unknown
  assert.equal(classificationFor(byId.arc).evidence,'unknown');
  assert.match(classificationFor(byId.arc).audit.refs[0].url,/2017\.12\.024/);
 });
+
+test('pathway grade agrees with origin audit when evidence is not source-tracked',()=>{
+ for(const id of ['rbc-ev','matrix-vesicle','oncogene-mv','lc3-ev'])assert.equal(routeForRecord(id).level,'Context-dependent analogy');
+ assert.equal(routeForRecord('arc').level,'Origin unresolved');
+ for(const id of ['exomere','supermere','lipoprotein'])assert.equal(routeForRecord(id).level,'Non-EV entity');
+});

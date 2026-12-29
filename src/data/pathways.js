@@ -135,6 +135,15 @@ const context={
  'drug-export':['exosome','MVB-related export described in selected drug-resistance studies; not general chemotherapy clearance.']
 };
 export const routeForRecord=id=>{
+ // Keep pathway presentation and classification grades consistent: assigning a
+ // teaching route is not enough to establish direct origin, and a non-EV
+ // nanoparticle cannot receive a membrane-budding grade.
+ if(['exomere','supermere','lipoprotein'].includes(id))return {id:'nonvesicular',level:'Non-EV entity',note:'No EV membrane origin is assigned; inspect particle identity and co-isolation controls.'};
+ if(id==='arc')return {id:'arc',level:'Origin unresolved',note:'The Arc capsid and transfer experiment concern cargo; its enclosing membrane route is unresolved.'};
+ if(id==='lc3-ev')return {id:'lc3',level:'Context-dependent analogy',note:'LC3-associated cargo sorting is not proof of a unique membrane exit route.'};
+ if(id==='rbc-ev')return {id:'rbc',level:'Context-dependent analogy',note:'Surface shedding is a plausible route in mature erythrocytes; the indexed review is not a checked primary origin experiment.'};
+ if(id==='matrix-vesicle')return {id:'matrix',level:'Context-dependent analogy',note:'Mineralizing matrix vesicles are discussed in the indexed review; the primary origin experiment is not audited.'};
+ if(id==='oncogene-mv')return {id:'ectosome',level:'Context-dependent analogy',note:'EGFRvIII cargo transfer is supported, but direct membrane origin tracking has not been audited for this record.'};
  if(direct[id])return {id:direct[id],level:['mitovesicle','mito-ev'].includes(id)?'Partial mechanism':'Origin-linked example',note:['mitovesicle','mito-ev'].includes(id)?'Mitochondrial association is characterized; the complete cellular exit route is unresolved.':'Mechanism is anchored to the named class or specific model, not asserted for every biological sample.'};
  if(context[id])return {id:context[id][0],level:context[id][0]==='mixed'?'Origin unresolved':'Context-dependent analogy',note:context[id][1]};
  return {id:'mixed',level:'Origin unresolved',note:'The record is source-, cargo-, preparation- or product-defined. No single biogenesis is assigned.'};
