@@ -29,3 +29,35 @@ test('endosomal molecular table references actual modules and distinct fusion fr
  assert.equal(machineryTable.length,10);for(const row of machineryTable)assert.ok(byModule[row[3]]);
  assert.ok(byModule.snare.genes.includes('VAMP7'));assert.ok(byModule.rab27.genes.includes('RAB27A'));assert.equal(byModule.cd63.edges.length,2);
 });
+
+test('record origin audits never upgrade a size, marker or cargo-defined unknown; all records have auditable fields',async()=>{
+ const {readFileSync}=await import('node:fs');
+ const sources=JSON.parse(readFileSync(new URL('../src/data/sources.json',import.meta.url),'utf8'));
+ const unresolved=filterRecords(vesicles,{origin:'unresolved'});
+ assert.equal(unresolved.length,30);
+ for(const v of vesicles){
+   const c=classificationFor(v),a=c.audit;
+   assert.ok(a.model&&a.preparation&&a.observation&&a.scope&&a.verification);
+   assert.equal(a.grade,c.evidence);
+   assert.ok(a.refs.length>0,v.id+' needs a citation or an explicit no-source record');
+   for(const r of a.refs) assert.ok(typeof r==='string' ? sources[r]?.doi||sources[r]?.url : /^https:\/\/doi.org\//.test(r.url),v.id+' origin trail source invalid');
+   if(c.evidence==='direct') assert.match(a.verification,/Primary observation checked/);
+   if(c.evidence==='unknown') {
+     assert.equal(c.origin,'unresolved'); assert.deepEqual(c.linked,[]);
+     const changed={...v,size:byId.exosome.size,machinery:byId.exosome.machinery,surface:byId.exosome.surface,lumen:byId.exosome.lumen};
+     assert.equal(classificationFor(changed).evidence,'unknown');
+   }
+ }
+ for(const id of ['exo-s','exo-l']){
+  const a=classificationFor(byId[id]).audit;
+  assert.match(a.preparation,/AF4/);assert.match(a.scope,/origin|endosomal/);
+  assert.equal(a.grade,'unknown');assert.ok(a.refs.includes('zhang2018'));
+ }
+ assert.match(classificationFor(byId['small-ecto']).audit.observation,/CD9/);
+ assert.match(classificationFor(byId['armm']).audit.observation,/PSAP/);
+ assert.equal(classificationFor(byId['rbc-ev']).evidence,'context');
+ assert.equal(classificationFor(byId['matrix-vesicle']).evidence,'context');
+ assert.equal(classificationFor(byId['oncogene-mv']).evidence,'context');
+ assert.equal(classificationFor(byId.arc).evidence,'unknown');
+ assert.match(classificationFor(byId.arc).audit.refs[0].url,/2017\.12\.024/);
+});

@@ -2,6 +2,7 @@
 // not a particle-level annotation or a classifier trained on marker abundance.
 import {routeForRecord} from './pathways.js';
 import {modules} from './machinery.js';
+import {originTrailFor} from './origin-trails.js';
 export const originNames={endosomal:'Endosomal',surface:'Plasma membrane',autophagy:'Autophagy-associated',ciliary:'Ciliary membrane',fragment:'Bulk extrusion / fragmentation',migration:'Retraction fiber',organelle:'Organelle-associated',bacterial:'Bacterial membrane',unresolved:'Unresolved / mixed',nonvesicular:'Not applicable (non-vesicular)'};
 export const evidenceNames={direct:'Origin-linked experimental model',context:'Context-dependent / candidate origin',partial:'Partial mechanism',unknown:'Subcellular origin unresolved',nonvesicular:'Non-EV entity'};
 const routeOrigin={exosome:'endosomal',rab11:'endosomal',lc3:'autophagy',ectosome:'surface',armm:'surface',platelet:'surface',rbc:'surface',matrix:'surface',ciliary:'ciliary',midbody:'fragment',apoptotic:'fragment',oncosome:'fragment',blebbisome:'fragment',exopher:'fragment',muscle:'fragment',cardiac:'autophagy',migrasome:'migration',mito:'organelle',omv:'bacterial',senescent:'endosomal',tau:'endosomal',bcell:'endosomal'};
@@ -12,13 +13,15 @@ export const classificationFor=v=>{
  const unresolved=p.id==='mixed'||p.id==='arc'||fraction.has(v.id);
  const special=v.id==='lc3-ev';
  const origin=non?'nonvesicular':unresolved?'unresolved':routeOrigin[p.id]||'unresolved';
- const evidence=non?'nonvesicular':unresolved?'unknown':p.level==='Partial mechanism'?'partial':p.level==='Context-dependent analogy'||special?'context':'direct';
+ const basis=non?'nonvesicular':unresolved?'unknown':p.level==='Partial mechanism'?'partial':p.level==='Context-dependent analogy'||special?'context':'direct';
+ const audit=originTrailFor(v,basis);
+ const evidence=audit.grade;
  // Module associations are keyed to teaching routes, not measured in each record.
  const linked=unresolved||non?[]:modules.filter(m=>m.edges.some(e=>e.route===p.id)).map(m=>m.id);
  const density=v.membrane.match(/~?[\d.]+(?:–|-)[\d.]+\s*g\/mL/)?.[0]||null;
  const entity=non?'nonvesicular':v.flags.includes('product')?'preparation':'ev';
  const note=fraction.has(v.id)?'Historical Exo-S/Exo-L AF4 fractions: size separation and proteomic enrichment do not establish origin.':p.id==='arc'?'Arc capsid is cargo; the origin of its membrane is not established by cargo identity.':non?'No delimiting lipid bilayer; not an EV.':special?'LC3-dependent cargo loading is a pathway association; not every LC3-positive sample has a proven single release route.':p.note;
- return {origin,evidence,entity,linked,density,note,route:p.id};
+ return {origin,evidence,entity,linked,density,note,route:p.id,audit};
 };
 export const sizeRelation=(lo,hi,cutoff)=>hi<cutoff?'below':lo>=cutoff?'above':'crosses';
 export const examples=[

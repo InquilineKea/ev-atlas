@@ -48,6 +48,16 @@ export const tabs = [
   ["sources", "Evidence & sources", BookOpen],
 ];
 
+function FollowEvidence({ev,tab}) {
+  const items=[
+    ['01','Origin','What membrane did it leave?', '?tab=classification&ev='+ev+'#origin-audit','classification'],
+    ['02','Isolation / identity','Is it really an EV?', './library/quality-audit.html','quality'],
+    ['03','Cargo','Enclosure vs association', '?tab=atlas&ev='+ev,'atlas'],
+    ['04','Recipient','Contact, uptake, delivery', '?tab=uptake&ev='+ev,'uptake'],
+    ['05','Phenotype','Association vs mechanism', './library/aging-ev-evidence.html','ages'],
+  ];
+  return <section className="ev-evidence-route" aria-label="Follow the evidence"><header><b>Follow the evidence</b><span>Five independent questions · a gap at any stage is not a pass.</span></header><div>{items.map(([n,title,desc,url,route])=><a key={n} className={tab===route?'current':''} href={url}><small>{n}</small><strong>{title}</strong><span>{desc}</span></a>)}</div><p>Check origin and identity separately; cargo presence is not delivery, and delivery is not proof of phenotype. <a href="./library/quality-audit.html">Read the quality gates →</a></p></section>;
+}
 function initial() {
   const p = new URLSearchParams(typeof window === "undefined" ? "" : window.location.search);
   const tab = tabs.some(([id]) => id === p.get("tab")) ? p.get("tab") : "atlas";
@@ -67,9 +77,10 @@ function download() {
 
 export default function App() {
   const [{ tab, ev, uptake: focus, cmp }, set] = useState(initial);
+  const [allSections,setAllSections]=useState(false);
   const go = (patch) => {
     set((s) => ({ ...s, ...patch }));
-    if (typeof window !== "undefined") window.scrollTo?.(0, 0);
+    if (typeof window !== "undefined") { const url=new URL(window.location.href); if(url.hash){url.hash="";window.history.replaceState({},"",url)} window.scrollTo?.(0, 0); }
   };
   const onSelect = (id) => go({ tab: "atlas", ev: id });
   const onUptake = (id) => set((s) => ({ ...s, tab: "uptake", uptake: id }));
@@ -86,6 +97,7 @@ export default function App() {
     else url.searchParams.delete("uptake");
     if(tab !== "organoids" && tab !== "secretome") url.searchParams.delete("study");
     if (tab !== "endosome") url.searchParams.delete("stage");
+    if(tab!=="classification") for(const k of [...url.searchParams.keys()]) if(k.startsWith("cl-")) url.searchParams.delete(k);
     if (tab !== "machinery") { url.searchParams.delete("module"); url.searchParams.delete("path"); }
     if (tab !== "experiments") url.searchParams.delete("panel");
     if (tab !== "markers") url.searchParams.delete("marker");
@@ -119,7 +131,9 @@ export default function App() {
           <span>Export data</span>
         </button>
       </header>
-      <nav className="main-nav" aria-label="Explorer sections">
+      <FollowEvidence ev={ev} tab={tab}/>
+      <div className="ev-nav-select"><label>All atlas sections <select aria-label="Explore atlas section" value={tab} onChange={e=>go({tab:e.target.value})}>{tabs.map(([id,label])=><option key={id} value={id}>{label}</option>)}</select></label><button type="button" aria-expanded={allSections} onClick={()=>setAllSections(v=>!v)}>{allSections?'Hide':'Show'} section buttons</button></div>
+      <nav className={'main-nav'+(allSections?' nav-expanded':'')} aria-label="Explorer sections">
         {tabs.map(([id, label, Icon]) => (
           <button key={id} className={tab === id ? "active" : ""} onClick={() => go({ tab: id })} aria-current={tab === id ? "page" : undefined}>
             <Icon size={15} />
