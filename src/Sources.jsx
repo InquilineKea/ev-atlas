@@ -20,6 +20,7 @@ export function citations() {
   secretomes.forEach((u) => u.src.forEach((s) => add(s, "Secretomes")));
   organoidEdges.forEach((e) => e.src.forEach((s) => add(s, "Organoid communication")));
   [...sizeBands, ...methods, ...separation, ...isev.flatMap((g) => g.items)].forEach((u) => u.src.forEach((s) => add(s, "Size & ISEV")));
+  ["yang2026","wallis2021","evtrack2017","welsh2020","lucien2023","flow2025","norman2021","puzar2018"].forEach(id => add(id, "Aging & replication audit"));
   return by;
 }
 

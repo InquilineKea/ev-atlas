@@ -1623,5 +1623,53 @@
   "first": "Chen",
   "year": 2026,
   "journal": "Advanced Healthcare Materials"
+ },
+ "yang2026": {
+  "id": "yang2026",
+  "doi": "10.20517/evcna.2026.164",
+  "title": "Regulatory mechanisms and targeted therapeutic strategies of extracellular vesicles in aging-related diseases",
+  "first": "Yang",
+  "year": 2026,
+  "journal": "Extracellular Vesicles and Circulating Nucleic Acids"
+ },
+ "wallis2021": {
+  "id": "wallis2021",
+  "doi": "10.1002/jev2.12041",
+  "title": "Isolation methodology is essential to the evaluation of the extracellular vesicle component of the senescence-associated secretory phenotype",
+  "first": "Wallis",
+  "year": 2021,
+  "journal": "Journal of Extracellular Vesicles"
+ },
+ "evtrack2017": {
+  "id": "evtrack2017",
+  "doi": "10.1038/nmeth.4185",
+  "title": "EV-TRACK: transparent reporting and centralizing knowledge in extracellular vesicle research",
+  "first": "Van Deun",
+  "year": 2017,
+  "journal": "Nature Methods"
+ },
+ "flow2025": {
+  "id": "flow2025",
+  "doi": "10.1002/jev2.70189",
+  "title": "Calibration of Flow Cytometers Enables Reproducible Measurements of Extracellular Vesicle Concentrations and Reference Range Establishment",
+  "first": "Bettin",
+  "year": 2025,
+  "journal": "Journal of Extracellular Vesicles"
+ },
+ "norman2021": {
+  "id": "norman2021",
+  "doi": "10.1038/s41592-021-01174-8",
+  "title": "L1CAM is not associated with extracellular vesicles in human cerebrospinal fluid or plasma",
+  "first": "Norman",
+  "year": 2021,
+  "journal": "Nature Methods"
+ },
+ "puzar2018": {
+  "id": "puzar2018",
+  "doi": "10.1016/j.bbamem.2018.03.013",
+  "title": "PKH26 labeling of extracellular vesicles: characterization and cellular internalization of contaminating PKH26 nanoparticles",
+  "first": "Pužar Dominkuš",
+  "year": 2018,
+  "journal": "Biochimica et Biophysica Acta"
  }
 }

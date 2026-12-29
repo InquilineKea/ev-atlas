@@ -44,6 +44,7 @@ export const tabs = [
   ["secretome", "Organoid secretome & signaling", Grid3x3],
   ["ages", "Young, aged & milk", Baby],
   ["toxic", "Toxic cargo & immune uptake", Skull],
+  ["quality", "Aging & replication audit", BookOpen],
   ["sources", "Evidence & sources", BookOpen],
 ];
 
@@ -132,6 +133,7 @@ export default function App() {
         {tab === "pathway" && <Pathway key={ev} selected={ev} onPick={(id)=>{const u=new URL(window.location.href);u.searchParams.delete("step");window.history.replaceState({}, "", u);go({tab:"pathway",ev:id})}}/> }
         {tab === "machinery" && <Machinery selected={ev}/> }
         {tab === "experiments" && <EvidenceStudio selected={ev}/> }
+        {tab === "quality" && <div className="page"><header className="page-head"><h1>Aging evidence & replication audit</h1><p>Two linked workbenches: primary mechanisms in aging-related disease, and the methodological caveats that determine what each EV experiment can establish.</p></header><section className="card"><h2>New: aging evidence & reproducibility</h2><p>Read the November 2026 Yang et al. review alongside primary evidence and an independent, claim-specific methodology audit.</p><p><a href="./library/aging-ev-evidence.html">Aging &amp; disease evidence explorer →</a> · <a href="./library/quality-audit.html">ISEV quality and replication audit →</a></p></section><section className="card"><h2>Flagship methodological evidence</h2><p>ISEV MISEV2023 guidance, EV-TRACK reporting, Wallis senescent-secretome separation, L1CAM marker controversy, and 25-instrument flow cytometry calibration. The audit is claim-specific and not a universal quality score.</p><a href="./library/quality-audit.html">Explore 19 source-linked methodological papers and interactive audit →</a></section></div> }
         {tab === "markers" && <Suspense fallback={<div className="page">Loading original marker data…</div>}><MarkerEvidence/></Suspense>}
         {tab === "proteome" && <Suspense fallback={<div className="page">Loading the measured proteomic matrix…</div>}><Proteome selected={ev}/></Suspense> }
         {tab === "lifecycle" && <Lifecycle selected={ev} onPick={(id)=>set(s=>({...s,ev:id}))} onSelect={onSelect} onUptake={onUptake}/> }

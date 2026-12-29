@@ -34,6 +34,7 @@ export default function Ages({ onSelect, onSecretome }) {
         <h1>Young, aged & milk EVs</h1>
         <p>Which vesicles come from embryos and young cells, which accumulate in aged and senescent tissue, what milk delivers, and how far the "rejuvenating exosome" claims actually go.</p>
       </header>
+      <section className="card"><h2>New: aging evidence & reproducibility</h2><p>Read the November 2026 Yang et al. review alongside primary evidence and an independent, claim-specific methodology audit.</p><p><a href="./library/aging-ev-evidence.html">Aging &amp; disease evidence explorer →</a> · <a href="./library/quality-audit.html">ISEV quality and replication audit →</a></p></section>
       <section className="card">
         <h2>Life-stage axis</h2>
         <div className="life-axis">

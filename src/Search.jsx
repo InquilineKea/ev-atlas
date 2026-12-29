@@ -20,6 +20,8 @@ function build() {
   for (const u of uptake) out.push({ kind: "Uptake route", title: `${u.ligand} → ${u.receptor}`, sub: `${u.cell} · ${u.route}`, text: `${u.ligand} ${u.receptor} ${u.cell} ${u.route} ${u.outcome}`, uptake: u.id, w: 2 });
   for (const e of organoidEdges) out.push({kind:"Organoid communication", title:e.title, sub:scopes[e.scope], text:Object.values(e).flat().join(" "), tab:"organoids", study:e.id, w:3});
   for (const c of channelTypes) out.push({kind:"Secretome", title:c.label, sub:"Organoid secretome & signaling", text:`organoid secretome ${c.label} ${c.explanation}`, tab:"secretome", w:3});
+  out.push({kind:"Evidence workbench", title:"Aging-related disease EV evidence", sub:"Yang et al. 2026 review & primary studies", text:"aging senescence Yang EV disease SASP biomarkers review", tab:"quality", w:4});
+  out.push({kind:"Quality audit", title:"EV quality and reproducibility audit", sub:"ISEV, EV-TRACK, calibration, contamination", text:"ISEV MISEV reproducibility quality audit EV-TRACK calibration l1cam dye artifacts wallis replication", tab:"quality", w:4});
   const cited = citations();
   for (const s of Object.values(sources)) if (cited[s.id]) out.push({ kind: "Source", title: `${s.first} ${s.year}. ${s.title}`, sub: s.journal || "", text: `${s.first} ${s.year} ${s.title} ${s.journal || ""}`, href: s.doi ? `https://doi.org/${s.doi}` : s.url, w: 0 });
   for (const e of out) e.low = e.text.toLowerCase();
