@@ -83,3 +83,7 @@ The companion secretome separates released EVs, soluble molecules, matrix-associ
 ### Organoid communication evidence matrix
 
 Ten literature contexts are compared along six independent evidence claims (no pooled confidence score). TSPAN6-null intestinal co-culture, retinal precursor exposure, mature-to-early spinal organoid EV fraction transfer and glioblastoma–cortex integrated versus noncontact controls expand the original six. Includes measured ELISA means/SEM and nondetection bound, reported NTA modal diameters and condition-specific GFP transfer negatives. Study deep links use `?tab=organoids&study=tspan6-intestine`. The static guide is rebuilt with `node scripts/build_organoid_guide.mjs`; individual EV route links are conceptual, not assignments.
+
+### Mechanism and causal experiment lab
+
+[Open the mechanistic experiment workbench](https://inquilinekea.github.io/ev-atlas/library/mechanism-lab.html). Twelve primary-study examples separate membrane origin, cargo topology, recipient accessibility and EV-specific causal effects. An explicitly prospective claim-specific planner distinguishes unassessed, planned, consistent, conflicting and inconclusive checks. A hypothetical two-route mixing model demonstrates that three different perturbation mechanisms can yield the same 30% bulk decrease. It is not fitted to a study or estimated EV fractions. No paper quality score or automatic mechanistic conclusion is generated.

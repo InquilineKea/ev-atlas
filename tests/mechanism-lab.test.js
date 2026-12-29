@@ -1,0 +1,15 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');
+const html=read('public/library/mechanism-lab.html');
+function element(value=''){return {value,style:{},hidden:false,textContent:'',innerHTML:'',dataset:{},handlers:{},addEventListener(k,fn){this.handlers[k]=fn}}}
+function setup(){const defaults={claim:'origin-mve',lane:'all',endo:'60',inhibit:'50',cross:'0',viability:'100'},els=new Map();const get=id=>{if(!els.has(id))els.set(id,element(defaults[id]||''));return els.get(id)};
+const cards=['origin','origin','cargo','delivery','controls'].map(lane=>({...element(),dataset:{lane}}));
+const script=[...html.matchAll(/<script>([\s\S]+?)<\/script>/g)].map(m=>m[1]).join(';');
+const tools=new Function('document',script+';return {CLAIMS,summarizeGate,mixModel,preset}')({getElementById:get,querySelectorAll:()=>cards});
+return {get,cards,...tools};}
+test('12 primary records distinguish origins, cargo, delivery and specificity',()=>{assert.equal((html.match(/class="card mech-study"/g)||[]).length,12);for(const url of ['10.1038/s41467-021-24384-2','10.1038/ncb2000','10.1038/s41467-023-42661-0','PMC3306724','10.1016/j.cell.2019.02.029','10.1021/acsnano.9b10033','10.1038/s41467-021-22126-y'])assert.ok(html.includes(url));assert.match(html,/hypothetical model/);assert.match(html,/not a systematic review/);});
+test('all three bulk-loss presets produce 70% output through distinct residual routes',()=>{const t=setup();for(const id of ['presetA','presetB','presetC']){t.get(id).handlers.click();assert.equal(t.get('total').textContent,'70.0');assert.equal(t.get('drop').textContent,'30.0%');}const a=t.mixModel(.6,.5,0,1),b=t.mixModel(.2,.3,.3,1),c=t.mixModel(.8,0,0,.7);assert.notEqual(a.mve,b.mve);assert.notEqual(b.mve,c.mve);assert.equal(t.mixModel(0,1,1,0).total,0);});
+test('gate planning and contradictory observations remain distinct',()=>{const t=setup();assert.equal(t.CLAIMS.length,5);assert.match(t.get('ledger').textContent,/0 observed · 5 unresolved/);assert.match(t.summarizeGate(['planned','unknown']).text,/Planned checks do not count/);assert.equal(t.summarizeGate(['conflicting','consistent']).conflicts,1);assert.match(t.summarizeGate(['conflicting','consistent']).text,/conflicts/);assert.match(t.summarizeGate(['consistent','consistent']).text,/self-recorded/);t.get('claim').value='delivery';t.get('claim').handlers.change();assert.match(t.get('checklist').innerHTML,/cytosol-specific/);t.get('resetPlan').handlers.click();assert.match(t.get('ledger').textContent,/5 unresolved/);});
+test('filter and linked entry points',()=>{const t=setup();t.get('lane').value='cargo';t.get('lane').handlers.change();assert.equal(t.cards.filter(x=>!x.hidden).length,1);for(const p of ['src/App.jsx','src/Classification.jsx','src/EvidenceStudio.jsx','public/library/index.html','public/library/quality-audit.html','public/sitemap.xml'])assert.ok(read(p).includes('mechanism-lab.html'),p);});
