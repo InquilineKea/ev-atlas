@@ -80,6 +80,7 @@ function Detail({ v, onUptake, onSelect, onCompare, prev, next }) {
         </div>
       </div>
       <p className="summary">{v.summary}</p>
+      {v.id === "plant-eln" && <section className="fact wide" aria-label="Plant-derived extracellular vesicle discussion"><h3>PDEVs: discussion &amp; further reading</h3><p><a href="https://www.rapamycin.news/t/plant-derived-extracellular-vesicles-pdevs/27135" target="_blank" rel="noreferrer">Alex K. Chen’s Rapamycin News discussion (October 2026)</a> — research questions and leads, not peer-reviewed evidence. <a href="https://doi.org/10.20517/evcna.2026.139" target="_blank" rel="noreferrer">Cheng et al., 2026 review</a> covers gut–liver communication and evidence gaps.</p><p>Plant-derived particle preparations may include nonvesicular impurities. Oral uptake of intact vesicles and cross-kingdom action in humans remain unestablished.</p></section>}
       <dl className="glance">
         <div><dt>Typical diameter</dt><dd className="numeric">{nm(Math.round(typical(v)))}</dd></div>
         <div><dt>Size band</dt><dd>{band.name}</dd></div>
