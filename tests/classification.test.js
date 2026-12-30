@@ -34,7 +34,7 @@ test('record origin audits never upgrade a size, marker or cargo-defined unknown
  const {readFileSync}=await import('node:fs');
  const sources=JSON.parse(readFileSync(new URL('../src/data/sources.json',import.meta.url),'utf8'));
  const unresolved=filterRecords(vesicles,{origin:'unresolved'});
- assert.equal(unresolved.length,30);
+ assert.equal(unresolved.length,31); // adds native plant EVs with heterogeneous, unresolved subcellular origins
  for(const v of vesicles){
    const c=classificationFor(v),a=c.audit;
    assert.ok(a.model&&a.preparation&&a.observation&&a.scope&&a.verification);
@@ -66,4 +66,16 @@ test('pathway grade agrees with origin audit when evidence is not source-tracked
  for(const id of ['rbc-ev','matrix-vesicle','oncogene-mv','lc3-ev'])assert.equal(routeForRecord(id).level,'Context-dependent analogy');
  assert.equal(routeForRecord('arc').level,'Origin unresolved');
  for(const id of ['exomere','supermere','lipoprotein'])assert.equal(routeForRecord(id).level,'Non-EV entity');
+});
+
+test('native plant EVs and food-derived preparations are separate and neither is assigned a universal endosomal origin',()=>{
+ const native = byId['plant-apoplast'], food=byId['plant-eln'];
+ assert.equal(native.family,food.family);
+ assert.ok(native.aliases.includes('PDEVs') && food.aliases.includes('PDEVs'));
+ const a=classificationFor(native), b=classificationFor(food);
+ assert.equal(a.origin,'unresolved'); assert.equal(a.evidence,'context'); assert.equal(a.entity,'ev');
+ assert.equal(b.origin,'unresolved'); assert.equal(b.evidence,'unknown'); assert.equal(b.entity,'preparation');
+ assert.equal(routeForRecord(native.id).id,'plant-native'); assert.equal(routeForRecord(food.id).id,'plant-food');
+ assert.ok(native.claims.some(c=>c.status==='Contested'&&c.src.includes('koch2025')&&c.src.includes('cai2018plant')));
+ assert.ok(b.audit.refs.includes('thieron2024'));
 });
