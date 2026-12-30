@@ -1023,7 +1023,7 @@ export const vesicles = [
     lumen: [S("Plant miRNAs", "mirna", 4), S("Plant metabolites", "xeno", 3)],
     lipids: ["Phosphatidic acid", "Digalactosyldiacylglycerol"], secretedBy: ["Edible plants"],
     uptake: ["plant-gut"], life: ["adult"], flags: ["diet"],
-    summary: "Food-derived nanoparticles that intestinal macrophages and stem cells take up in mice.",
+    summary: "Food-derived nanoparticles that intestinal macrophages and stem cells take up in mice. Discussed under plant-derived extracellular vesicles (PDEVs), but juice-derived nanoparticle preparations do not necessarily establish extracellular biogenesis.",
     claims: [C("Edible plant ELNs are taken up by mouse intestinal macrophages and stem cells and induce anti-inflammatory and Wnt-related genes.", "Animal", "mu2014")],
     viz: { membrane: "bilayer" },
   },
