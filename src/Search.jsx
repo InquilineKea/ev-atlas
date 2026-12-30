@@ -12,7 +12,7 @@ import { sizeText } from "./common";
 function build() {
   const out = [];
   for (const v of vesicles) {
-    out.push({ kind: "Vesicle", title: v.name, sub: `${sizeText(v.size)} · ${v.family}`, text: `${v.name} ${v.short} ${v.family} ${v.summary} ${v.origin} ${v.secretedBy.join(" ")}`, ev: v.id, w: 3 });
+    out.push({ kind: "Vesicle", title: v.name, sub: `${sizeText(v.size)} · ${v.family}`, text: `${v.name} ${v.short} ${v.family} ${v.summary} ${v.origin} ${v.secretedBy.join(" ")} ${(v.aliases || []).join(" ")}`, ev: v.id, w: 3 });
     for (const s of [...v.surface, ...v.lumen]) out.push({ kind: glyphs[s.glyph].place === "surface" ? "Marker" : "Cargo", title: s.label, sub: `${v.short} · ${glyphs[s.glyph].label}`, text: `${s.label} ${glyphs[s.glyph].label}`, ev: v.id, w: 2 });
     for (const m of v.machinery) out.push({ kind: "Machinery", title: m, sub: v.short, text: m, ev: v.id, w: 1 });
     for (const c of v.claims) out.push({ kind: "Claim", title: c.text, sub: `${v.short} · ${c.status}`, text: c.text, ev: v.id, w: 1 });

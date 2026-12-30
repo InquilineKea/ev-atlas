@@ -3,6 +3,8 @@
 // body: organelle-scale object drawn at vesicle scale rather than molecular scale. Dimensions are textbook approximations.
 export const glyphs = {
   // membrane / surface
+  "plant-tet": { label: "Plant tetraspanin marker (TET8)", color: "#75dbaa", shape: "tetra", place: "surface", nm: 4, w: 4 },
+  "plant-marker": { label: "Plant marker / membrane protein (schematic)", color: "#b7df7a", shape: "stalk", place: "surface", nm: 10, w: 4.5 },
   tetraspanin: { label: "Tetraspanins (CD9, CD63, CD81)", color: "#6cc8ff", shape: "tetra", place: "surface", nm: 4, w: 3.5 },
   integrin: { label: "Integrins", color: "#ffb35c", shape: "dimer", place: "surface", nm: 19, w: 9 },
   mhc: { label: "MHC–peptide complexes", color: "#c39bff", shape: "ychain", place: "surface", nm: 7, w: 5.5 },
@@ -24,6 +26,7 @@ export const glyphs = {
   bridge: { label: "Bridging opsonins (MFG-E8, Gas6)", color: "#ffbfe3", shape: "blob", place: "surface", nm: 7, w: 5.5 },
   annexin: { label: "Annexins", color: "#f59c9c", shape: "blob", place: "surface", nm: 4, w: 4.5 },
   // lumen
+  "plant-metabolite": { label: "Plant metabolite association (schematic)", color: "#f2cf75", shape: "drug", place: "lumen", nm: 1.5 },
   mirna: { label: "microRNA / small RNA", color: "#ffe066", shape: "rna", place: "lumen", nm: 7 },
   mrna: { label: "mRNA / long RNA", color: "#ffbf2e", shape: "mrna", place: "lumen", nm: 24 },
   dsdna: { label: "Double-stranded DNA", color: "#5fd4ff", shape: "dna", place: "lumen", nm: 40 },

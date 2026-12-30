@@ -17,7 +17,7 @@ export function filterVesicles(list, { q = "", family = "", life = [], flags = [
     if (flags.length && !flags.every((f) => v.flags.includes(f))) return false;
     if (glyph && ![...v.surface, ...v.lumen].some((s) => s.glyph === glyph) && !(glyph === "ps" && v.viz?.ps)) return false;
     if (!t) return true;
-    const hay = [v.name, v.short, v.family, v.summary, v.origin, ...v.machinery, ...v.secretedBy, ...v.surface.map((s) => s.label), ...v.lumen.map((s) => s.label), ...v.claims.map((c) => c.text)].join(" ").toLowerCase();
+    const hay = [v.name, v.short, v.family, v.summary, v.origin, ...(v.aliases || []), ...v.machinery, ...v.secretedBy, ...v.surface.map((s) => s.label), ...v.lumen.map((s) => s.label), ...v.claims.map((c) => c.text)].join(" ").toLowerCase();
     return t.split(/\s+/).every((w) => hay.includes(w));
   });
 }
@@ -32,13 +32,13 @@ function Legend({ v, highlight, setHighlight }) {
   ));
   return (
     <div className="legend">
-      <h3>On the surface</h3>
+      <h3>{v.id === "plant-eln" ? "Preparation-associated markers (schematic)" : "On the surface"}</h3>
       {rows(v.surface, "s")}
       {!v.surface.length && !v.viz?.ps && <p className="muted small">No membrane: nothing is displayed on a bilayer.</p>}
       {v.viz?.ps && !v.surface.some((x) => x.glyph === "ps") ? <div className="legend-row static"><i style={{ background: glyphs.ps.color }} /><span>Phosphatidylserine exposed<small>Eat-me signal; drawn as pink patches</small></span></div> : null}
-      <h3>Packaged inside</h3>
+      <h3>{v.id === "plant-eln" ? "Reported preparation cargo (location unresolved)" : v.id === "plant-apoplast" ? "EV-associated protein cargo (schematic)" : "Packaged inside"}</h3>
       {rows(v.lumen, "l")}
-      <p className="muted small">Dots show relative emphasis in the literature, not copy number. Click a row to isolate it in 3-D.</p>
+      <p className="muted small">Dots show relative emphasis in the literature, not copy number. Click a row to isolate it in 3-D.</p>{v.id.startsWith("plant-") && <p className="muted small">Illustrative marker geometry only. {v.id === "plant-apoplast" ? "Alternative populations are drawn together for comparison, not demonstrated colocalization." : "The bilayer cutaway is representative; neither intact bilayers nor cargo enclosure are proven for all particles."}</p>}
     </div>
   );
 }
@@ -80,7 +80,7 @@ function Detail({ v, onUptake, onSelect, onCompare, prev, next }) {
         </div>
       </div>
       <p className="summary">{v.summary}</p>
-      {v.id === "plant-eln" && <section className="fact wide" aria-label="Plant-derived extracellular vesicle discussion"><h3>PDEVs: discussion &amp; further reading</h3><p><a href="https://www.rapamycin.news/t/plant-derived-extracellular-vesicles-pdevs/27135" target="_blank" rel="noreferrer">Alex K. Chen’s Rapamycin News discussion (October 2026)</a> — research questions and leads, not peer-reviewed evidence. <a href="https://doi.org/10.20517/evcna.2026.139" target="_blank" rel="noreferrer">Cheng et al., 2026 review</a> covers gut–liver communication and evidence gaps.</p><p>Plant-derived particle preparations may include nonvesicular impurities. Oral uptake of intact vesicles and cross-kingdom action in humans remain unestablished.</p></section>}
+      {v.id.startsWith("plant-") && <section className="fact wide" aria-label="Plant-derived extracellular vesicle discussion"><h3>PDEVs: discussion &amp; further reading</h3><p><a href="https://www.rapamycin.news/t/plant-derived-extracellular-vesicles-pdevs/27135" target="_blank" rel="noreferrer">Alex K. Chen’s Rapamycin News discussion (October 2026)</a> — research questions and leads, not peer-reviewed evidence. <a href="https://doi.org/10.20517/evcna.2026.139" target="_blank" rel="noreferrer">Cheng et al., 2026 review</a> covers gut–liver communication and evidence gaps.</p><p>Plant-derived particle preparations may include nonvesicular impurities. Oral uptake of intact vesicles and cross-kingdom action in humans remain unestablished.</p><p><a href="./library/plant-eln.html#pdev-discussion">Plant evidence and original sources →</a></p></section>}
       <dl className="glance">
         <div><dt>Typical diameter</dt><dd className="numeric">{nm(Math.round(typical(v)))}</dd></div>
         <div><dt>Size band</dt><dd>{band.name}</dd></div>
@@ -156,6 +156,7 @@ export default function Atlas({ selected, onSelect, onUptake, onCompare, onLifec
   const v = vesicles.find((x) => x.id === selected) || vesicles[0];
   const toggle = (arr, set, x) => set(arr.includes(x) ? arr.filter((y) => y !== x) : [...arr, x]);
   const select = (id) => { setHighlight(null); onSelect(id); };
+  const openPlant = (id) => { setQ(""); setFamily(""); setLife([]); setFlags([]); setGlyph(""); setCmp(""); select(id); };
   const order = families.flatMap((f) => list.filter((x) => x.family === f));
   const onKeys = (e) => {
     if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
@@ -221,6 +222,16 @@ export default function Atlas({ selected, onSelect, onUptake, onCompare, onLifec
         </div>
       </aside>
       <main className="atlas-main">
+        <section className="plant-kingdom" aria-label="Plant kingdom EV explorer">
+          <div className="plant-kicker"><span aria-hidden="true">✳</span> PLANT KINGDOM · PDEVs</div>
+          <h2>Plant extracellular vesicles and plant-derived nanoparticles</h2>
+          <p>Same membrane-scale question, very different evidence. Naturally released apoplastic EVs are not interchangeable with juice-derived nanoparticles.</p>
+          <div className="plant-choice-grid">
+            <button type="button" aria-pressed={v.id === "plant-apoplast"} onClick={() => openPlant("plant-apoplast")}><strong>Plant EVs · apoplast</strong><small>Native secretion · TET8 / PEN1 · plant immunity</small></button>
+            <button type="button" aria-pressed={v.id === "plant-eln"} onClick={() => openPlant("plant-eln")}><strong>Food-derived ELNs / PDNVs</strong><small>Juice or tissue processing · origin uncertain</small></button>
+          </div>
+          <div className="plant-links"><button type="button" className="button-link" onClick={() => onCompare(["exosome","plant-apoplast","plant-eln"])}>Compare animal exosome + both plant records</button><a href="./library/plant-eln.html#pdev-discussion">Primary literature & discussion →</a></div>
+        </section>
         <ClassificationBadge v={v}/>
         <PathwayPassport v={v}/>
         <label className="compare-pick">Compare at the same scale with

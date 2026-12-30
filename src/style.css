@@ -672,3 +672,16 @@ html.dark {
 .ev-nav-select label{display:flex;gap:8px;align-items:center;flex:1;min-width:0;font-weight:600}.ev-nav-select select{min-width:0;max-width:100%;flex:0 1 290px;background:var(--bg);border:1px solid var(--border);color:var(--text);padding:7px;border-radius:6px}.ev-nav-select button{border:1px solid var(--border);background:var(--bg);color:var(--text);border-radius:6px;padding:7px;white-space:nowrap}
 .main-nav:not(.nav-expanded){display:none}.main-nav.nav-expanded{height:auto;flex-wrap:wrap;gap:3px 18px;padding-top:6px;padding-bottom:6px;overflow:visible}.main-nav.nav-expanded button{white-space:normal;text-align:left;min-height:38px}
 @media(max-width:700px){.ev-evidence-route>div{grid-template-columns:repeat(2,minmax(0,1fr))}.ev-evidence-route>div>a{min-height:44px}.ev-evidence-route>div>a:last-child{grid-column:1/-1}.ev-nav-select{align-items:stretch}.ev-nav-select label{display:grid;gap:3px}.ev-nav-select select{min-height:44px}.ev-nav-select button{white-space:normal;max-width:38%;min-height:44px}.main-nav.nav-expanded{padding:6px 12px;gap:0 10px}.main-nav.nav-expanded button{width:calc(50% - 5px);min-width:0;min-height:44px}.ev-evidence-route header span{line-height:1.2}.ev-evidence-route>div>a small{grid-row:1/3}.ev-evidence-route>div>a strong{font-size:12px}}
+
+/* Plant records are deliberately visible even when the atlas opens on an animal vesicle. */
+.plant-kingdom { margin: 0 0 14px; padding: 14px; border: 1px solid #4b9b80; border-radius: var(--radius); background: color-mix(in srgb,var(--surface) 94%,#78c4a3); }
+.plant-kicker { color: var(--green); font-size: 10px; font-weight: 750; letter-spacing: .1em; }
+.plant-kicker span { font-size: 16px; margin-right: 4px; }
+.plant-kingdom h2 { margin: 3px 0; }
+.plant-kingdom p { margin: 3px 0 9px; }
+.plant-choice-grid { display:grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap:8px; }
+.plant-choice-grid button { text-align:left; display:flex; flex-direction:column; align-items:flex-start; padding: 10px; border:1px solid var(--border); border-radius: var(--radius); background:var(--surface); color:var(--text); }
+.plant-choice-grid button:hover, .plant-choice-grid button[aria-pressed="true"] { border-color:#4b9b80; box-shadow:inset 3px 0 #4b9b80; }
+.plant-choice-grid button small { color:var(--text-muted); margin-top:3px; }
+.plant-links { margin-top:9px; display:flex; flex-wrap:wrap; align-items:center; gap:10px; }
+@media(max-width:540px){.plant-choice-grid{grid-template-columns:1fr}}

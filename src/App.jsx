@@ -61,7 +61,10 @@ function FollowEvidence({ev,tab}) {
 function initial() {
   const p = new URLSearchParams(typeof window === "undefined" ? "" : window.location.search);
   const tab = tabs.some(([id]) => id === p.get("tab")) ? p.get("tab") : "atlas";
-  const ev = byId[p.get("ev")] ? p.get("ev") : "exosome";
+  const rawEv = p.get("ev");
+  const aliases = {"plant-ev":"plant-apoplast", "plant-evs":"plant-apoplast", "plant":"plant-apoplast", "pdev":"plant-apoplast", "pdevs":"plant-apoplast", "pdnv":"plant-eln", "eln":"plant-eln"};
+  const resolved = aliases[rawEv?.toLowerCase()] || rawEv;
+  const ev = byId[resolved] ? resolved : "exosome";
   const cmp = (p.get("cmp") || "exosome,microvesicle,apoptotic").split(",").filter((id) => byId[id]).slice(0, 4);
   return { tab, ev, uptake: p.get("uptake") || null, cmp };
 }

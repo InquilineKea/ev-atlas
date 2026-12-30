@@ -14,7 +14,7 @@ export const flagLabels = {
   product: "Therapeutic or commercial",
 };
 const palette = ["#2f7fc1", "#6f5bd6", "#1f9a8a", "#c06a2b", "#b5458a", "#4f8a2c", "#22a06b", "#d08a00", "#d0384f", "#7a5af8", "#0e8fb3", "#a0522d", "#6b7a8f"];
-export const familyColor = Object.fromEntries(families.map((f, i) => [f, palette[i % palette.length]]));
+export const familyColor = {...Object.fromEntries(families.filter(f => f !== "Plant EVs & plant-derived nanoparticles").map((f, i) => [f, palette[i % palette.length]])), "Plant EVs & plant-derived nanoparticles": "#267461"};
 
 export function SourceLink({ id }) {
   const s = sources[id];

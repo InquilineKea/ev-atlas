@@ -1671,5 +1671,45 @@
   "first": "Pužar Dominkuš",
   "year": 2018,
   "journal": "Biochimica et Biophysica Acta"
+ },
+ "rutter2017": {
+  "id": "rutter2017",
+  "doi": "10.1104/pp.16.01253",
+  "title": "Extracellular Vesicles Isolated from the Leaf Apoplast Carry Stress-Response Proteins",
+  "first": "Rutter",
+  "year": 2017,
+  "journal": "Plant Physiology"
+ },
+ "cai2018plant": {
+  "id": "cai2018plant",
+  "doi": "10.1126/science.aar4142",
+  "title": "Plants send small RNAs in extracellular vesicles to fungal pathogen to silence virulence genes",
+  "first": "Cai",
+  "year": 2018,
+  "journal": "Science"
+ },
+ "koch2025": {
+  "id": "koch2025",
+  "doi": "10.1002/jev2.70090",
+  "title": "Arabidopsis Produces Distinct Subpopulations of Extracellular Vesicles That Respond Differentially to Biotic Stress, Altering Growth and Infectivity of a Fungal Pathogen",
+  "first": "Koch",
+  "year": 2025,
+  "journal": "Journal of Extracellular Vesicles"
+ },
+ "thieron2024": {
+  "id": "thieron2024",
+  "doi": "10.1002/jev2.70022",
+  "title": "Practical advice for extracellular vesicle isolation in plant–microbe interactions: Concerns, considerations, and conclusions",
+  "first": "Thieron",
+  "year": 2024,
+  "journal": "Journal of Extracellular Vesicles"
+ },
+ "chaya2024": {
+  "id": "chaya2024",
+  "doi": "10.1093/plphys/kiad644",
+  "title": "The extracellular vesicle proteomes of Sorghum bicolor and Arabidopsis thaliana are partially conserved",
+  "first": "Chaya",
+  "year": 2024,
+  "journal": "Plant Physiology"
  }
 }
